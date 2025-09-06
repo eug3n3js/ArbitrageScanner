@@ -1,0 +1,374 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Utilities &mdash; Exchange Collection Service  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Domain Models" href="domain.html" />
+    <link rel="prev" title="Managers" href="managers.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Exchange Collection Service
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="clients.html">Clients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="managers.html">Managers</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Utilities</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#main.utils.helper.dict_type_check"><code class="docutils literal notranslate"><span class="pre">dict_type_check()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#main.utils.helper.convert_to_bool"><code class="docutils literal notranslate"><span class="pre">convert_to_bool()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#main.utils.helper.validate_ca"><code class="docutils literal notranslate"><span class="pre">validate_ca()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#main.utils.helper.validate_chain_name"><code class="docutils literal notranslate"><span class="pre">validate_chain_name()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#main.utils.helper.validate_side_name"><code class="docutils literal notranslate"><span class="pre">validate_side_name()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#main.utils.helper.validate_cex_name"><code class="docutils literal notranslate"><span class="pre">validate_cex_name()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#main.utils.rate_limiter.RateLimiter"><code class="docutils literal notranslate"><span class="pre">RateLimiter</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.utils.rate_limiter.RateLimiter.__init__"><code class="docutils literal notranslate"><span class="pre">RateLimiter.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.utils.rate_limiter.RateLimiter.check"><code class="docutils literal notranslate"><span class="pre">RateLimiter.check()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.utils.rate_limiter.RateLimiter.force_rate_limit"><code class="docutils literal notranslate"><span class="pre">RateLimiter.force_rate_limit()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.utils.rate_limiter.RateLimiter.ban_timeout"><code class="docutils literal notranslate"><span class="pre">RateLimiter.ban_timeout()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.utils.start_helper.run_app"><code class="docutils literal notranslate"><span class="pre">run_app()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#main.utils.start_helper.lifespan"><code class="docutils literal notranslate"><span class="pre">lifespan()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#main.utils.start_helper.configure_logging"><code class="docutils literal notranslate"><span class="pre">configure_logging()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="domain.html">Domain Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="enums.html">Enums</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Exchange Collection Service</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Utilities</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/utils.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-main.utils.helper">
+<span id="utilities"></span><h1>Utilities<a class="headerlink" href="#module-main.utils.helper" title="Link to this heading"></a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="main.utils.helper.dict_type_check">
+<span class="sig-name descname"><span class="pre">dict_type_check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">types</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/utils/helper.html#dict_type_check"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.utils.helper.dict_type_check" title="Link to this definition"></a></dt>
+<dd><p>Check if a dictionary contains fields of specified types.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>input_dict</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.13)"><em>dict</em></a>) – Dictionary to check</p></li>
+<li><p><strong>types</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.13)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#type" title="(in Python v3.13)"><em>type</em></a><em>]</em>) – Dictionary mapping field names to their expected types</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if all fields exist and have correct types, False otherwise</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)">bool</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main.utils.helper.convert_to_bool">
+<span class="sig-name descname"><span class="pre">convert_to_bool</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_string</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/utils/helper.html#convert_to_bool"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.utils.helper.convert_to_bool" title="Link to this definition"></a></dt>
+<dd><p>Convert a string representation of a boolean to a boolean value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>input_string</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>) – String to convert</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Boolean value if conversion is successful, None otherwise</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)">bool</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main.utils.helper.validate_ca">
+<span class="sig-name descname"><span class="pre">validate_ca</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ca</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/utils/helper.html#validate_ca"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.utils.helper.validate_ca" title="Link to this definition"></a></dt>
+<dd><p>Validate a contract address format.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ca</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>) – Contract address to validate</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Validated contract address</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#main.exceptions.exceptions.IncorrectInputError" title="main.exceptions.exceptions.IncorrectInputError"><strong>IncorrectInputError</strong></a> – If the contract address format is invalid</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main.utils.helper.validate_chain_name">
+<span class="sig-name descname"><span class="pre">validate_chain_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chain</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/utils/helper.html#validate_chain_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.utils.helper.validate_chain_name" title="Link to this definition"></a></dt>
+<dd><p>Validate a blockchain network name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>chain</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>) – Chain name to validate</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Validated chain name</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#main.exceptions.exceptions.IncorrectInputError" title="main.exceptions.exceptions.IncorrectInputError"><strong>IncorrectInputError</strong></a> – If the chain name is not supported</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main.utils.helper.validate_side_name">
+<span class="sig-name descname"><span class="pre">validate_side_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">side</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/utils/helper.html#validate_side_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.utils.helper.validate_side_name" title="Link to this definition"></a></dt>
+<dd><p>Validate a trade side name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>side</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>) – Side name to validate</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Validated side name</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#main.exceptions.exceptions.IncorrectInputError" title="main.exceptions.exceptions.IncorrectInputError"><strong>IncorrectInputError</strong></a> – If the side name is not supported</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main.utils.helper.validate_cex_name">
+<span class="sig-name descname"><span class="pre">validate_cex_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cex</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/utils/helper.html#validate_cex_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.utils.helper.validate_cex_name" title="Link to this definition"></a></dt>
+<dd><p>Validate a centralized exchange name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cex</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>) – Exchange name to validate</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Validated exchange name</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#main.exceptions.exceptions.IncorrectInputError" title="main.exceptions.exceptions.IncorrectInputError"><strong>IncorrectInputError</strong></a> – If the exchange name is not supported</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class" id="module-main.utils.rate_limiter">
+<dt class="sig sig-object py" id="main.utils.rate_limiter.RateLimiter">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">RateLimiter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_requests</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_interval</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ban_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/utils/rate_limiter.html#RateLimiter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.utils.rate_limiter.RateLimiter" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Rate limiter for controlling API request rates.</p>
+<p>This class implements a token bucket algorithm for rate limiting with the following features:
+- Maximum requests per time interval
+- Temporary ban on rate limit violations
+- Thread-safe request counting
+- Automatic reset of counters</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>max_requests</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+<li><p><strong>time_interval</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+<li><p><strong>ban_interval</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="main.utils.rate_limiter.RateLimiter.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_requests</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_interval</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ban_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/utils/rate_limiter.html#RateLimiter.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.utils.rate_limiter.RateLimiter.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initialize the rate limiter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>max_requests</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>) – Maximum number of requests allowed in the time interval</p></li>
+<li><p><strong>time_interval</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>) – Time interval in seconds for rate limiting</p></li>
+<li><p><strong>ban_interval</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>) – Duration of ban in seconds when rate limit is exceeded</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.utils.rate_limiter.RateLimiter.check">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">check</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/utils/rate_limiter.html#RateLimiter.check"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.utils.rate_limiter.RateLimiter.check" title="Link to this definition"></a></dt>
+<dd><p>Check if a new request is allowed.</p>
+<p>This method:
+1. Checks if the client is currently banned
+2. Resets counters if the time interval has passed
+3. Checks if the request limit has been reached
+4. Increments the request counter if allowed</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True if the request is allowed, False otherwise</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)">bool</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.utils.rate_limiter.RateLimiter.force_rate_limit">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">force_rate_limit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/utils/rate_limiter.html#RateLimiter.force_rate_limit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.utils.rate_limiter.RateLimiter.force_rate_limit" title="Link to this definition"></a></dt>
+<dd><p>Force the rate limiter to block all requests.</p>
+<p>This method sets the request counter to the maximum allowed value,
+effectively blocking all new requests until the time interval resets.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.utils.rate_limiter.RateLimiter.ban_timeout">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ban_timeout</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/utils/rate_limiter.html#RateLimiter.ban_timeout"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.utils.rate_limiter.RateLimiter.ban_timeout" title="Link to this definition"></a></dt>
+<dd><p>Ban the client for the specified ban interval.</p>
+<p>This method is called when a rate limit violation is detected.
+It sets the ban start time to the current time, which will block
+all requests until the ban interval has passed.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function" id="module-main.utils.start_helper">
+<dt class="sig sig-object py" id="main.utils.start_helper.run_app">
+<span class="sig-name descname"><span class="pre">run_app</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/utils/start_helper.html#run_app"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.utils.start_helper.run_app" title="Link to this definition"></a></dt>
+<dd><p>Run the FastAPI application with the specified configuration.</p>
+<p>This function:
+1. Reads the application configuration from config.yml
+2. Starts the FastAPI application using uvicorn
+3. Configures the server with the specified host, port, and number of workers</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>app_name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>) – Name of the FastAPI application instance</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main.utils.start_helper.lifespan">
+<span class="sig-name descname"><span class="pre">lifespan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fastapi_app</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/utils/start_helper.html#lifespan"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.utils.start_helper.lifespan" title="Link to this definition"></a></dt>
+<dd><p>Manage the application lifecycle.</p>
+<p>This function handles the initialization and cleanup of the application:
+1. Initializes the DataManager with dependencies from config.yml
+2. Starts continuous price collection in the background
+3. Yields control to the application
+4. On shutdown, cancels the price collection task and closes all clients</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fastapi_app</strong> (<em>FastAPI</em>) – FastAPI application instance</p>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em> – During the application’s lifetime</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This function initializes the DataManager and starts continuous price collection.
+When the application shuts down, it cancels the price collection task and closes all clients.</p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main.utils.start_helper.configure_logging">
+<span class="sig-name descname"><span class="pre">configure_logging</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/utils/start_helper.html#configure_logging"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.utils.start_helper.configure_logging" title="Link to this definition"></a></dt>
+<dd><p>Configure application logging.</p>
+<p>This function sets up logging with the following features:
+- Log level: ERROR
+- Log file: log.log in the main directory
+- Format: timestamp - logger name - level - <a class="reference external" href="file:line">file:line</a> - message</p>
+<p>The logging configuration includes:
+1. File handler for persistent logging
+2. Stream handler for console output
+3. Detailed log format with timestamps and source information</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="managers.html" class="btn btn-neutral float-left" title="Managers" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="domain.html" class="btn btn-neutral float-right" title="Domain Models" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

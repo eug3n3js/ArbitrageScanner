@@ -1,0 +1,212 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>src.main.domain.dto &mdash; Arbitrage Filter Service 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            Arbitrage Filter Service
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../modules/clients.html">Clients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../modules/domain.html">Domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../modules/exceptions.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../modules/filtration.html">Filtration Service</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../modules/utils.html">Utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../modules/routers.html"><code class="docutils literal notranslate"><span class="pre">open_stream()</span></code></a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">Arbitrage Filter Service</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">src.main.domain.dto</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for src.main.domain.dto</h1><div class="highlight"><pre>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
+
+
+<div class="viewcode-block" id="UserSettings">
+<a class="viewcode-back" href="../../../../modules/domain.html#src.main.domain.dto.UserSettings">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UserSettings</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    User preferences for filtering arbitrage opportunities.</span>
+<span class="sd">    </span>
+<span class="sd">    Attributes:</span>
+<span class="sd">        min_cex_volume (int): Minimum required volume on centralized exchanges</span>
+<span class="sd">        min_onchain_liquidity (int): Minimum required onchain liquidity</span>
+<span class="sd">        min_mcap (int): Minimum market capitalization</span>
+<span class="sd">        min_spread (float): Minimum required spread for opportunities</span>
+<span class="sd">        min_onchain_trades (int): Minimum number of onchain trades</span>
+<span class="sd">        min_onchain_volume (int): Minimum onchain trading volume</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">min_cex_volume</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">min_onchain_liquidity</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">min_mcap</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">min_spread</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">min_onchain_trades</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">min_onchain_volume</span><span class="p">:</span> <span class="nb">int</span></div>
+
+
+
+<div class="viewcode-block" id="Volume">
+<a class="viewcode-back" href="../../../../modules/domain.html#src.main.domain.dto.Volume">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Volume</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Volume data model for trading volume information CEX.</span>
+<span class="sd">    </span>
+<span class="sd">    Attributes:</span>
+<span class="sd">        volume (int): Trading volume value</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">volume</span><span class="p">:</span> <span class="nb">int</span></div>
+
+
+
+<div class="viewcode-block" id="OnchainCoinData">
+<a class="viewcode-back" href="../../../../modules/domain.html#src.main.domain.dto.OnchainCoinData">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">OnchainCoinData</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Onchain statistics for a specific coin.</span>
+<span class="sd">    </span>
+<span class="sd">    Attributes:</span>
+<span class="sd">        liquidity (int): Total liquidity in the pool</span>
+<span class="sd">        mcap (int): Market capitalization</span>
+<span class="sd">        volume (int): Trading volume</span>
+<span class="sd">        trade_count (int): Number of trades</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">liquidity</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">mcap</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">volume</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">trade_count</span><span class="p">:</span> <span class="nb">int</span></div>
+
+
+
+<div class="viewcode-block" id="ArbitrageOpportunity">
+<a class="viewcode-back" href="../../../../modules/domain.html#src.main.domain.dto.ArbitrageOpportunity">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ArbitrageOpportunity</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Represents a single arbitrage opportunity between CEX and DEX.</span>
+<span class="sd">    </span>
+<span class="sd">    Attributes:</span>
+<span class="sd">        cex (str): Centralized exchange identifier</span>
+<span class="sd">        direction (str): Trading direction (e.g., &quot;buy&quot; or &quot;sell&quot;)</span>
+<span class="sd">        name (str): Coin name</span>
+<span class="sd">        spread (float): Price spread percentage</span>
+<span class="sd">        price (float): Current price</span>
+<span class="sd">        withdraw_fee (float): Fee for withdrawing from exchange</span>
+<span class="sd">        deposit_time (float): Estimated deposit time</span>
+<span class="sd">        volume (Volume, optional): Trading volume information</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">cex</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">direction</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">spread</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">price</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">withdraw_fee</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">deposit_time</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">volume</span><span class="p">:</span> <span class="n">Volume</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="ArbitrageOpportunities">
+<a class="viewcode-back" href="../../../../modules/domain.html#src.main.domain.dto.ArbitrageOpportunities">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ArbitrageOpportunities</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Collection of arbitrage opportunities for a specific coin.</span>
+<span class="sd">    </span>
+<span class="sd">    Attributes:</span>
+<span class="sd">        coin_contract (str): Smart contract address of the coin</span>
+<span class="sd">        chain (str): Blockchain network identifier</span>
+<span class="sd">        dex (str): Decentralized exchange identifier</span>
+<span class="sd">        price (float): Current price on DEX</span>
+<span class="sd">        onchain_coin_data (OnchainCoinData, optional): Onchain statistics</span>
+<span class="sd">        cex_list (list[ArbitrageOpportunity]): List of opportunities on different CEXs</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">coin_contract</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">chain</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">dex</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">price</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">onchain_coin_data</span><span class="p">:</span> <span class="n">OnchainCoinData</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">cex_list</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ArbitrageOpportunity</span><span class="p">]</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Yevhenii Bilous.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

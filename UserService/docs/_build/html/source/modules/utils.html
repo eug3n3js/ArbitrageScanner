@@ -1,0 +1,451 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Utilities &mdash; User Service 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            User Service
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <!-- Local TOC -->
+              <div class="local-toc"><ul>
+<li><a class="reference internal" href="#">Utilities</a><ul>
+<li><a class="reference internal" href="#jwt-utilities">JWT Utilities</a><ul>
+<li><a class="reference internal" href="#src.main.utils.jwt_utils.decode_jwt"><code class="docutils literal notranslate"><span class="pre">decode_jwt()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.utils.jwt_utils.encode_jwt"><code class="docutils literal notranslate"><span class="pre">encode_jwt()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#auth-utilities">Auth Utilities</a><ul>
+<li><a class="reference internal" href="#src.main.utils.auth_utils.get_current_token_payload"><code class="docutils literal notranslate"><span class="pre">get_current_token_payload()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.utils.auth_utils.get_payload_access_token"><code class="docutils literal notranslate"><span class="pre">get_payload_access_token()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.utils.auth_utils.get_payload_refresh_token"><code class="docutils literal notranslate"><span class="pre">get_payload_refresh_token()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.utils.auth_utils.validate_token"><code class="docutils literal notranslate"><span class="pre">validate_token()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#rate-limiter">Rate Limiter</a><ul>
+<li><a class="reference internal" href="#src.main.utils.rate_limiter.RateLimit"><code class="docutils literal notranslate"><span class="pre">RateLimit</span></code></a><ul>
+<li><a class="reference internal" href="#src.main.utils.rate_limiter.RateLimit.check_timeout"><code class="docutils literal notranslate"><span class="pre">RateLimit.check_timeout()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#src.main.utils.rate_limiter.RateLimiter"><code class="docutils literal notranslate"><span class="pre">RateLimiter</span></code></a><ul>
+<li><a class="reference internal" href="#src.main.utils.rate_limiter.RateLimiter.check_timeout"><code class="docutils literal notranslate"><span class="pre">RateLimiter.check_timeout()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.utils.rate_limiter.RateLimiter.get_instance"><code class="docutils literal notranslate"><span class="pre">RateLimiter.get_instance()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.utils.rate_limiter.RateLimiter.initialize"><code class="docutils literal notranslate"><span class="pre">RateLimiter.initialize()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.utils.rate_limiter.RateLimiter.register_endpoint"><code class="docutils literal notranslate"><span class="pre">RateLimiter.register_endpoint()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#database-helper">Database Helper</a><ul>
+<li><a class="reference internal" href="#src.main.utils.db_helper.DatabaseHelper"><code class="docutils literal notranslate"><span class="pre">DatabaseHelper</span></code></a><ul>
+<li><a class="reference internal" href="#src.main.utils.db_helper.DatabaseHelper.create_schema"><code class="docutils literal notranslate"><span class="pre">DatabaseHelper.create_schema()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.utils.db_helper.DatabaseHelper.del_schema"><code class="docutils literal notranslate"><span class="pre">DatabaseHelper.del_schema()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.utils.db_helper.DatabaseHelper.session_dependency"><code class="docutils literal notranslate"><span class="pre">DatabaseHelper.session_dependency()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#password-utilities">Password Utilities</a><ul>
+<li><a class="reference internal" href="#src.main.utils.password_utils.check_password"><code class="docutils literal notranslate"><span class="pre">check_password()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.utils.password_utils.hash_password"><code class="docutils literal notranslate"><span class="pre">hash_password()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">User Service</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Utilities</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/source/modules/utils.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="utilities">
+<h1>Utilities<a class="headerlink" href="#utilities" title="Link to this heading"></a></h1>
+<section id="jwt-utilities">
+<h2>JWT Utilities<a class="headerlink" href="#jwt-utilities" title="Link to this heading"></a></h2>
+<dl class="py function" id="module-src.main.utils.jwt_utils">
+<dt class="sig sig-object py" id="src.main.utils.jwt_utils.decode_jwt">
+<span class="sig-prename descclassname"><span class="pre">src.main.utils.jwt_utils.</span></span><span class="sig-name descname"><span class="pre">decode_jwt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">token</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/utils/jwt_utils.html#decode_jwt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.utils.jwt_utils.decode_jwt" title="Link to this definition"></a></dt>
+<dd><p>Decodes and validates JWT token.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>token</strong> (<em>str</em><em> | </em><em>bytes</em>) – JWT token to decode</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Decoded token payload</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="exceptions.html#src.main.exceptions.exceptions.InvalidTokenException" title="src.main.exceptions.exceptions.InvalidTokenException"><strong>InvalidTokenException</strong></a> – If token is invalid or expired</p></li>
+<li><p><strong>FileNotFoundError</strong> – If public key file not found</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.main.utils.jwt_utils.encode_jwt">
+<span class="sig-prename descclassname"><span class="pre">src.main.utils.jwt_utils.</span></span><span class="sig-name descname"><span class="pre">encode_jwt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/utils/jwt_utils.html#encode_jwt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.utils.jwt_utils.encode_jwt" title="Link to this definition"></a></dt>
+<dd><p>Encodes JWT token with given payload.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>payload</strong> (<em>dict</em>) – Data to encode in token</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Encoded JWT token</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>FileNotFoundError</strong> – If private key file not found</p></li>
+<li><p><strong>jwt.PyJWTError</strong> – If token encoding fails</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="auth-utilities">
+<h2>Auth Utilities<a class="headerlink" href="#auth-utilities" title="Link to this heading"></a></h2>
+<dl class="py function" id="module-src.main.utils.auth_utils">
+<dt class="sig sig-object py" id="src.main.utils.auth_utils.get_current_token_payload">
+<span class="sig-prename descclassname"><span class="pre">src.main.utils.auth_utils.</span></span><span class="sig-name descname"><span class="pre">get_current_token_payload</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">token</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(OAuth2PasswordBearer)</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="reference internal" href="../../_modules/src/main/utils/auth_utils.html#get_current_token_payload"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.utils.auth_utils.get_current_token_payload" title="Link to this definition"></a></dt>
+<dd><p>Gets and validates current token payload.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>token</strong> (<em>str</em>) – JWT token from OAuth2 dependency</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Decoded token payload</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#src.main.exceptions.exceptions.InvalidTokenException" title="src.main.exceptions.exceptions.InvalidTokenException"><strong>InvalidTokenException</strong></a> – If token is invalid</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.main.utils.auth_utils.get_payload_access_token">
+<span class="sig-prename descclassname"><span class="pre">src.main.utils.auth_utils.</span></span><span class="sig-name descname"><span class="pre">get_payload_access_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_current_token_payload)</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="reference internal" href="../../_modules/src/main/utils/auth_utils.html#get_payload_access_token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.utils.auth_utils.get_payload_access_token" title="Link to this definition"></a></dt>
+<dd><p>Validates and returns access token payload.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>payload</strong> (<em>dict</em>) – Token payload from dependency</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Validated access token payload</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#src.main.exceptions.exceptions.InvalidTokenException" title="src.main.exceptions.exceptions.InvalidTokenException"><strong>InvalidTokenException</strong></a> – If token is not an access token</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.main.utils.auth_utils.get_payload_refresh_token">
+<span class="sig-prename descclassname"><span class="pre">src.main.utils.auth_utils.</span></span><span class="sig-name descname"><span class="pre">get_payload_refresh_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_current_token_payload)</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="reference internal" href="../../_modules/src/main/utils/auth_utils.html#get_payload_refresh_token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.utils.auth_utils.get_payload_refresh_token" title="Link to this definition"></a></dt>
+<dd><p>Validates and returns refresh token payload.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>payload</strong> (<em>dict</em>) – Token payload from dependency</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Validated refresh token payload</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#src.main.exceptions.exceptions.InvalidTokenException" title="src.main.exceptions.exceptions.InvalidTokenException"><strong>InvalidTokenException</strong></a> – If token is not a refresh token</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.main.utils.auth_utils.validate_token">
+<span class="sig-prename descclassname"><span class="pre">src.main.utils.auth_utils.</span></span><span class="sig-name descname"><span class="pre">validate_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">token_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/utils/auth_utils.html#validate_token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.utils.auth_utils.validate_token" title="Link to this definition"></a></dt>
+<dd><p>Gets and validates current token payload.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>token</strong> (<em>str</em>) – JWT token from OAuth2 dependency</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Decoded token payload</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#src.main.exceptions.exceptions.InvalidTokenException" title="src.main.exceptions.exceptions.InvalidTokenException"><strong>InvalidTokenException</strong></a> – If token is invalid</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="rate-limiter">
+<h2>Rate Limiter<a class="headerlink" href="#rate-limiter" title="Link to this heading"></a></h2>
+<dl class="py class" id="module-src.main.utils.rate_limiter">
+<dt class="sig sig-object py" id="src.main.utils.rate_limiter.RateLimit">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.utils.rate_limiter.</span></span><span class="sig-name descname"><span class="pre">RateLimit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request_cnt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/utils/rate_limiter.html#RateLimit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.utils.rate_limiter.RateLimit" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Rate limit configuration.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.utils.rate_limiter.RateLimit.check_timeout">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">check_timeout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../_modules/src/main/utils/rate_limiter.html#RateLimit.check_timeout"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.utils.rate_limiter.RateLimit.check_timeout" title="Link to this definition"></a></dt>
+<dd><p>Checks if user has exceeded rate limit.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>user_id</strong> (<em>int</em>) – User ID</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if rate limit not exceeded, False otherwise</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.main.utils.rate_limiter.RateLimiter">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.utils.rate_limiter.</span></span><span class="sig-name descname"><span class="pre">RateLimiter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/utils/rate_limiter.html#RateLimiter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.utils.rate_limiter.RateLimiter" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Rate limiting service implementing singleton pattern.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.utils.rate_limiter.RateLimiter.check_timeout">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">check_timeout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">endpoint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/utils/rate_limiter.html#RateLimiter.check_timeout"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.utils.rate_limiter.RateLimiter.check_timeout" title="Link to this definition"></a></dt>
+<dd><p>Checks if user has exceeded rate limit.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>user_id</strong> (<em>int</em>) – User ID</p></li>
+<li><p><strong>endpoint</strong> (<em>str</em>) – Endpoint name</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#src.main.exceptions.exceptions.RateLimitException" title="src.main.exceptions.exceptions.RateLimitException"><strong>RateLimitException</strong></a> – If rate limit exceeded</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.utils.rate_limiter.RateLimiter.get_instance">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_instance</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#src.main.utils.rate_limiter.RateLimiter" title="src.main.utils.rate_limiter.RateLimiter"><span class="pre">RateLimiter</span></a></span></span><a class="reference internal" href="../../_modules/src/main/utils/rate_limiter.html#RateLimiter.get_instance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.utils.rate_limiter.RateLimiter.get_instance" title="Link to this definition"></a></dt>
+<dd><p>Gets singleton instance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Singleton instance</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#src.main.utils.rate_limiter.RateLimiter" title="src.main.utils.rate_limiter.RateLimiter">RateLimiter</a></p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>RuntimeError</strong> – If service is not initialized</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.utils.rate_limiter.RateLimiter.initialize">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/utils/rate_limiter.html#RateLimiter.initialize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.utils.rate_limiter.RateLimiter.initialize" title="Link to this definition"></a></dt>
+<dd><p>Initializes RateLimiter singleton instance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>RuntimeError</strong> – If service is already initialized</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.utils.rate_limiter.RateLimiter.register_endpoint">
+<span class="sig-name descname"><span class="pre">register_endpoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rate_limit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.main.utils.rate_limiter.RateLimit" title="src.main.utils.rate_limiter.RateLimit"><span class="pre">RateLimit</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/utils/rate_limiter.html#RateLimiter.register_endpoint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.utils.rate_limiter.RateLimiter.register_endpoint" title="Link to this definition"></a></dt>
+<dd><p>Registers endpoint for rate limiting.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>func_name</strong> (<em>str</em>) – Function name to limit</p></li>
+<li><p><strong>rate_limit</strong> (<a class="reference internal" href="#src.main.utils.rate_limiter.RateLimit" title="src.main.utils.rate_limiter.RateLimit"><em>RateLimit</em></a>) – Rate limit configuration</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="database-helper">
+<h2>Database Helper<a class="headerlink" href="#database-helper" title="Link to this heading"></a></h2>
+<dl class="py class" id="module-src.main.utils.db_helper">
+<dt class="sig sig-object py" id="src.main.utils.db_helper.DatabaseHelper">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.utils.db_helper.</span></span><span class="sig-name descname"><span class="pre">DatabaseHelper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">db_url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/utils/db_helper.html#DatabaseHelper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.utils.db_helper.DatabaseHelper" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Database connection and schema management helper.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.utils.db_helper.DatabaseHelper.create_schema">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">create_schema</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/utils/db_helper.html#DatabaseHelper.create_schema"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.utils.db_helper.DatabaseHelper.create_schema" title="Link to this definition"></a></dt>
+<dd><p>Creates database schema.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>SQLAlchemyError</strong> – If schema creation fails</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.utils.db_helper.DatabaseHelper.del_schema">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">del_schema</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/utils/db_helper.html#DatabaseHelper.del_schema"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.utils.db_helper.DatabaseHelper.del_schema" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.utils.db_helper.DatabaseHelper.session_dependency">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">session_dependency</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/utils/db_helper.html#DatabaseHelper.session_dependency"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.utils.db_helper.DatabaseHelper.session_dependency" title="Link to this definition"></a></dt>
+<dd><p>Dependency for database session.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Database session</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>AsyncGenerator[AsyncSession, None]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="password-utilities">
+<h2>Password Utilities<a class="headerlink" href="#password-utilities" title="Link to this heading"></a></h2>
+<dl class="py function" id="module-src.main.utils.password_utils">
+<dt class="sig sig-object py" id="src.main.utils.password_utils.check_password">
+<span class="sig-prename descclassname"><span class="pre">src.main.utils.password_utils.</span></span><span class="sig-name descname"><span class="pre">check_password</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">password</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hashed_password</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../_modules/src/main/utils/password_utils.html#check_password"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.utils.password_utils.check_password" title="Link to this definition"></a></dt>
+<dd><p>Verifies password against hash.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>plain_password</strong> (<em>str</em>) – Plain text password</p></li>
+<li><p><strong>hashed_password</strong> (<em>str</em>) – Hashed password</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if password matches, False otherwise</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.main.utils.password_utils.hash_password">
+<span class="sig-prename descclassname"><span class="pre">src.main.utils.password_utils.</span></span><span class="sig-name descname"><span class="pre">hash_password</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">password</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="reference internal" href="../../_modules/src/main/utils/password_utils.html#hash_password"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.utils.password_utils.hash_password" title="Link to this definition"></a></dt>
+<dd><p>Hashes password using bcrypt.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>password</strong> (<em>str</em>) – Plain text password</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Hashed password</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Yevhenii Bilous.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

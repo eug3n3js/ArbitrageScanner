@@ -1,0 +1,878 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Domain &mdash; Arbitrage Filter Service 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Exceptions" href="exceptions.html" />
+    <link rel="prev" title="Clients" href="clients.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Arbitrage Filter Service
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="clients.html">Clients</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Domain</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#module-src.main.domain.dto">DTOs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunities"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunities.coin_contract"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.coin_contract</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunities.chain"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.chain</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunities.dex"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.dex</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunities.price"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.price</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunities.onchain_coin_data"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.onchain_coin_data</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunities.cex_list"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.cex_list</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id0"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.cex_list</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.chain</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.coin_contract</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.dex</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunities.model_config"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.model_config</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.onchain_coin_data</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.price</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunity"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunity.cex"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.cex</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunity.direction"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.direction</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunity.name"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunity.spread"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.spread</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunity.price"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.price</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunity.withdraw_fee"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.withdraw_fee</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunity.deposit_time"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.deposit_time</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunity.volume"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.volume</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.cex</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.deposit_time</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.direction</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunity.model_config"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.model_config</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id9"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id10"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.price</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id11"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.spread</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id12"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.volume</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id13"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.withdraw_fee</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.dto.OnchainCoinData"><code class="docutils literal notranslate"><span class="pre">OnchainCoinData</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.OnchainCoinData.liquidity"><code class="docutils literal notranslate"><span class="pre">OnchainCoinData.liquidity</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.OnchainCoinData.mcap"><code class="docutils literal notranslate"><span class="pre">OnchainCoinData.mcap</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.OnchainCoinData.volume"><code class="docutils literal notranslate"><span class="pre">OnchainCoinData.volume</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.OnchainCoinData.trade_count"><code class="docutils literal notranslate"><span class="pre">OnchainCoinData.trade_count</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id14"><code class="docutils literal notranslate"><span class="pre">OnchainCoinData.liquidity</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id15"><code class="docutils literal notranslate"><span class="pre">OnchainCoinData.mcap</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.OnchainCoinData.model_config"><code class="docutils literal notranslate"><span class="pre">OnchainCoinData.model_config</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id16"><code class="docutils literal notranslate"><span class="pre">OnchainCoinData.trade_count</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id17"><code class="docutils literal notranslate"><span class="pre">OnchainCoinData.volume</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.dto.UserSettings"><code class="docutils literal notranslate"><span class="pre">UserSettings</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.UserSettings.min_cex_volume"><code class="docutils literal notranslate"><span class="pre">UserSettings.min_cex_volume</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.UserSettings.min_onchain_liquidity"><code class="docutils literal notranslate"><span class="pre">UserSettings.min_onchain_liquidity</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.UserSettings.min_mcap"><code class="docutils literal notranslate"><span class="pre">UserSettings.min_mcap</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.UserSettings.min_spread"><code class="docutils literal notranslate"><span class="pre">UserSettings.min_spread</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.UserSettings.min_onchain_trades"><code class="docutils literal notranslate"><span class="pre">UserSettings.min_onchain_trades</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.UserSettings.min_onchain_volume"><code class="docutils literal notranslate"><span class="pre">UserSettings.min_onchain_volume</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id18"><code class="docutils literal notranslate"><span class="pre">UserSettings.min_cex_volume</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id19"><code class="docutils literal notranslate"><span class="pre">UserSettings.min_mcap</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id20"><code class="docutils literal notranslate"><span class="pre">UserSettings.min_onchain_liquidity</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id21"><code class="docutils literal notranslate"><span class="pre">UserSettings.min_onchain_trades</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id22"><code class="docutils literal notranslate"><span class="pre">UserSettings.min_onchain_volume</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id23"><code class="docutils literal notranslate"><span class="pre">UserSettings.min_spread</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.UserSettings.model_config"><code class="docutils literal notranslate"><span class="pre">UserSettings.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.dto.Volume"><code class="docutils literal notranslate"><span class="pre">Volume</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.Volume.volume"><code class="docutils literal notranslate"><span class="pre">Volume.volume</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.dto.Volume.model_config"><code class="docutils literal notranslate"><span class="pre">Volume.model_config</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id24"><code class="docutils literal notranslate"><span class="pre">Volume.volume</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-src.main.domain.config">Config</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.config.AppConfig"><code class="docutils literal notranslate"><span class="pre">AppConfig</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.config.AppConfig.host"><code class="docutils literal notranslate"><span class="pre">AppConfig.host</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.config.AppConfig.model_config"><code class="docutils literal notranslate"><span class="pre">AppConfig.model_config</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.config.AppConfig.port"><code class="docutils literal notranslate"><span class="pre">AppConfig.port</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.config.AppConfig.workers"><code class="docutils literal notranslate"><span class="pre">AppConfig.workers</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.config.CollectionConfig"><code class="docutils literal notranslate"><span class="pre">CollectionConfig</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.config.CollectionConfig.host"><code class="docutils literal notranslate"><span class="pre">CollectionConfig.host</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.config.CollectionConfig.model_config"><code class="docutils literal notranslate"><span class="pre">CollectionConfig.model_config</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.config.CollectionConfig.port"><code class="docutils literal notranslate"><span class="pre">CollectionConfig.port</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.config.Config"><code class="docutils literal notranslate"><span class="pre">Config</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.config.Config.redis"><code class="docutils literal notranslate"><span class="pre">Config.redis</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.config.Config.app"><code class="docutils literal notranslate"><span class="pre">Config.app</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.config.Config.collection"><code class="docutils literal notranslate"><span class="pre">Config.collection</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.config.Config.jwt"><code class="docutils literal notranslate"><span class="pre">Config.jwt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.config.Config.from_yaml"><code class="docutils literal notranslate"><span class="pre">Config.from_yaml()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id25"><code class="docutils literal notranslate"><span class="pre">Config.app</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id26"><code class="docutils literal notranslate"><span class="pre">Config.collection</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id27"><code class="docutils literal notranslate"><span class="pre">Config.from_yaml()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id28"><code class="docutils literal notranslate"><span class="pre">Config.jwt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.config.Config.model_config"><code class="docutils literal notranslate"><span class="pre">Config.model_config</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id29"><code class="docutils literal notranslate"><span class="pre">Config.redis</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.config.JWTConfig"><code class="docutils literal notranslate"><span class="pre">JWTConfig</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.config.JWTConfig.algorithm"><code class="docutils literal notranslate"><span class="pre">JWTConfig.algorithm</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.config.JWTConfig.model_config"><code class="docutils literal notranslate"><span class="pre">JWTConfig.model_config</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.config.JWTConfig.public_key_path"><code class="docutils literal notranslate"><span class="pre">JWTConfig.public_key_path</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.config.RedisConfig"><code class="docutils literal notranslate"><span class="pre">RedisConfig</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.config.RedisConfig.host"><code class="docutils literal notranslate"><span class="pre">RedisConfig.host</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.config.RedisConfig.model_config"><code class="docutils literal notranslate"><span class="pre">RedisConfig.model_config</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.domain.config.RedisConfig.port"><code class="docutils literal notranslate"><span class="pre">RedisConfig.port</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filtration.html">Filtration Service</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utils.html">Utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="routers.html"><code class="docutils literal notranslate"><span class="pre">open_stream()</span></code></a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Arbitrage Filter Service</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Domain</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/domain.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="domain">
+<h1>Domain<a class="headerlink" href="#domain" title="Link to this heading"></a></h1>
+<section id="module-src.main.domain.dto">
+<span id="dtos"></span><h2>DTOs<a class="headerlink" href="#module-src.main.domain.dto" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="src.main.domain.dto.ArbitrageOpportunities">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.domain.dto.</span></span><span class="sig-name descname"><span class="pre">ArbitrageOpportunities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">coin_contract</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">price</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">onchain_coin_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.main.domain.dto.OnchainCoinData" title="src.main.domain.dto.OnchainCoinData"><span class="pre">OnchainCoinData</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cex_list</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunity" title="src.main.domain.dto.ArbitrageOpportunity"><span class="pre">ArbitrageOpportunity</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/domain/dto.html#ArbitrageOpportunities"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.domain.dto.ArbitrageOpportunities" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Collection of arbitrage opportunities for a specific coin.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.ArbitrageOpportunities.coin_contract">
+<span class="sig-name descname"><span class="pre">coin_contract</span></span><a class="headerlink" href="#src.main.domain.dto.ArbitrageOpportunities.coin_contract" title="Link to this definition"></a></dt>
+<dd><p>Smart contract address of the coin</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.ArbitrageOpportunities.chain">
+<span class="sig-name descname"><span class="pre">chain</span></span><a class="headerlink" href="#src.main.domain.dto.ArbitrageOpportunities.chain" title="Link to this definition"></a></dt>
+<dd><p>Blockchain network identifier</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.ArbitrageOpportunities.dex">
+<span class="sig-name descname"><span class="pre">dex</span></span><a class="headerlink" href="#src.main.domain.dto.ArbitrageOpportunities.dex" title="Link to this definition"></a></dt>
+<dd><p>Decentralized exchange identifier</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.ArbitrageOpportunities.price">
+<span class="sig-name descname"><span class="pre">price</span></span><a class="headerlink" href="#src.main.domain.dto.ArbitrageOpportunities.price" title="Link to this definition"></a></dt>
+<dd><p>Current price on DEX</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.ArbitrageOpportunities.onchain_coin_data">
+<span class="sig-name descname"><span class="pre">onchain_coin_data</span></span><a class="headerlink" href="#src.main.domain.dto.ArbitrageOpportunities.onchain_coin_data" title="Link to this definition"></a></dt>
+<dd><p>Onchain statistics</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#src.main.domain.dto.OnchainCoinData" title="src.main.domain.dto.OnchainCoinData">OnchainCoinData</a>, optional</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.ArbitrageOpportunities.cex_list">
+<span class="sig-name descname"><span class="pre">cex_list</span></span><a class="headerlink" href="#src.main.domain.dto.ArbitrageOpportunities.cex_list" title="Link to this definition"></a></dt>
+<dd><p>List of opportunities on different CEXs</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunity" title="src.main.domain.dto.ArbitrageOpportunity">ArbitrageOpportunity</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id0">
+<span class="sig-name descname"><span class="pre">cex_list</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#src.main.domain.dto.ArbitrageOpportunity" title="src.main.domain.dto.ArbitrageOpportunity"><span class="pre">ArbitrageOpportunity</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#id0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id1">
+<span class="sig-name descname"><span class="pre">chain</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#id1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id2">
+<span class="sig-name descname"><span class="pre">coin_contract</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#id2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id3">
+<span class="sig-name descname"><span class="pre">dex</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#id3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.ArbitrageOpportunities.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#src.main.domain.dto.ArbitrageOpportunities.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id4">
+<span class="sig-name descname"><span class="pre">onchain_coin_data</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#src.main.domain.dto.OnchainCoinData" title="src.main.domain.dto.OnchainCoinData"><span class="pre">OnchainCoinData</span></a></em><a class="headerlink" href="#id4" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id5">
+<span class="sig-name descname"><span class="pre">price</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#id5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.main.domain.dto.ArbitrageOpportunity">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.domain.dto.</span></span><span class="sig-name descname"><span class="pre">ArbitrageOpportunity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">cex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spread</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">price</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">withdraw_fee</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deposit_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">volume</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.main.domain.dto.Volume" title="src.main.domain.dto.Volume"><span class="pre">Volume</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/domain/dto.html#ArbitrageOpportunity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.domain.dto.ArbitrageOpportunity" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Represents a single arbitrage opportunity between CEX and DEX.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.ArbitrageOpportunity.cex">
+<span class="sig-name descname"><span class="pre">cex</span></span><a class="headerlink" href="#src.main.domain.dto.ArbitrageOpportunity.cex" title="Link to this definition"></a></dt>
+<dd><p>Centralized exchange identifier</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.ArbitrageOpportunity.direction">
+<span class="sig-name descname"><span class="pre">direction</span></span><a class="headerlink" href="#src.main.domain.dto.ArbitrageOpportunity.direction" title="Link to this definition"></a></dt>
+<dd><p>Trading direction (e.g., “buy” or “sell”)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.ArbitrageOpportunity.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#src.main.domain.dto.ArbitrageOpportunity.name" title="Link to this definition"></a></dt>
+<dd><p>Coin name</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.ArbitrageOpportunity.spread">
+<span class="sig-name descname"><span class="pre">spread</span></span><a class="headerlink" href="#src.main.domain.dto.ArbitrageOpportunity.spread" title="Link to this definition"></a></dt>
+<dd><p>Price spread percentage</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.ArbitrageOpportunity.price">
+<span class="sig-name descname"><span class="pre">price</span></span><a class="headerlink" href="#src.main.domain.dto.ArbitrageOpportunity.price" title="Link to this definition"></a></dt>
+<dd><p>Current price</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.ArbitrageOpportunity.withdraw_fee">
+<span class="sig-name descname"><span class="pre">withdraw_fee</span></span><a class="headerlink" href="#src.main.domain.dto.ArbitrageOpportunity.withdraw_fee" title="Link to this definition"></a></dt>
+<dd><p>Fee for withdrawing from exchange</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.ArbitrageOpportunity.deposit_time">
+<span class="sig-name descname"><span class="pre">deposit_time</span></span><a class="headerlink" href="#src.main.domain.dto.ArbitrageOpportunity.deposit_time" title="Link to this definition"></a></dt>
+<dd><p>Estimated deposit time</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.ArbitrageOpportunity.volume">
+<span class="sig-name descname"><span class="pre">volume</span></span><a class="headerlink" href="#src.main.domain.dto.ArbitrageOpportunity.volume" title="Link to this definition"></a></dt>
+<dd><p>Trading volume information</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#src.main.domain.dto.Volume" title="src.main.domain.dto.Volume">Volume</a>, optional</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id6">
+<span class="sig-name descname"><span class="pre">cex</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#id6" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id7">
+<span class="sig-name descname"><span class="pre">deposit_time</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#id7" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id8">
+<span class="sig-name descname"><span class="pre">direction</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#id8" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.ArbitrageOpportunity.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#src.main.domain.dto.ArbitrageOpportunity.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id9">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#id9" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id10">
+<span class="sig-name descname"><span class="pre">price</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#id10" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id11">
+<span class="sig-name descname"><span class="pre">spread</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#id11" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id12">
+<span class="sig-name descname"><span class="pre">volume</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#src.main.domain.dto.Volume" title="src.main.domain.dto.Volume"><span class="pre">Volume</span></a></em><a class="headerlink" href="#id12" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id13">
+<span class="sig-name descname"><span class="pre">withdraw_fee</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#id13" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.main.domain.dto.OnchainCoinData">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.domain.dto.</span></span><span class="sig-name descname"><span class="pre">OnchainCoinData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">liquidity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mcap</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">volume</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trade_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/domain/dto.html#OnchainCoinData"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.domain.dto.OnchainCoinData" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Onchain statistics for a specific coin.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.OnchainCoinData.liquidity">
+<span class="sig-name descname"><span class="pre">liquidity</span></span><a class="headerlink" href="#src.main.domain.dto.OnchainCoinData.liquidity" title="Link to this definition"></a></dt>
+<dd><p>Total liquidity in the pool</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.OnchainCoinData.mcap">
+<span class="sig-name descname"><span class="pre">mcap</span></span><a class="headerlink" href="#src.main.domain.dto.OnchainCoinData.mcap" title="Link to this definition"></a></dt>
+<dd><p>Market capitalization</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.OnchainCoinData.volume">
+<span class="sig-name descname"><span class="pre">volume</span></span><a class="headerlink" href="#src.main.domain.dto.OnchainCoinData.volume" title="Link to this definition"></a></dt>
+<dd><p>Trading volume</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.OnchainCoinData.trade_count">
+<span class="sig-name descname"><span class="pre">trade_count</span></span><a class="headerlink" href="#src.main.domain.dto.OnchainCoinData.trade_count" title="Link to this definition"></a></dt>
+<dd><p>Number of trades</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id14">
+<span class="sig-name descname"><span class="pre">liquidity</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#id14" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id15">
+<span class="sig-name descname"><span class="pre">mcap</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#id15" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.OnchainCoinData.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#src.main.domain.dto.OnchainCoinData.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id16">
+<span class="sig-name descname"><span class="pre">trade_count</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#id16" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id17">
+<span class="sig-name descname"><span class="pre">volume</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#id17" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.main.domain.dto.UserSettings">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.domain.dto.</span></span><span class="sig-name descname"><span class="pre">UserSettings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_cex_volume</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_onchain_liquidity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_mcap</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_spread</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_onchain_trades</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_onchain_volume</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/domain/dto.html#UserSettings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.domain.dto.UserSettings" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>User preferences for filtering arbitrage opportunities.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.UserSettings.min_cex_volume">
+<span class="sig-name descname"><span class="pre">min_cex_volume</span></span><a class="headerlink" href="#src.main.domain.dto.UserSettings.min_cex_volume" title="Link to this definition"></a></dt>
+<dd><p>Minimum required volume on centralized exchanges</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.UserSettings.min_onchain_liquidity">
+<span class="sig-name descname"><span class="pre">min_onchain_liquidity</span></span><a class="headerlink" href="#src.main.domain.dto.UserSettings.min_onchain_liquidity" title="Link to this definition"></a></dt>
+<dd><p>Minimum required onchain liquidity</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.UserSettings.min_mcap">
+<span class="sig-name descname"><span class="pre">min_mcap</span></span><a class="headerlink" href="#src.main.domain.dto.UserSettings.min_mcap" title="Link to this definition"></a></dt>
+<dd><p>Minimum market capitalization</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.UserSettings.min_spread">
+<span class="sig-name descname"><span class="pre">min_spread</span></span><a class="headerlink" href="#src.main.domain.dto.UserSettings.min_spread" title="Link to this definition"></a></dt>
+<dd><p>Minimum required spread for opportunities</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.UserSettings.min_onchain_trades">
+<span class="sig-name descname"><span class="pre">min_onchain_trades</span></span><a class="headerlink" href="#src.main.domain.dto.UserSettings.min_onchain_trades" title="Link to this definition"></a></dt>
+<dd><p>Minimum number of onchain trades</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.UserSettings.min_onchain_volume">
+<span class="sig-name descname"><span class="pre">min_onchain_volume</span></span><a class="headerlink" href="#src.main.domain.dto.UserSettings.min_onchain_volume" title="Link to this definition"></a></dt>
+<dd><p>Minimum onchain trading volume</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id18">
+<span class="sig-name descname"><span class="pre">min_cex_volume</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#id18" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id19">
+<span class="sig-name descname"><span class="pre">min_mcap</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#id19" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id20">
+<span class="sig-name descname"><span class="pre">min_onchain_liquidity</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#id20" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id21">
+<span class="sig-name descname"><span class="pre">min_onchain_trades</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#id21" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id22">
+<span class="sig-name descname"><span class="pre">min_onchain_volume</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#id22" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id23">
+<span class="sig-name descname"><span class="pre">min_spread</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#id23" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.UserSettings.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#src.main.domain.dto.UserSettings.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.main.domain.dto.Volume">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.domain.dto.</span></span><span class="sig-name descname"><span class="pre">Volume</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">volume</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/domain/dto.html#Volume"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.domain.dto.Volume" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Volume data model for trading volume information CEX.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.Volume.volume">
+<span class="sig-name descname"><span class="pre">volume</span></span><a class="headerlink" href="#src.main.domain.dto.Volume.volume" title="Link to this definition"></a></dt>
+<dd><p>Trading volume value</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.dto.Volume.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#src.main.domain.dto.Volume.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id24">
+<span class="sig-name descname"><span class="pre">volume</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#id24" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-src.main.domain.config">
+<span id="config"></span><h2>Config<a class="headerlink" href="#module-src.main.domain.config" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="src.main.domain.config.AppConfig">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.domain.config.</span></span><span class="sig-name descname"><span class="pre">AppConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">workers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/domain/config.html#AppConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.domain.config.AppConfig" title="Link to this definition"></a></dt>
+<dd><dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.config.AppConfig.host">
+<span class="sig-name descname"><span class="pre">host</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#src.main.domain.config.AppConfig.host" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.config.AppConfig.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#src.main.domain.config.AppConfig.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.config.AppConfig.port">
+<span class="sig-name descname"><span class="pre">port</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#src.main.domain.config.AppConfig.port" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.config.AppConfig.workers">
+<span class="sig-name descname"><span class="pre">workers</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#src.main.domain.config.AppConfig.workers" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.main.domain.config.CollectionConfig">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.domain.config.</span></span><span class="sig-name descname"><span class="pre">CollectionConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/domain/config.html#CollectionConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.domain.config.CollectionConfig" title="Link to this definition"></a></dt>
+<dd><dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.config.CollectionConfig.host">
+<span class="sig-name descname"><span class="pre">host</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#src.main.domain.config.CollectionConfig.host" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.config.CollectionConfig.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#src.main.domain.config.CollectionConfig.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.config.CollectionConfig.port">
+<span class="sig-name descname"><span class="pre">port</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#src.main.domain.config.CollectionConfig.port" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.main.domain.config.Config">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.domain.config.</span></span><span class="sig-name descname"><span class="pre">Config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">redis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.main.domain.config.RedisConfig" title="src.main.domain.config.RedisConfig"><span class="pre">RedisConfig</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">app</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.main.domain.config.AppConfig" title="src.main.domain.config.AppConfig"><span class="pre">AppConfig</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">collection</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.main.domain.config.CollectionConfig" title="src.main.domain.config.CollectionConfig"><span class="pre">CollectionConfig</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">jwt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.main.domain.config.JWTConfig" title="src.main.domain.config.JWTConfig"><span class="pre">JWTConfig</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/domain/config.html#Config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.domain.config.Config" title="Link to this definition"></a></dt>
+<dd><p>Main configuration model that combines all service configurations.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.config.Config.redis">
+<span class="sig-name descname"><span class="pre">redis</span></span><a class="headerlink" href="#src.main.domain.config.Config.redis" title="Link to this definition"></a></dt>
+<dd><p>Redis configuration</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#src.main.domain.config.RedisConfig" title="src.main.domain.config.RedisConfig">RedisConfig</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.config.Config.app">
+<span class="sig-name descname"><span class="pre">app</span></span><a class="headerlink" href="#src.main.domain.config.Config.app" title="Link to this definition"></a></dt>
+<dd><p>Application configuration</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#src.main.domain.config.AppConfig" title="src.main.domain.config.AppConfig">AppConfig</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.config.Config.collection">
+<span class="sig-name descname"><span class="pre">collection</span></span><a class="headerlink" href="#src.main.domain.config.Config.collection" title="Link to this definition"></a></dt>
+<dd><p>Collection service configuration</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#src.main.domain.config.CollectionConfig" title="src.main.domain.config.CollectionConfig">CollectionConfig</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.config.Config.jwt">
+<span class="sig-name descname"><span class="pre">jwt</span></span><a class="headerlink" href="#src.main.domain.config.Config.jwt" title="Link to this definition"></a></dt>
+<dd><p>JWT configuration</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#src.main.domain.config.JWTConfig" title="src.main.domain.config.JWTConfig">JWTConfig</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.domain.config.Config.from_yaml">
+<span class="sig-name descname"><span class="pre">from_yaml</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/domain/config.html#Config.from_yaml"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.domain.config.Config.from_yaml" title="Link to this definition"></a></dt>
+<dd><p>Loads configuration from YAML file</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id25">
+<span class="sig-name descname"><span class="pre">app</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#src.main.domain.config.AppConfig" title="src.main.domain.config.AppConfig"><span class="pre">AppConfig</span></a></em><a class="headerlink" href="#id25" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id26">
+<span class="sig-name descname"><span class="pre">collection</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#src.main.domain.config.CollectionConfig" title="src.main.domain.config.CollectionConfig"><span class="pre">CollectionConfig</span></a></em><a class="headerlink" href="#id26" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="id27">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_yaml</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#src.main.domain.config.Config" title="src.main.domain.config.Config"><span class="pre">Config</span></a></span></span><a class="reference internal" href="../_modules/src/main/domain/config.html#Config.from_yaml"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id27" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id28">
+<span class="sig-name descname"><span class="pre">jwt</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#src.main.domain.config.JWTConfig" title="src.main.domain.config.JWTConfig"><span class="pre">JWTConfig</span></a></em><a class="headerlink" href="#id28" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.config.Config.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#src.main.domain.config.Config.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id29">
+<span class="sig-name descname"><span class="pre">redis</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#src.main.domain.config.RedisConfig" title="src.main.domain.config.RedisConfig"><span class="pre">RedisConfig</span></a></em><a class="headerlink" href="#id29" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.main.domain.config.JWTConfig">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.domain.config.</span></span><span class="sig-name descname"><span class="pre">JWTConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">public_key_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">algorithm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/domain/config.html#JWTConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.domain.config.JWTConfig" title="Link to this definition"></a></dt>
+<dd><dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.config.JWTConfig.algorithm">
+<span class="sig-name descname"><span class="pre">algorithm</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#src.main.domain.config.JWTConfig.algorithm" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.config.JWTConfig.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#src.main.domain.config.JWTConfig.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.config.JWTConfig.public_key_path">
+<span class="sig-name descname"><span class="pre">public_key_path</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#src.main.domain.config.JWTConfig.public_key_path" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.main.domain.config.RedisConfig">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.domain.config.</span></span><span class="sig-name descname"><span class="pre">RedisConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/domain/config.html#RedisConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.domain.config.RedisConfig" title="Link to this definition"></a></dt>
+<dd><dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.config.RedisConfig.host">
+<span class="sig-name descname"><span class="pre">host</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#src.main.domain.config.RedisConfig.host" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.config.RedisConfig.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#src.main.domain.config.RedisConfig.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.config.RedisConfig.port">
+<span class="sig-name descname"><span class="pre">port</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#src.main.domain.config.RedisConfig.port" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="clients.html" class="btn btn-neutral float-left" title="Clients" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="exceptions.html" class="btn btn-neutral float-right" title="Exceptions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Yevhenii Bilous.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

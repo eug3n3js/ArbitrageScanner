@@ -1,0 +1,233 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEX Clients &mdash; Exchange Collection Service  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Blockchain Data Clients" href="blockchain_data_clients.html" />
+    <link rel="prev" title="CEX Clients" href="cex_clients.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Exchange Collection Service
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../clients.html">Clients</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="common.html">Common Clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cex_clients.html">CEX Clients</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">DEX Clients</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.clients.dex_clients.odos_client.OdosClient"><code class="docutils literal notranslate"><span class="pre">OdosClient</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#main.clients.dex_clients.odos_client.OdosClient.BASE_URL"><code class="docutils literal notranslate"><span class="pre">OdosClient.BASE_URL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#main.clients.dex_clients.odos_client.OdosClient.__init__"><code class="docutils literal notranslate"><span class="pre">OdosClient.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#main.clients.dex_clients.odos_client.OdosClient.get_client_name"><code class="docutils literal notranslate"><span class="pre">OdosClient.get_client_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#main.clients.dex_clients.odos_client.OdosClient.get_prices"><code class="docutils literal notranslate"><span class="pre">OdosClient.get_prices()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#main.clients.dex_clients.odos_client.OdosClient.simulate_swap"><code class="docutils literal notranslate"><span class="pre">OdosClient.simulate_swap()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="blockchain_data_clients.html">Blockchain Data Clients</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../managers.html">Managers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../domain.html">Domain Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exceptions.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../enums.html">Enums</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Exchange Collection Service</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../clients.html">Clients</a></li>
+      <li class="breadcrumb-item active">DEX Clients</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/clients/dex_clients.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-main.clients.dex_clients.odos_client">
+<span id="dex-clients"></span><h1>DEX Clients<a class="headerlink" href="#module-main.clients.dex_clients.odos_client" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="main.clients.dex_clients.odos_client.OdosClient">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">OdosClient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_retry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request_timeout</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/main/clients/dex_clients/odos_client.html#OdosClient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.clients.dex_clients.odos_client.OdosClient" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="common.html#main.clients.common.base_client.BaseClient" title="main.clients.common.base_client.BaseClient"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseClient</span></code></a></p>
+<p>Client for interacting with the Odos decentralized exchange API.</p>
+<p>This class provides functionality for:
+- Getting token prices across different chains
+- Simulating token swaps
+- Managing DEX-specific operations</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>max_retry</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+<li><p><strong>request_timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.clients.dex_clients.odos_client.OdosClient.BASE_URL">
+<span class="sig-name descname"><span class="pre">BASE_URL</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'https://api.odos.xyz'</span></em><a class="headerlink" href="#main.clients.dex_clients.odos_client.OdosClient.BASE_URL" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.clients.dex_clients.odos_client.OdosClient.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_retry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request_timeout</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/main/clients/dex_clients/odos_client.html#OdosClient.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.clients.dex_clients.odos_client.OdosClient.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initialize the Odos client.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>max_retry</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>) – Maximum number of retry attempts</p></li>
+<li><p><strong>request_timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>) – Request timeout in seconds</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.clients.dex_clients.odos_client.OdosClient.get_client_name">
+<span class="sig-name descname"><span class="pre">get_client_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/main/clients/dex_clients/odos_client.html#OdosClient.get_client_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.clients.dex_clients.odos_client.OdosClient.get_client_name" title="Link to this definition"></a></dt>
+<dd><p>Get the name of the client.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Name of the client (ODOS)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.clients.dex_clients.odos_client.OdosClient.get_prices">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_prices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chain</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">contract_addresses</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/main/clients/dex_clients/odos_client.html#OdosClient.get_prices"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.clients.dex_clients.odos_client.OdosClient.get_prices" title="Link to this definition"></a></dt>
+<dd><p>Get prices for multiple tokens on a specific chain.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>chain</strong> (<a class="reference internal" href="../enums.html#main.enums.chain_enum.ChainEnum" title="main.enums.chain_enum.ChainEnum"><em>ChainEnum</em></a>) – Blockchain network</p></li>
+<li><p><strong>contract_addresses</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a><em>]</em>) – List of token contract addresses</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dictionary mapping contract addresses to their prices in USDT</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.13)">dict</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.clients.dex_clients.odos_client.OdosClient.simulate_swap">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">simulate_swap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chain</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amount</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">src_ca</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst_ca</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">src_decimals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst_decimals</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/main/clients/dex_clients/odos_client.html#OdosClient.simulate_swap"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.clients.dex_clients.odos_client.OdosClient.simulate_swap" title="Link to this definition"></a></dt>
+<dd><p>Simulate a token swap on Odos.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>chain</strong> (<a class="reference internal" href="../enums.html#main.enums.chain_enum.ChainEnum" title="main.enums.chain_enum.ChainEnum"><em>ChainEnum</em></a>) – Blockchain network</p></li>
+<li><p><strong>amount</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>) – Amount of source token to swap</p></li>
+<li><p><strong>src_ca</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>) – Source token contract address</p></li>
+<li><p><strong>dst_ca</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>) – Destination token contract address</p></li>
+<li><p><strong>src_decimals</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>) – Number of decimals for source token</p></li>
+<li><p><strong>dst_decimals</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>) – Number of decimals for destination token</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Simulation results including output amount and fees</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../domain.html#main.domain.response_dto.SwapSimulationResponse" title="main.domain.response_dto.SwapSimulationResponse">SwapSimulationResponse</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="../exceptions.html#main.exceptions.exceptions.ServiceUnavailableError" title="main.exceptions.exceptions.ServiceUnavailableError"><strong>ServiceUnavailableError</strong></a> – If the service is unavailable</p></li>
+<li><p><a class="reference internal" href="../exceptions.html#main.exceptions.exceptions.DataValidationError" title="main.exceptions.exceptions.DataValidationError"><strong>DataValidationError</strong></a> – If the response data is invalid</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="cex_clients.html" class="btn btn-neutral float-left" title="CEX Clients" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="blockchain_data_clients.html" class="btn btn-neutral float-right" title="Blockchain Data Clients" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

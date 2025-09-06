@@ -1,0 +1,326 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clients &mdash; User Service 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Domain Models" href="domain.html" />
+    <link rel="prev" title="Authentication Service" href="auth.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            User Service
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="auth.html">Authentication Service</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Clients</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#redis-client">Redis Client</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.clients.redis.RedisClient"><code class="docutils literal notranslate"><span class="pre">RedisClient</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.clients.redis.RedisClient.redis"><code class="docutils literal notranslate"><span class="pre">RedisClient.redis</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.clients.redis.RedisClient.ttl"><code class="docutils literal notranslate"><span class="pre">RedisClient.ttl</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.clients.redis.RedisClient.delete_refresh"><code class="docutils literal notranslate"><span class="pre">RedisClient.delete_refresh()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.clients.redis.RedisClient.get_orderbook"><code class="docutils literal notranslate"><span class="pre">RedisClient.get_orderbook()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.clients.redis.RedisClient.get_refresh_by_id"><code class="docutils literal notranslate"><span class="pre">RedisClient.get_refresh_by_id()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.clients.redis.RedisClient.save_orderbook"><code class="docutils literal notranslate"><span class="pre">RedisClient.save_orderbook()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.clients.redis.RedisClient.save_refresh"><code class="docutils literal notranslate"><span class="pre">RedisClient.save_refresh()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.clients.redis.RedisClient.save_setting"><code class="docutils literal notranslate"><span class="pre">RedisClient.save_setting()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#collection-client">Collection Client</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.clients.collection_client.CollectionClient"><code class="docutils literal notranslate"><span class="pre">CollectionClient</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.clients.collection_client.CollectionClient.base_url"><code class="docutils literal notranslate"><span class="pre">CollectionClient.base_url</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.clients.collection_client.CollectionClient.get_cex_order_book"><code class="docutils literal notranslate"><span class="pre">CollectionClient.get_cex_order_book()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.main.clients.collection_client.CollectionClient.get_swap_simulation"><code class="docutils literal notranslate"><span class="pre">CollectionClient.get_swap_simulation()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="domain.html">Domain Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dto.html">Data Transfer Objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistence.html">Persistence Layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="routers.html">API Routers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utils.html">Utilities</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">User Service</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Clients</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/clients.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="clients">
+<h1>Clients<a class="headerlink" href="#clients" title="Link to this heading"></a></h1>
+<section id="redis-client">
+<h2>Redis Client<a class="headerlink" href="#redis-client" title="Link to this heading"></a></h2>
+<dl class="py class" id="module-src.main.clients.redis">
+<dt class="sig sig-object py" id="src.main.clients.redis.RedisClient">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.clients.redis.</span></span><span class="sig-name descname"><span class="pre">RedisClient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">redis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Redis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ttl</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">48</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/clients/redis.html#RedisClient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.clients.redis.RedisClient" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Redis client.</p>
+<p>This class defines the Redis client.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.clients.redis.RedisClient.redis">
+<span class="sig-name descname"><span class="pre">redis</span></span><a class="headerlink" href="#src.main.clients.redis.RedisClient.redis" title="Link to this definition"></a></dt>
+<dd><p>The Redis client</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Redis</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.clients.redis.RedisClient.ttl">
+<span class="sig-name descname"><span class="pre">ttl</span></span><a class="headerlink" href="#src.main.clients.redis.RedisClient.ttl" title="Link to this definition"></a></dt>
+<dd><p>The TTL for the Redis client (default: 48 hours)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.clients.redis.RedisClient.delete_refresh">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">delete_refresh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/clients/redis.html#RedisClient.delete_refresh"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.clients.redis.RedisClient.delete_refresh" title="Link to this definition"></a></dt>
+<dd><p>Delete the refresh token.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>user_id</strong> (<em>int</em>) – The user ID</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.clients.redis.RedisClient.get_orderbook">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_orderbook</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="dto.html#src.main.dto.cex_swap_simulation.OrderBook" title="src.main.dto.cex_swap_simulation.OrderBook"><span class="pre">OrderBook</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/src/main/clients/redis.html#RedisClient.get_orderbook"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.clients.redis.RedisClient.get_orderbook" title="Link to this definition"></a></dt>
+<dd><p>Get the orderbook.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cex</strong> (<em>str</em>) – The CEX</p></li>
+<li><p><strong>coin</strong> (<em>str</em>) – The coin</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The orderbook</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="dto.html#src.main.dto.cex_swap_simulation.OrderBook" title="src.main.dto.cex_swap_simulation.OrderBook">OrderBook</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.clients.redis.RedisClient.get_refresh_by_id">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_refresh_by_id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/src/main/clients/redis.html#RedisClient.get_refresh_by_id"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.clients.redis.RedisClient.get_refresh_by_id" title="Link to this definition"></a></dt>
+<dd><p>Get the refresh token by user ID.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>user_id</strong> (<em>int</em>) – The user ID</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The refresh token</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.clients.redis.RedisClient.save_orderbook">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">save_orderbook</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">orderbook</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="dto.html#src.main.dto.cex_swap_simulation.OrderBook" title="src.main.dto.cex_swap_simulation.OrderBook"><span class="pre">OrderBook</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ttl</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/clients/redis.html#RedisClient.save_orderbook"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.clients.redis.RedisClient.save_orderbook" title="Link to this definition"></a></dt>
+<dd><p>Save the orderbook.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>orderbook</strong> (<a class="reference internal" href="dto.html#src.main.dto.cex_swap_simulation.OrderBook" title="src.main.dto.cex_swap_simulation.OrderBook"><em>OrderBook</em></a>) – The orderbook</p></li>
+<li><p><strong>cex</strong> (<em>str</em>) – The CEX</p></li>
+<li><p><strong>coin</strong> (<em>str</em>) – The coin</p></li>
+<li><p><strong>ttl</strong> (<em>int</em>) – The TTL for the orderbook</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.clients.redis.RedisClient.save_refresh">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">save_refresh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">token_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/clients/redis.html#RedisClient.save_refresh"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.clients.redis.RedisClient.save_refresh" title="Link to this definition"></a></dt>
+<dd><p>Save the refresh token.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>user_id</strong> (<em>int</em>) – The user ID</p></li>
+<li><p><strong>token_id</strong> (<em>str</em>) – The token ID</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.clients.redis.RedisClient.save_setting">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">save_setting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">setting</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="dto.html#src.main.dto.setting.SettingBase" title="src.main.dto.setting.SettingBase"><span class="pre">SettingBase</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ttl</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/clients/redis.html#RedisClient.save_setting"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.clients.redis.RedisClient.save_setting" title="Link to this definition"></a></dt>
+<dd><p>Save the setting.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>setting</strong> (<a class="reference internal" href="dto.html#src.main.dto.setting.SettingBase" title="src.main.dto.setting.SettingBase"><em>SettingBase</em></a>) – The setting</p></li>
+<li><p><strong>user_id</strong> (<em>int</em>) – The user ID</p></li>
+<li><p><strong>ttl</strong> (<em>int</em>) – The TTL for the setting</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="collection-client">
+<h2>Collection Client<a class="headerlink" href="#collection-client" title="Link to this heading"></a></h2>
+<dl class="py class" id="module-src.main.clients.collection_client">
+<dt class="sig sig-object py" id="src.main.clients.collection_client.CollectionClient">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.clients.collection_client.</span></span><span class="sig-name descname"><span class="pre">CollectionClient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/clients/collection_client.html#CollectionClient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.clients.collection_client.CollectionClient" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Collection client.</p>
+<p>This class defines the Collection client.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.clients.collection_client.CollectionClient.base_url">
+<span class="sig-name descname"><span class="pre">base_url</span></span><a class="headerlink" href="#src.main.clients.collection_client.CollectionClient.base_url" title="Link to this definition"></a></dt>
+<dd><p>The base URL of the collection</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.clients.collection_client.CollectionClient.get_cex_order_book">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_cex_order_book</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="dto.html#src.main.dto.cex_swap_simulation.OrderBook" title="src.main.dto.cex_swap_simulation.OrderBook"><span class="pre">OrderBook</span></a></span></span><a class="reference internal" href="../_modules/src/main/clients/collection_client.html#CollectionClient.get_cex_order_book"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.clients.collection_client.CollectionClient.get_cex_order_book" title="Link to this definition"></a></dt>
+<dd><p>Get the CEX order book.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>coin</strong> (<em>str</em>) – The coin to get the order book for</p></li>
+<li><p><strong>cex</strong> (<em>str</em>) – The CEX to get the order book for</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The order book for the coin and CEX</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="dto.html#src.main.dto.cex_swap_simulation.OrderBook" title="src.main.dto.cex_swap_simulation.OrderBook">OrderBook</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.clients.collection_client.CollectionClient.get_swap_simulation">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_swap_simulation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">body</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="dto.html#src.main.dto.dex_swap_simulation.DexSwapSimulationInput" title="src.main.dto.dex_swap_simulation.DexSwapSimulationInput"><span class="pre">DexSwapSimulationInput</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="dto.html#src.main.dto.dex_swap_simulation.DexSwapSimulationResponse" title="src.main.dto.dex_swap_simulation.DexSwapSimulationResponse"><span class="pre">DexSwapSimulationResponse</span></a></span></span><a class="reference internal" href="../_modules/src/main/clients/collection_client.html#CollectionClient.get_swap_simulation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.clients.collection_client.CollectionClient.get_swap_simulation" title="Link to this definition"></a></dt>
+<dd><p>Get the swap simulation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>body</strong> (<a class="reference internal" href="dto.html#src.main.dto.dex_swap_simulation.DexSwapSimulationInput" title="src.main.dto.dex_swap_simulation.DexSwapSimulationInput"><em>DexSwapSimulationInput</em></a>) – The body of the request</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The swap simulation response</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="dto.html#src.main.dto.dex_swap_simulation.DexSwapSimulationResponse" title="src.main.dto.dex_swap_simulation.DexSwapSimulationResponse">DexSwapSimulationResponse</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="auth.html" class="btn btn-neutral float-left" title="Authentication Service" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="domain.html" class="btn btn-neutral float-right" title="Domain Models" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Yevhenii Bilous.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

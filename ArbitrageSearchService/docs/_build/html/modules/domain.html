@@ -1,0 +1,370 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Domain Models &mdash; Arbitrage Search Service 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Enums" href="enums.html" />
+    <link rel="prev" title="Redis Client" href="redis_client.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Arbitrage Search Service
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="redis_client.html">Redis Client</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Domain Models</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.cex"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.cex</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.direction"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.direction</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.name"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.spread"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.spread</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.price"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.price</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.withdraw_fee"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.withdraw_fee</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.deposit_time"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.deposit_time</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.serialize_cex_enum"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.serialize_cex_enum()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.serialize_dir_enum"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.serialize_dir_enum()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.model_config"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunity.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunities"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.coin_contract"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.coin_contract</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.chain"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.chain</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.dex"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.dex</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.price"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.price</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.cex_list"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.cex_list</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.serialize_chain_enum"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.serialize_chain_enum()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.serialize_dex_enum"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.serialize_dex_enum()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.model_config"><code class="docutils literal notranslate"><span class="pre">ArbitrageOpportunities.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#src.main.domain.coin.CexCoin"><code class="docutils literal notranslate"><span class="pre">CexCoin</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.coin.CexCoin.name"><code class="docutils literal notranslate"><span class="pre">CexCoin.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.coin.CexCoin.cex"><code class="docutils literal notranslate"><span class="pre">CexCoin.cex</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.coin.CexCoin.min_confirmation"><code class="docutils literal notranslate"><span class="pre">CexCoin.min_confirmation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.coin.CexCoin.withdraw_fee"><code class="docutils literal notranslate"><span class="pre">CexCoin.withdraw_fee</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.coin.CexCoin.taker_fee"><code class="docutils literal notranslate"><span class="pre">CexCoin.taker_fee</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.coin.CexCoin.model_config"><code class="docutils literal notranslate"><span class="pre">CexCoin.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#src.main.domain.coin.ChainCoin"><code class="docutils literal notranslate"><span class="pre">ChainCoin</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.coin.ChainCoin.address"><code class="docutils literal notranslate"><span class="pre">ChainCoin.address</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.coin.ChainCoin.chain"><code class="docutils literal notranslate"><span class="pre">ChainCoin.chain</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.coin.ChainCoin.centralized_exchange"><code class="docutils literal notranslate"><span class="pre">ChainCoin.centralized_exchange</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.domain.coin.ChainCoin.model_config"><code class="docutils literal notranslate"><span class="pre">ChainCoin.model_config</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="enums.html">Enums</a></li>
+<li class="toctree-l1"><a class="reference internal" href="search.html">SearchEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Arbitrage Search Service</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Domain Models</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/domain.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="domain-models">
+<h1>Domain Models<a class="headerlink" href="#domain-models" title="Link to this heading"></a></h1>
+<dl class="py class" id="module-src.main.domain.arbitrage_opportunity">
+<dt class="sig sig-object py" id="src.main.domain.arbitrage_opportunity.ArbitrageOpportunity">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ArbitrageOpportunity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">cex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="enums.html#src.main.enums.cex_enum.CentralizedExchangeEnum" title="src.main.enums.cex_enum.CentralizedExchangeEnum"><span class="pre">CentralizedExchangeEnum</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DirectionEnum</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">spread</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">price</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">withdraw_fee</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">deposit_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/domain/arbitrage_opportunity.html#ArbitrageOpportunity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Represents a single arbitrage opportunity between exchanges.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cex</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>) – Centralized exchange name</p></li>
+<li><p><strong>direction</strong> (<em>DirectionEnum</em>) – Trading direction (DEX_CEX or CEX_DEX)</p></li>
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>) – Coin name</p></li>
+<li><p><strong>spread</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>) – Potential profit spread</p></li>
+<li><p><strong>price</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>) – Current price</p></li>
+<li><p><strong>withdraw_fee</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>) – Withdrawal fee</p></li>
+<li><p><strong>deposit_time</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>) – Estimated deposit time</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.cex">
+<span class="sig-name descname"><span class="pre">cex</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="enums.html#src.main.enums.cex_enum.CentralizedExchangeEnum" title="src.main.enums.cex_enum.CentralizedExchangeEnum"><span class="pre">CentralizedExchangeEnum</span></a></em><a class="headerlink" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.cex" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.direction">
+<span class="sig-name descname"><span class="pre">direction</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DirectionEnum</span></em><a class="headerlink" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.direction" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.name">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></em><a class="headerlink" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.spread">
+<span class="sig-name descname"><span class="pre">spread</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a></em><a class="headerlink" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.spread" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.price">
+<span class="sig-name descname"><span class="pre">price</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a></em><a class="headerlink" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.price" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.withdraw_fee">
+<span class="sig-name descname"><span class="pre">withdraw_fee</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a></em><a class="headerlink" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.withdraw_fee" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.deposit_time">
+<span class="sig-name descname"><span class="pre">deposit_time</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a></em><a class="headerlink" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.deposit_time" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.serialize_cex_enum">
+<span class="sig-name descname"><span class="pre">serialize_cex_enum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="enums.html#src.main.enums.cex_enum.CentralizedExchangeEnum" title="src.main.enums.cex_enum.CentralizedExchangeEnum"><span class="pre">CentralizedExchangeEnum</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/src/main/domain/arbitrage_opportunity.html#ArbitrageOpportunity.serialize_cex_enum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.serialize_cex_enum" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.serialize_dir_enum">
+<span class="sig-name descname"><span class="pre">serialize_dir_enum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DirectionEnum</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/src/main/domain/arbitrage_opportunity.html#ArbitrageOpportunity.serialize_dir_enum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.serialize_dir_enum" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.main.domain.arbitrage_opportunity.ArbitrageOpportunities">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ArbitrageOpportunities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">coin_contract</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">chain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="enums.html#src.main.enums.chain_enum.ChainEnum" title="src.main.enums.chain_enum.ChainEnum"><span class="pre">ChainEnum</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="enums.html#src.main.enums.dex_enum.DecentralizedExchangeEnum" title="src.main.enums.dex_enum.DecentralizedExchangeEnum"><span class="pre">DecentralizedExchangeEnum</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">price</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cex_list</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity" title="src.main.domain.arbitrage_opportunity.ArbitrageOpportunity"><span class="pre">ArbitrageOpportunity</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/domain/arbitrage_opportunity.html#ArbitrageOpportunities"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunities" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Collection of arbitrage opportunities for a specific coin.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>coin_contract</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>) – Coin contract address</p></li>
+<li><p><strong>chain</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>) – Blockchain network</p></li>
+<li><p><strong>dex</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>) – Decentralized exchange name</p></li>
+<li><p><strong>price</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>) – Current DEX price</p></li>
+<li><p><strong>cex_list</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><em>list</em></a><em>[</em><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity" title="src.main.domain.arbitrage_opportunity.ArbitrageOpportunity"><em>ArbitrageOpportunity</em></a><em>]</em>) – List of opportunities with CEX exchanges</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.coin_contract">
+<span class="sig-name descname"><span class="pre">coin_contract</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></em><a class="headerlink" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.coin_contract" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.chain">
+<span class="sig-name descname"><span class="pre">chain</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="enums.html#src.main.enums.chain_enum.ChainEnum" title="src.main.enums.chain_enum.ChainEnum"><span class="pre">ChainEnum</span></a></em><a class="headerlink" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.chain" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.dex">
+<span class="sig-name descname"><span class="pre">dex</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="enums.html#src.main.enums.dex_enum.DecentralizedExchangeEnum" title="src.main.enums.dex_enum.DecentralizedExchangeEnum"><span class="pre">DecentralizedExchangeEnum</span></a></em><a class="headerlink" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.dex" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.price">
+<span class="sig-name descname"><span class="pre">price</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a></em><a class="headerlink" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.price" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.cex_list">
+<span class="sig-name descname"><span class="pre">cex_list</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunity" title="src.main.domain.arbitrage_opportunity.ArbitrageOpportunity"><span class="pre">ArbitrageOpportunity</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.cex_list" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.serialize_chain_enum">
+<span class="sig-name descname"><span class="pre">serialize_chain_enum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="enums.html#src.main.enums.chain_enum.ChainEnum" title="src.main.enums.chain_enum.ChainEnum"><span class="pre">ChainEnum</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/src/main/domain/arbitrage_opportunity.html#ArbitrageOpportunities.serialize_chain_enum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.serialize_chain_enum" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.serialize_dex_enum">
+<span class="sig-name descname"><span class="pre">serialize_dex_enum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="enums.html#src.main.enums.dex_enum.DecentralizedExchangeEnum" title="src.main.enums.dex_enum.DecentralizedExchangeEnum"><span class="pre">DecentralizedExchangeEnum</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/src/main/domain/arbitrage_opportunity.html#ArbitrageOpportunities.serialize_dex_enum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.serialize_dex_enum" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#src.main.domain.arbitrage_opportunity.ArbitrageOpportunities.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class" id="module-src.main.domain.coin">
+<dt class="sig sig-object py" id="src.main.domain.coin.CexCoin">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">CexCoin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="enums.html#src.main.enums.cex_enum.CentralizedExchangeEnum" title="src.main.enums.cex_enum.CentralizedExchangeEnum"><span class="pre">CentralizedExchangeEnum</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_confirmation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">withdraw_fee</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">taker_fee</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/domain/coin.html#CexCoin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.domain.coin.CexCoin" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Represents a coin on a centralized exchange.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>) – Name of the coin</p></li>
+<li><p><strong>cex</strong> (<a class="reference internal" href="enums.html#src.main.enums.cex_enum.CentralizedExchangeEnum" title="src.main.enums.cex_enum.CentralizedExchangeEnum"><em>CentralizedExchangeEnum</em></a>) – Exchange where the coin is listed</p></li>
+<li><p><strong>min_confirmation</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>) – Minimum number of confirmations required</p></li>
+<li><p><strong>withdraw_fee</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>) – Fee for withdrawing the coin</p></li>
+<li><p><strong>taker_fee</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>) – Fee for taking orders on the exchange</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.coin.CexCoin.name">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></em><a class="headerlink" href="#src.main.domain.coin.CexCoin.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.coin.CexCoin.cex">
+<span class="sig-name descname"><span class="pre">cex</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="enums.html#src.main.enums.cex_enum.CentralizedExchangeEnum" title="src.main.enums.cex_enum.CentralizedExchangeEnum"><span class="pre">CentralizedExchangeEnum</span></a></em><a class="headerlink" href="#src.main.domain.coin.CexCoin.cex" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.coin.CexCoin.min_confirmation">
+<span class="sig-name descname"><span class="pre">min_confirmation</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#src.main.domain.coin.CexCoin.min_confirmation" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.coin.CexCoin.withdraw_fee">
+<span class="sig-name descname"><span class="pre">withdraw_fee</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a></em><a class="headerlink" href="#src.main.domain.coin.CexCoin.withdraw_fee" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.coin.CexCoin.taker_fee">
+<span class="sig-name descname"><span class="pre">taker_fee</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a></em><a class="headerlink" href="#src.main.domain.coin.CexCoin.taker_fee" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.coin.CexCoin.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#src.main.domain.coin.CexCoin.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.main.domain.coin.ChainCoin">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ChainCoin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">address</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">chain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="enums.html#src.main.enums.chain_enum.ChainEnum" title="src.main.enums.chain_enum.ChainEnum"><span class="pre">ChainEnum</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">centralized_exchange</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#src.main.domain.coin.CexCoin" title="src.main.domain.coin.CexCoin"><span class="pre">CexCoin</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/domain/coin.html#ChainCoin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.domain.coin.ChainCoin" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Represents a coin on a blockchain.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>address</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>) – Smart contract address of the coin</p></li>
+<li><p><strong>chain</strong> (<a class="reference internal" href="enums.html#src.main.enums.chain_enum.ChainEnum" title="src.main.enums.chain_enum.ChainEnum"><em>ChainEnum</em></a>) – Blockchain network</p></li>
+<li><p><strong>centralized_exchange</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><em>list</em></a><em>[</em><a class="reference internal" href="#src.main.domain.coin.CexCoin" title="src.main.domain.coin.CexCoin"><em>CexCoin</em></a><em>]</em>) – List of CEX listings for this coin</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.coin.ChainCoin.address">
+<span class="sig-name descname"><span class="pre">address</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></em><a class="headerlink" href="#src.main.domain.coin.ChainCoin.address" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.coin.ChainCoin.chain">
+<span class="sig-name descname"><span class="pre">chain</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="enums.html#src.main.enums.chain_enum.ChainEnum" title="src.main.enums.chain_enum.ChainEnum"><span class="pre">ChainEnum</span></a></em><a class="headerlink" href="#src.main.domain.coin.ChainCoin.chain" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.coin.ChainCoin.centralized_exchange">
+<span class="sig-name descname"><span class="pre">centralized_exchange</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#src.main.domain.coin.CexCoin" title="src.main.domain.coin.CexCoin"><span class="pre">CexCoin</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#src.main.domain.coin.ChainCoin.centralized_exchange" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.domain.coin.ChainCoin.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#src.main.domain.coin.ChainCoin.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="redis_client.html" class="btn btn-neutral float-left" title="Redis Client" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="enums.html" class="btn btn-neutral float-right" title="Enums" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Yevhenii Bilous.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

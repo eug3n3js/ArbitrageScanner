@@ -1,0 +1,50 @@
+# Test your FastAPI endpoints
+
+POST http://localhost:8000/recentVol
+Content-Type: application/json
+Accept: application/json
+
+{
+  "cex": "MEXC",
+  "coin": "SOL"
+}
+
+###
+
+POST http://localhost:8000//orderBook
+Content-Type: application/json
+Accept: application/json
+
+{
+  "cex": "KUCOIN",
+  "coin": "SO"
+}
+
+###
+POST http://localhost:8000//onchainStats
+Content-Type: application/json
+Accept: application/json
+
+{
+  "ca": "0xA64455a4553C9034236734FadDAddbb64aCE4Cc7",
+  "chain": "BSC"
+}
+
+###
+POST http://localhost:8000//swapSimulation
+Content-Type: application/json
+Accept: application/json
+
+{
+    "ca": "0xA64455a4553C9034236734FadDAddbb64aCE4Cc7",
+    "side": "BUY",
+    "chain": "BSC",
+    "amount": 100000000
+}
+
+
+
+
+
+
+###

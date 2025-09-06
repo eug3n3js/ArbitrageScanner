@@ -1,0 +1,245 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authentication Service &mdash; User Service 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            User Service
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <!-- Local TOC -->
+              <div class="local-toc"><ul>
+<li><a class="reference internal" href="#">Authentication Service</a><ul>
+<li><a class="reference internal" href="#src.main.services.auth_service.AuthService"><code class="docutils literal notranslate"><span class="pre">AuthService</span></code></a><ul>
+<li><a class="reference internal" href="#src.main.services.auth_service.AuthService.ACCESS_TYPE"><code class="docutils literal notranslate"><span class="pre">AuthService.ACCESS_TYPE</span></code></a></li>
+<li><a class="reference internal" href="#src.main.services.auth_service.AuthService.REFRESH_TYPE"><code class="docutils literal notranslate"><span class="pre">AuthService.REFRESH_TYPE</span></code></a></li>
+<li><a class="reference internal" href="#src.main.services.auth_service.AuthService.get_instance"><code class="docutils literal notranslate"><span class="pre">AuthService.get_instance()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.services.auth_service.AuthService.initialize"><code class="docutils literal notranslate"><span class="pre">AuthService.initialize()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.services.auth_service.AuthService.login"><code class="docutils literal notranslate"><span class="pre">AuthService.login()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.services.auth_service.AuthService.logout"><code class="docutils literal notranslate"><span class="pre">AuthService.logout()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.services.auth_service.AuthService.refresh"><code class="docutils literal notranslate"><span class="pre">AuthService.refresh()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.services.auth_service.AuthService.register"><code class="docutils literal notranslate"><span class="pre">AuthService.register()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">User Service</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Authentication Service</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/source/modules/auth.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="authentication-service">
+<h1>Authentication Service<a class="headerlink" href="#authentication-service" title="Link to this heading"></a></h1>
+<dl class="py class" id="module-src.main.services.auth_service">
+<dt class="sig sig-object py" id="src.main.services.auth_service.AuthService">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.services.auth_service.</span></span><span class="sig-name descname"><span class="pre">AuthService</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/services/auth_service.html#AuthService"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.services.auth_service.AuthService" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Authentication service implementing singleton pattern.</p>
+<p>Handles user authentication, token generation and validation.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.services.auth_service.AuthService.ACCESS_TYPE">
+<span class="sig-name descname"><span class="pre">ACCESS_TYPE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'access'</span></em><a class="headerlink" href="#src.main.services.auth_service.AuthService.ACCESS_TYPE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.services.auth_service.AuthService.REFRESH_TYPE">
+<span class="sig-name descname"><span class="pre">REFRESH_TYPE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'refresh'</span></em><a class="headerlink" href="#src.main.services.auth_service.AuthService.REFRESH_TYPE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.services.auth_service.AuthService.get_instance">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_instance</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#src.main.services.auth_service.AuthService" title="src.main.services.auth_service.AuthService"><span class="pre">AuthService</span></a></span></span><a class="reference internal" href="../../_modules/src/main/services/auth_service.html#AuthService.get_instance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.services.auth_service.AuthService.get_instance" title="Link to this definition"></a></dt>
+<dd><p>Gets singleton instance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Singleton instance</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#src.main.services.auth_service.AuthService" title="src.main.services.auth_service.AuthService">AuthService</a></p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>RuntimeError</strong> – If service is not initialized</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.services.auth_service.AuthService.initialize">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user_db</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="persistence.html#src.main.persistence.user.UserDb" title="src.main.persistence.user.UserDb"><span class="pre">UserDb</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">redis_client</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="clients.html#src.main.clients.redis.RedisClient" title="src.main.clients.redis.RedisClient"><span class="pre">RedisClient</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">expire_access</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expire_refresh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/services/auth_service.html#AuthService.initialize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.services.auth_service.AuthService.initialize" title="Link to this definition"></a></dt>
+<dd><p>Initializes AuthService singleton instance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>user_db</strong> (<a class="reference internal" href="persistence.html#src.main.persistence.user.UserDb" title="src.main.persistence.user.UserDb"><em>UserDb</em></a>) – User database instance</p></li>
+<li><p><strong>redis_client</strong> (<a class="reference internal" href="clients.html#src.main.clients.redis.RedisClient" title="src.main.clients.redis.RedisClient"><em>RedisClient</em></a>) – Redis client instance</p></li>
+<li><p><strong>expire_access</strong> (<em>int</em>) – Access token expiration time</p></li>
+<li><p><strong>expire_refresh</strong> (<em>int</em>) – Refresh token expiration time</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> – If service is already initialized</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.services.auth_service.AuthService.login">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">login</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user_in</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="dto.html#src.main.dto.user.UserLogin" title="src.main.dto.user.UserLogin"><span class="pre">UserLogin</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="dto.html#src.main.dto.token.TokenInfo" title="src.main.dto.token.TokenInfo"><span class="pre">TokenInfo</span></a></span></span><a class="reference internal" href="../../_modules/src/main/services/auth_service.html#AuthService.login"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.services.auth_service.AuthService.login" title="Link to this definition"></a></dt>
+<dd><p>Authenticates user and generates tokens.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>user_in</strong> (<a class="reference internal" href="dto.html#src.main.dto.user.UserLogin" title="src.main.dto.user.UserLogin"><em>UserLogin</em></a>) – User credentials</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Generated access and refresh tokens</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="dto.html#src.main.dto.token.TokenInfo" title="src.main.dto.token.TokenInfo">TokenInfo</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="exceptions.html#src.main.exceptions.exceptions.UserDoesNotExistsException" title="src.main.exceptions.exceptions.UserDoesNotExistsException"><strong>UserDoesNotExistsException</strong></a> – If user not found</p></li>
+<li><p><a class="reference internal" href="exceptions.html#src.main.exceptions.exceptions.InvalidPasswordException" title="src.main.exceptions.exceptions.InvalidPasswordException"><strong>InvalidPasswordException</strong></a> – If password is incorrect</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.services.auth_service.AuthService.logout">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">logout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/services/auth_service.html#AuthService.logout"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.services.auth_service.AuthService.logout" title="Link to this definition"></a></dt>
+<dd><p>Invalidates user’s refresh token.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>payload</strong> (<em>dict</em>) – JWT token payload</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#src.main.exceptions.exceptions.InvalidTokenException" title="src.main.exceptions.exceptions.InvalidTokenException"><strong>InvalidTokenException</strong></a> – If refresh token is invalid</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.services.auth_service.AuthService.refresh">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">refresh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="dto.html#src.main.dto.token.TokenInfo" title="src.main.dto.token.TokenInfo"><span class="pre">TokenInfo</span></a></span></span><a class="reference internal" href="../../_modules/src/main/services/auth_service.html#AuthService.refresh"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.services.auth_service.AuthService.refresh" title="Link to this definition"></a></dt>
+<dd><p>Refreshes access token using refresh token.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>payload</strong> (<em>dict</em>) – Refresh token payload</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>New access token</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="dto.html#src.main.dto.token.TokenInfo" title="src.main.dto.token.TokenInfo">TokenInfo</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#src.main.exceptions.exceptions.InvalidTokenException" title="src.main.exceptions.exceptions.InvalidTokenException"><strong>InvalidTokenException</strong></a> – If refresh token is invalid</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.main.services.auth_service.AuthService.register">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user_in</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="dto.html#src.main.dto.user.UserLogin" title="src.main.dto.user.UserLogin"><span class="pre">UserLogin</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="dto.html#src.main.dto.token.TokenInfo" title="src.main.dto.token.TokenInfo"><span class="pre">TokenInfo</span></a></span></span><a class="reference internal" href="../../_modules/src/main/services/auth_service.html#AuthService.register"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.services.auth_service.AuthService.register" title="Link to this definition"></a></dt>
+<dd><p>Registers new user and generates initial tokens.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>user_in</strong> (<a class="reference internal" href="dto.html#src.main.dto.user.UserLogin" title="src.main.dto.user.UserLogin"><em>UserLogin</em></a>) – New user credentials</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Generated access and refresh tokens</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="dto.html#src.main.dto.token.TokenInfo" title="src.main.dto.token.TokenInfo">TokenInfo</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Yevhenii Bilous.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

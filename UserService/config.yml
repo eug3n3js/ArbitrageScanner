@@ -1,0 +1,25 @@
+redis:
+  host:
+  port:
+
+collection:
+  host:
+  port:
+
+postgres:
+  host:
+  port:
+  db:
+  user:
+  password:
+
+jwt:
+  public_key_path:
+  private_key_path:
+  algorithm:
+  expire_access:
+  expire_refresh:
+
+app:
+  host:
+  port:

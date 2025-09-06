@@ -1,0 +1,199 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>main.utils.start_helper &mdash; Exchange Collection Service  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Exchange Collection Service
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Содержание:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules/clients.html">Clients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules/managers.html">Менеджеры</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules/utils.html">Утилиты</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules/domain.html">Доменные модели</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules/exceptions.html">Исключения</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules/enums.html">Перечисления</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Exchange Collection Service</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">main.utils.start_helper</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for main.utils.start_helper</h1><div class="highlight"><pre>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">asynccontextmanager</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">uvicorn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..managers.data_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataManager</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..utils.config_reader</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_app_config</span><span class="p">,</span> <span class="n">build_dependencies</span>
+
+
+<div class="viewcode-block" id="run_app">
+<a class="viewcode-back" href="../../../modules/utils.html#main.utils.start_helper.run_app">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_app</span><span class="p">(</span><span class="n">app_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Run the FastAPI application with the specified configuration.</span>
+<span class="sd">    </span>
+<span class="sd">    This function:</span>
+<span class="sd">    1. Reads the application configuration from config.yml</span>
+<span class="sd">    2. Starts the FastAPI application using uvicorn</span>
+<span class="sd">    3. Configures the server with the specified host, port, and number of workers</span>
+<span class="sd">    </span>
+<span class="sd">    Args:</span>
+<span class="sd">        app_name (str): Name of the FastAPI application instance</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="n">read_app_config</span><span class="p">(</span><span class="s2">&quot;config.yml&quot;</span><span class="p">)</span>
+    <span class="n">uvicorn</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;src.main.main:</span><span class="si">{</span><span class="n">app_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                <span class="n">host</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">host</span><span class="p">,</span>
+                <span class="n">port</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">port</span><span class="p">,</span>
+                <span class="n">workers</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">workers</span><span class="p">,</span>
+                <span class="n">reload</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="lifespan">
+<a class="viewcode-back" href="../../../modules/utils.html#main.utils.start_helper.lifespan">[docs]</a>
+<span class="nd">@asynccontextmanager</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">lifespan</span><span class="p">(</span><span class="n">fastapi_app</span><span class="p">:</span> <span class="n">FastAPI</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Manage the application lifecycle.</span>
+<span class="sd">    </span>
+<span class="sd">    This function handles the initialization and cleanup of the application:</span>
+<span class="sd">    1. Initializes the DataManager with dependencies from config.yml</span>
+<span class="sd">    2. Starts continuous price collection in the background</span>
+<span class="sd">    3. Yields control to the application</span>
+<span class="sd">    4. On shutdown, cancels the price collection task and closes all clients</span>
+<span class="sd">    </span>
+<span class="sd">    Args:</span>
+<span class="sd">        fastapi_app (FastAPI): FastAPI application instance</span>
+<span class="sd">        </span>
+<span class="sd">    Yields:</span>
+<span class="sd">        None: During the application&#39;s lifetime</span>
+<span class="sd">        </span>
+<span class="sd">    Note:</span>
+<span class="sd">        This function initializes the DataManager and starts continuous price collection.</span>
+<span class="sd">        When the application shuts down, it cancels the price collection task and closes all clients.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">manager_config</span> <span class="o">=</span> <span class="k">await</span> <span class="n">build_dependencies</span><span class="p">(</span><span class="s2">&quot;config.yml&quot;</span><span class="p">)</span>
+    <span class="n">DataManager</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">manager_config</span><span class="p">)</span>
+    <span class="n">task</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">DataManager</span><span class="o">.</span><span class="n">get_instance</span><span class="p">()</span><span class="o">.</span><span class="n">continuous_price_collection</span><span class="p">())</span>
+    <span class="k">yield</span>
+    <span class="n">task</span><span class="o">.</span><span class="n">cancel</span><span class="p">()</span>
+    <span class="k">await</span> <span class="n">DataManager</span><span class="o">.</span><span class="n">get_instance</span><span class="p">()</span><span class="o">.</span><span class="n">end_clients</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="configure_logging">
+<a class="viewcode-back" href="../../../modules/utils.html#main.utils.start_helper.configure_logging">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">configure_logging</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Configure application logging.</span>
+<span class="sd">    </span>
+<span class="sd">    This function sets up logging with the following features:</span>
+<span class="sd">    - Log level: ERROR</span>
+<span class="sd">    - Log file: log.log in the main directory</span>
+<span class="sd">    - Format: timestamp - logger name - level - file:line - message</span>
+<span class="sd">    </span>
+<span class="sd">    The logging configuration includes:</span>
+<span class="sd">    1. File handler for persistent logging</span>
+<span class="sd">    2. Stream handler for console output</span>
+<span class="sd">    3. Detailed log format with timestamps and source information</span>
+<span class="sd">    </span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">current_file</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+    <span class="n">main_dir</span> <span class="o">=</span> <span class="n">current_file</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">ERROR</span><span class="p">,</span>
+                        <span class="n">handlers</span><span class="o">=</span><span class="p">[</span>
+                            <span class="n">logging</span><span class="o">.</span><span class="n">FileHandler</span><span class="p">(</span><span class="n">main_dir</span> <span class="o">/</span> <span class="s2">&quot;log.log&quot;</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;a&quot;</span><span class="p">),</span>
+                            <span class="n">logging</span><span class="o">.</span><span class="n">StreamHandler</span><span class="p">()</span>
+                        <span class="p">],</span>
+                        <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">%(asctime)s</span><span class="s2"> - </span><span class="si">%(name)s</span><span class="s2"> - </span><span class="si">%(levelname)s</span><span class="s2"> - </span><span class="si">%(filename)s</span><span class="s2">:</span><span class="si">%(lineno)d</span><span class="s2"> - </span><span class="si">%(message)s</span><span class="s2">&quot;</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

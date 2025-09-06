@@ -1,0 +1,392 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>main.managers.data_manager &mdash; Exchange Collection Service  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Exchange Collection Service
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Содержание:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules/clients.html">Clients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules/managers.html">Менеджеры</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules/utils.html">Утилиты</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules/domain.html">Доменные модели</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules/exceptions.html">Исключения</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules/enums.html">Перечисления</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Exchange Collection Service</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">main.managers.data_manager</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for main.managers.data_manager</h1><div class="highlight"><pre>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">time</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..clients.cex_clients</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..clients.dex_clients</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..clients.blockchain_data_clients</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..redis_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">RedisClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..domain.coin</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChainCoin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..domain.response_dto</span><span class="w"> </span><span class="kn">import</span> <span class="n">VolumeResponse</span><span class="p">,</span> <span class="n">OnchainCoinDataResponse</span><span class="p">,</span> <span class="n">SwapSimulationResponse</span><span class="p">,</span> \
+    <span class="n">OrderBookResponse</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..domain.request_dto</span><span class="w"> </span><span class="kn">import</span> <span class="n">CexDataInput</span><span class="p">,</span> <span class="n">OnchainDataInput</span><span class="p">,</span> <span class="n">SwapSimulationInput</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..domain.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ManagerConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">CentralizedExchangeEnum</span><span class="p">,</span> <span class="n">ChainEnum</span><span class="p">,</span> <span class="n">DecentralizedExchangeEnum</span><span class="p">,</span> <span class="n">SideEnum</span>
+
+
+<div class="viewcode-block" id="DataManager">
+<a class="viewcode-back" href="../../../modules/managers.html#main.managers.data_manager.DataManager">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DataManager</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Singleton class for managing cryptocurrency data collection and processing.</span>
+<span class="sd">    </span>
+<span class="sd">    This class provides functionality for:</span>
+<span class="sd">    - Continuous price collection from CEX and DEX exchanges</span>
+<span class="sd">    - Managing client connections and data retrieval</span>
+<span class="sd">    - Handling coin lists and price updates</span>
+<span class="sd">    - Processing swap simulations and order book data</span>
+<span class="sd">    </span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">_instance</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+
+        <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">(</span><span class="n">DataManager</span><span class="p">,</span> <span class="bp">cls</span><span class="p">)</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span>
+
+<div class="viewcode-block" id="DataManager.__init__">
+<a class="viewcode-back" href="../../../modules/managers.html#main.managers.data_manager.DataManager.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">mexc_client_</span><span class="p">:</span> <span class="n">MexcClient</span><span class="p">,</span>
+                 <span class="n">bitget_client_</span><span class="p">:</span> <span class="n">BitgetClient</span><span class="p">,</span>
+                 <span class="n">kucoin_client_</span><span class="p">:</span> <span class="n">KucoinClient</span><span class="p">,</span>
+                 <span class="n">jupiter_client_</span><span class="p">:</span> <span class="n">JupiterClient</span><span class="p">,</span>
+                 <span class="n">odos_client_</span><span class="p">:</span> <span class="n">OdosClient</span><span class="p">,</span>
+                 <span class="n">dexscreener_client_</span><span class="p">:</span> <span class="n">DexscreenerClient</span><span class="p">,</span>
+                 <span class="n">moralis_client_</span><span class="p">:</span> <span class="n">MoralisClient</span><span class="p">,</span>
+                 <span class="n">redis_client_</span><span class="p">:</span> <span class="n">RedisClient</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize the data manager with required clients.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            mexc_client_ (MexcClient): MEXC exchange client</span>
+<span class="sd">            bitget_client_ (BitgetClient): Bitget exchange client</span>
+<span class="sd">            kucoin_client_ (KucoinClient): KuCoin exchange client</span>
+<span class="sd">            jupiter_client_ (JupiterClient): Jupiter DEX client</span>
+<span class="sd">            odos_client_ (OdosClient): Odos DEX client</span>
+<span class="sd">            dexscreener_client_ (DexscreenerClient): Dexscreener API client</span>
+<span class="sd">            moralis_client_ (MoralisClient): Moralis API client</span>
+<span class="sd">            redis_client_ (RedisClient): Redis client</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;_initialized&#39;</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_cex_clients_dict</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">CentralizedExchangeEnum</span><span class="o">.</span><span class="n">KUCOIN</span><span class="p">:</span> <span class="n">kucoin_client_</span><span class="p">,</span>
+                <span class="n">CentralizedExchangeEnum</span><span class="o">.</span><span class="n">BITGET</span><span class="p">:</span> <span class="n">bitget_client_</span><span class="p">,</span>
+                <span class="n">CentralizedExchangeEnum</span><span class="o">.</span><span class="n">MEXC</span><span class="p">:</span> <span class="n">mexc_client_</span>
+            <span class="p">}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_dex_clients_dict</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">DecentralizedExchangeEnum</span><span class="o">.</span><span class="n">JUPITER</span><span class="p">:</span> <span class="n">jupiter_client_</span><span class="p">,</span>
+                <span class="n">DecentralizedExchangeEnum</span><span class="o">.</span><span class="n">ODOS</span><span class="p">:</span> <span class="n">odos_client_</span>
+            <span class="p">}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_dexscreener_client</span> <span class="o">=</span> <span class="n">dexscreener_client_</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_moralis_client</span> <span class="o">=</span> <span class="n">moralis_client_</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_redis_client</span> <span class="o">=</span> <span class="n">redis_client_</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_last_update_prices</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_last_update_coins</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_update_prices_timeout</span> <span class="o">=</span> <span class="mi">10</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_update_coins_timeout</span> <span class="o">=</span> <span class="mi">120</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_recent_volume_length</span> <span class="o">=</span> <span class="mi">60</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_cex_coin_dict</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">CentralizedExchangeEnum</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_chain_coin_dict</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">ChainEnum</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_initialized</span> <span class="o">=</span> <span class="kc">True</span></div>
+
+
+<div class="viewcode-block" id="DataManager.initialize">
+<a class="viewcode-back" href="../../../modules/managers.html#main.managers.data_manager.DataManager.initialize">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">ManagerConfig</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize the singleton instance with configuration.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            config (ManagerConfig): Configuration for the data manager</span>
+<span class="sd">            </span>
+<span class="sd">        Raises:</span>
+<span class="sd">            RuntimeError: If the manager is already initialized</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;DataManager is already initialized. Use get_instance() to access it.&quot;</span><span class="p">)</span>
+        <span class="n">instance</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+        <span class="n">instance</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">mexc_client_</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">mexc_client</span><span class="p">,</span>
+                          <span class="n">bitget_client_</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">bitget_client</span><span class="p">,</span>
+                          <span class="n">kucoin_client_</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">kucoin_client</span><span class="p">,</span>
+                          <span class="n">jupiter_client_</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">jupiter_client</span><span class="p">,</span>
+                          <span class="n">odos_client_</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">odos_client</span><span class="p">,</span>
+                          <span class="n">dexscreener_client_</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">dexscreener_client</span><span class="p">,</span>
+                          <span class="n">moralis_client_</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">moralis_client</span><span class="p">,</span>
+                          <span class="n">redis_client_</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">redis_client</span><span class="p">)</span>
+        <span class="n">instance</span><span class="o">.</span><span class="n">_update_prices_timeout</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">update_prices_timeout</span>
+        <span class="n">instance</span><span class="o">.</span><span class="n">_update_coins_timeout</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">update_coins_timeout</span>
+        <span class="n">instance</span><span class="o">.</span><span class="n">_recent_volume_length</span> <span class="o">=</span> <span class="mi">60</span></div>
+
+
+<div class="viewcode-block" id="DataManager.get_instance">
+<a class="viewcode-back" href="../../../modules/managers.html#main.managers.data_manager.DataManager.get_instance">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_instance</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">&#39;DataManager&#39;</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the singleton instance.</span>
+<span class="sd">        </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            DataManager: Singleton instance</span>
+<span class="sd">            </span>
+<span class="sd">        Raises:</span>
+<span class="sd">            RuntimeError: If the manager is not initialized</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;DataManager has not been initialized. Call initialize() first.&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_instance</span></div>
+
+
+<div class="viewcode-block" id="DataManager.continuous_price_collection">
+<a class="viewcode-back" href="../../../modules/managers.html#main.managers.data_manager.DataManager.continuous_price_collection">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">continuous_price_collection</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Continuously collect price data from all exchanges.</span>
+<span class="sd">        </span>
+<span class="sd">        This method:</span>
+<span class="sd">        1. Creates initial arbitrage coin list</span>
+<span class="sd">        2. Continuously updates prices</span>
+<span class="sd">        3. Periodically updates coin list</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_create_arbitrage_coin_list</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_last_update_coins</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_price_collection</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_last_update_prices</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_last_update_coins</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">_update_coins_timeout</span><span class="p">:</span>
+                <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_create_arbitrage_coin_list</span><span class="p">()</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_last_update_coins</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span>
+            <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_update_prices_timeout</span> <span class="o">-</span> <span class="n">time</span><span class="p">()</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_last_update_prices</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DataManager.get_cex_recent_volume">
+<a class="viewcode-back" href="../../../modules/managers.html#main.managers.data_manager.DataManager.get_cex_recent_volume">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_cex_recent_volume</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                                    <span class="n">body</span><span class="p">:</span> <span class="n">CexDataInput</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VolumeResponse</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get recent volume data for a coin from a CEX.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            body (CexDataInput): Input data containing exchange and coin information</span>
+<span class="sd">            </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            VolumeResponse: Volume data for the specified coin</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cex_clients_dict</span><span class="p">[</span><span class="n">CentralizedExchangeEnum</span><span class="p">[</span><span class="n">body</span><span class="o">.</span><span class="n">cex</span><span class="p">]]</span>
+        <span class="k">return</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">get_recent_volume</span><span class="p">(</span><span class="n">symbol</span><span class="o">=</span><span class="n">body</span><span class="o">.</span><span class="n">coin</span><span class="p">,</span> <span class="n">m1_interval</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_recent_volume_length</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DataManager.get_onchain_coin_statistics">
+<a class="viewcode-back" href="../../../modules/managers.html#main.managers.data_manager.DataManager.get_onchain_coin_statistics">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_onchain_coin_statistics</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                                          <span class="n">body</span><span class="p">:</span> <span class="n">OnchainDataInput</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OnchainCoinDataResponse</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get on-chain statistics for a coin.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            body (OnchainDataInput): Input data containing chain and contract address</span>
+<span class="sd">            </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            OnchainCoinDataResponse: On-chain statistics for the specified coin</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dexscreener_client</span><span class="o">.</span><span class="n">get_onchain_stats</span><span class="p">(</span><span class="n">body</span><span class="o">.</span><span class="n">ca</span><span class="p">,</span> <span class="n">ChainEnum</span><span class="p">[</span><span class="n">body</span><span class="o">.</span><span class="n">chain</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="DataManager.get_swap_simulation">
+<a class="viewcode-back" href="../../../modules/managers.html#main.managers.data_manager.DataManager.get_swap_simulation">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_swap_simulation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                                  <span class="n">body</span><span class="p">:</span> <span class="n">SwapSimulationInput</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SwapSimulationResponse</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Simulate a token swap.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            body (SwapSimulationInput): Input data containing swap parameters</span>
+<span class="sd">            </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            SwapSimulationResponse: Simulation results for the swap</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">side</span> <span class="o">=</span> <span class="n">SideEnum</span><span class="p">[</span><span class="n">body</span><span class="o">.</span><span class="n">side</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="n">SideEnum</span><span class="o">.</span><span class="n">BUY</span><span class="p">:</span>
+            <span class="n">src_ca</span> <span class="o">=</span> <span class="n">ChainEnum</span><span class="p">[</span><span class="n">body</span><span class="o">.</span><span class="n">chain</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">usdt_address</span>
+            <span class="n">dst_ca</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">ca</span>
+            <span class="n">src_decimals</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_moralis_client</span><span class="o">.</span><span class="n">get_decimals</span><span class="p">(</span><span class="n">contract_address</span><span class="o">=</span><span class="n">ChainEnum</span><span class="p">[</span><span class="n">body</span><span class="o">.</span><span class="n">chain</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">usdt_address</span><span class="p">,</span>
+                                                                   <span class="n">chain</span><span class="o">=</span><span class="n">ChainEnum</span><span class="p">[</span><span class="n">body</span><span class="o">.</span><span class="n">chain</span><span class="p">])</span>
+            <span class="n">dst_decimals</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_moralis_client</span><span class="o">.</span><span class="n">get_decimals</span><span class="p">(</span><span class="n">contract_address</span><span class="o">=</span><span class="n">body</span><span class="o">.</span><span class="n">ca</span><span class="p">,</span>
+                                                                   <span class="n">chain</span><span class="o">=</span><span class="n">ChainEnum</span><span class="p">[</span><span class="n">body</span><span class="o">.</span><span class="n">chain</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">dst_ca</span> <span class="o">=</span> <span class="n">ChainEnum</span><span class="p">[</span><span class="n">body</span><span class="o">.</span><span class="n">chain</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">usdt_address</span>
+            <span class="n">src_ca</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">ca</span>
+            <span class="n">src_decimals</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_moralis_client</span><span class="o">.</span><span class="n">get_decimals</span><span class="p">(</span><span class="n">contract_address</span><span class="o">=</span><span class="n">body</span><span class="o">.</span><span class="n">ca</span><span class="p">,</span>
+                                                                   <span class="n">chain</span><span class="o">=</span><span class="n">ChainEnum</span><span class="p">[</span><span class="n">body</span><span class="o">.</span><span class="n">chain</span><span class="p">])</span>
+            <span class="n">dst_decimals</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_moralis_client</span><span class="o">.</span><span class="n">get_decimals</span><span class="p">(</span><span class="n">contract_address</span><span class="o">=</span><span class="n">ChainEnum</span><span class="p">[</span><span class="n">body</span><span class="o">.</span><span class="n">chain</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">usdt_address</span><span class="p">,</span>
+                                                                   <span class="n">chain</span><span class="o">=</span><span class="n">ChainEnum</span><span class="p">[</span><span class="n">body</span><span class="o">.</span><span class="n">chain</span><span class="p">])</span>
+        <span class="n">client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dex_clients_dict</span><span class="p">[</span><span class="n">ChainEnum</span><span class="p">[</span><span class="n">body</span><span class="o">.</span><span class="n">chain</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">supported_dex</span><span class="p">]</span>
+        <span class="k">return</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">simulate_swap</span><span class="p">(</span><span class="n">chain</span><span class="o">=</span><span class="n">ChainEnum</span><span class="p">[</span><span class="n">body</span><span class="o">.</span><span class="n">chain</span><span class="p">],</span>
+                                          <span class="n">amount</span><span class="o">=</span><span class="n">body</span><span class="o">.</span><span class="n">amount</span><span class="p">,</span>
+                                          <span class="n">src_ca</span><span class="o">=</span><span class="n">src_ca</span><span class="p">,</span>
+                                          <span class="n">dst_ca</span><span class="o">=</span><span class="n">dst_ca</span><span class="p">,</span>
+                                          <span class="n">src_decimals</span><span class="o">=</span><span class="mi">10</span><span class="o">**</span><span class="n">src_decimals</span><span class="p">,</span>
+                                          <span class="n">dst_decimals</span><span class="o">=</span><span class="mi">10</span><span class="o">**</span><span class="n">dst_decimals</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DataManager.get_cex_orderbook">
+<a class="viewcode-back" href="../../../modules/managers.html#main.managers.data_manager.DataManager.get_cex_orderbook">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_cex_orderbook</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                                <span class="n">body</span><span class="p">:</span> <span class="n">CexDataInput</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OrderBookResponse</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get order book data for a coin from a CEX.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            body (CexDataInput): Input data containing exchange and coin information</span>
+<span class="sd">            </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            OrderBookResponse: Order book data for the specified coin</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cex_clients_dict</span><span class="p">[</span><span class="n">CentralizedExchangeEnum</span><span class="p">[</span><span class="n">body</span><span class="o">.</span><span class="n">cex</span><span class="p">]]</span>
+        <span class="k">return</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">get_order_book</span><span class="p">(</span><span class="n">symbol</span><span class="o">=</span><span class="n">body</span><span class="o">.</span><span class="n">coin</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DataManager.end_clients">
+<a class="viewcode-back" href="../../../modules/managers.html#main.managers.data_manager.DataManager.end_clients">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">end_clients</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Close all client connections.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">for</span> <span class="n">client</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dex_clients_dict</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">end_client</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">client</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cex_clients_dict</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">end_client</span><span class="p">()</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dexscreener_client</span><span class="o">.</span><span class="n">end_client</span><span class="p">()</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_moralis_client</span><span class="o">.</span><span class="n">end_client</span><span class="p">()</span></div>
+
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_create_arbitrage_coin_list</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">coins_dict</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ChainCoin</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_cex_coin_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_chain_coin_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">exchange</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cex_clients_dict</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">await</span> <span class="n">exchange</span><span class="o">.</span><span class="n">query_all_currencies_info</span><span class="p">(</span><span class="n">coins_dict</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">chain_coin</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">coins_dict</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_chain_coin_dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">chain_coin</span><span class="o">.</span><span class="n">chain</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_chain_coin_dict</span><span class="p">[</span><span class="n">chain_coin</span><span class="o">.</span><span class="n">chain</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_chain_coin_dict</span><span class="p">[</span><span class="n">chain_coin</span><span class="o">.</span><span class="n">chain</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">chain_coin</span><span class="o">.</span><span class="n">address</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">cex_coin</span> <span class="ow">in</span> <span class="n">chain_coin</span><span class="o">.</span><span class="n">centralized_exchange</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cex_coin_dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">cex_coin</span><span class="o">.</span><span class="n">cex</span><span class="p">):</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_cex_coin_dict</span><span class="p">[</span><span class="n">cex_coin</span><span class="o">.</span><span class="n">cex</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_cex_coin_dict</span><span class="p">[</span><span class="n">cex_coin</span><span class="o">.</span><span class="n">cex</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">cex_coin</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_redis_client</span><span class="o">.</span><span class="n">set_coin_list</span><span class="p">(</span><span class="n">coin_list</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">coins_dict</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span>
+                                               <span class="n">ttl</span><span class="o">=</span><span class="mi">2</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_update_coins_timeout</span><span class="p">)</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_price_collection</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">exchange_dict</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">exchange</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cex_clients_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">prices</span> <span class="o">=</span> <span class="k">await</span> <span class="n">exchange</span><span class="o">.</span><span class="n">get_prices</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cex_coin_dict</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">prices</span><span class="p">:</span>
+                <span class="n">exchange_dict</span><span class="p">[</span><span class="n">name</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">prices</span>
+        <span class="k">for</span> <span class="n">chain</span><span class="p">,</span> <span class="n">coins</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_chain_coin_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">exchange</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dex_clients_dict</span><span class="p">[</span><span class="n">chain</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">supported_dex</span><span class="p">]</span>
+            <span class="n">prices</span> <span class="o">=</span> <span class="k">await</span> <span class="n">exchange</span><span class="o">.</span><span class="n">get_prices</span><span class="p">(</span><span class="n">chain</span><span class="p">,</span> <span class="n">coins</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">prices</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">exchange_dict</span><span class="p">[</span><span class="n">chain</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">prices</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_redis_client</span><span class="o">.</span><span class="n">update_prices</span><span class="p">(</span><span class="n">exchange_dict</span><span class="o">=</span><span class="n">exchange_dict</span><span class="p">,</span>
+                                               <span class="n">ttl</span><span class="o">=</span><span class="mi">2</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_update_prices_timeout</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

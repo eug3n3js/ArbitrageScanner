@@ -1,0 +1,43 @@
+mexc:
+  api_key: ""
+  api_secret: ""
+  max_retry: 3
+  request_timeout: 1
+
+bitget:
+  max_retry: 2
+  request_timeout: 1
+
+kucoin:
+  base_fee:
+  max_retry:
+  request_timeout:
+
+jupiter:
+  max_retry:
+  request_timeout:
+
+odos:
+  max_retry:
+  request_timeout:
+
+moralis:
+  api_key:
+  max_retry:
+  request_timeout:
+
+dexscreener:
+  max_retry:
+  request_timeout:
+
+redis:
+  host:
+  port:
+
+app:
+  host:
+  port:
+  workers:
+
+update_prices_timeout:
+update_coins_timeout:

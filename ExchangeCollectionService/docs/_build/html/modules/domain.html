@@ -1,0 +1,2009 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Domain Models &mdash; Exchange Collection Service  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Exceptions" href="exceptions.html" />
+    <link rel="prev" title="Utilities" href="utils.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Exchange Collection Service
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="clients.html">Clients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="managers.html">Managers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utils.html">Utilities</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Domain Models</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.coin.CexCoin"><code class="docutils literal notranslate"><span class="pre">CexCoin</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.coin.CexCoin.name"><code class="docutils literal notranslate"><span class="pre">CexCoin.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.coin.CexCoin.cex"><code class="docutils literal notranslate"><span class="pre">CexCoin.cex</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.coin.CexCoin.min_confirmation"><code class="docutils literal notranslate"><span class="pre">CexCoin.min_confirmation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.coin.CexCoin.withdraw_fee"><code class="docutils literal notranslate"><span class="pre">CexCoin.withdraw_fee</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.coin.CexCoin.taker_fee"><code class="docutils literal notranslate"><span class="pre">CexCoin.taker_fee</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id0"><code class="docutils literal notranslate"><span class="pre">CexCoin.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">CexCoin.cex</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2"><code class="docutils literal notranslate"><span class="pre">CexCoin.min_confirmation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3"><code class="docutils literal notranslate"><span class="pre">CexCoin.withdraw_fee</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4"><code class="docutils literal notranslate"><span class="pre">CexCoin.taker_fee</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.coin.CexCoin.serialize_enum"><code class="docutils literal notranslate"><span class="pre">CexCoin.serialize_enum()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.coin.CexCoin.model_config"><code class="docutils literal notranslate"><span class="pre">CexCoin.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.coin.ChainCoin"><code class="docutils literal notranslate"><span class="pre">ChainCoin</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.coin.ChainCoin.address"><code class="docutils literal notranslate"><span class="pre">ChainCoin.address</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.coin.ChainCoin.chain"><code class="docutils literal notranslate"><span class="pre">ChainCoin.chain</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.coin.ChainCoin.centralized_exchange"><code class="docutils literal notranslate"><span class="pre">ChainCoin.centralized_exchange</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5"><code class="docutils literal notranslate"><span class="pre">ChainCoin.address</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6"><code class="docutils literal notranslate"><span class="pre">ChainCoin.chain</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7"><code class="docutils literal notranslate"><span class="pre">ChainCoin.centralized_exchange</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.coin.ChainCoin.serialize_enum"><code class="docutils literal notranslate"><span class="pre">ChainCoin.serialize_enum()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.coin.ChainCoin.model_config"><code class="docutils literal notranslate"><span class="pre">ChainCoin.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.config.ManagerConfig"><code class="docutils literal notranslate"><span class="pre">ManagerConfig</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.ManagerConfig.mexc_client"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.mexc_client</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.ManagerConfig.bitget_client"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.bitget_client</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.ManagerConfig.kucoin_client"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.kucoin_client</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.ManagerConfig.jupiter_client"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.jupiter_client</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.ManagerConfig.odos_client"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.odos_client</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.ManagerConfig.dexscreener_client"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.dexscreener_client</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.ManagerConfig.moralis_client"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.moralis_client</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.ManagerConfig.redis_client"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.redis_client</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.ManagerConfig.update_prices_timeout"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.update_prices_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.ManagerConfig.update_coins_timeout"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.update_coins_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.mexc_client</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.bitget_client</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.kucoin_client</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.jupiter_client</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id12"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.odos_client</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id13"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.dexscreener_client</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id14"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.moralis_client</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.redis_client</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id16"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.update_prices_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id17"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.update_coins_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.ManagerConfig.model_config"><code class="docutils literal notranslate"><span class="pre">ManagerConfig.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.config.AppConfig"><code class="docutils literal notranslate"><span class="pre">AppConfig</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.AppConfig.host"><code class="docutils literal notranslate"><span class="pre">AppConfig.host</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.AppConfig.port"><code class="docutils literal notranslate"><span class="pre">AppConfig.port</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.AppConfig.workers"><code class="docutils literal notranslate"><span class="pre">AppConfig.workers</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id18"><code class="docutils literal notranslate"><span class="pre">AppConfig.host</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id19"><code class="docutils literal notranslate"><span class="pre">AppConfig.port</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id20"><code class="docutils literal notranslate"><span class="pre">AppConfig.workers</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.AppConfig.model_config"><code class="docutils literal notranslate"><span class="pre">AppConfig.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.config.MexcConfig"><code class="docutils literal notranslate"><span class="pre">MexcConfig</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.MexcConfig.api_key"><code class="docutils literal notranslate"><span class="pre">MexcConfig.api_key</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.MexcConfig.api_secret"><code class="docutils literal notranslate"><span class="pre">MexcConfig.api_secret</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.MexcConfig.max_retry"><code class="docutils literal notranslate"><span class="pre">MexcConfig.max_retry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.MexcConfig.request_timeout"><code class="docutils literal notranslate"><span class="pre">MexcConfig.request_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id21"><code class="docutils literal notranslate"><span class="pre">MexcConfig.api_key</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id22"><code class="docutils literal notranslate"><span class="pre">MexcConfig.api_secret</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id23"><code class="docutils literal notranslate"><span class="pre">MexcConfig.max_retry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id24"><code class="docutils literal notranslate"><span class="pre">MexcConfig.request_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.MexcConfig.model_config"><code class="docutils literal notranslate"><span class="pre">MexcConfig.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.config.BitgetConfig"><code class="docutils literal notranslate"><span class="pre">BitgetConfig</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.BitgetConfig.max_retry"><code class="docutils literal notranslate"><span class="pre">BitgetConfig.max_retry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.BitgetConfig.request_timeout"><code class="docutils literal notranslate"><span class="pre">BitgetConfig.request_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id25"><code class="docutils literal notranslate"><span class="pre">BitgetConfig.max_retry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id26"><code class="docutils literal notranslate"><span class="pre">BitgetConfig.request_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.BitgetConfig.model_config"><code class="docutils literal notranslate"><span class="pre">BitgetConfig.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.config.KucoinConfig"><code class="docutils literal notranslate"><span class="pre">KucoinConfig</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.KucoinConfig.base_fee"><code class="docutils literal notranslate"><span class="pre">KucoinConfig.base_fee</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.KucoinConfig.max_retry"><code class="docutils literal notranslate"><span class="pre">KucoinConfig.max_retry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.KucoinConfig.request_timeout"><code class="docutils literal notranslate"><span class="pre">KucoinConfig.request_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id27"><code class="docutils literal notranslate"><span class="pre">KucoinConfig.base_fee</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id28"><code class="docutils literal notranslate"><span class="pre">KucoinConfig.max_retry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id29"><code class="docutils literal notranslate"><span class="pre">KucoinConfig.request_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.KucoinConfig.model_config"><code class="docutils literal notranslate"><span class="pre">KucoinConfig.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.config.JupiterConfig"><code class="docutils literal notranslate"><span class="pre">JupiterConfig</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.JupiterConfig.max_retry"><code class="docutils literal notranslate"><span class="pre">JupiterConfig.max_retry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.JupiterConfig.request_timeout"><code class="docutils literal notranslate"><span class="pre">JupiterConfig.request_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id30"><code class="docutils literal notranslate"><span class="pre">JupiterConfig.max_retry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id31"><code class="docutils literal notranslate"><span class="pre">JupiterConfig.request_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.JupiterConfig.model_config"><code class="docutils literal notranslate"><span class="pre">JupiterConfig.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.config.OdosConfig"><code class="docutils literal notranslate"><span class="pre">OdosConfig</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.OdosConfig.max_retry"><code class="docutils literal notranslate"><span class="pre">OdosConfig.max_retry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.OdosConfig.request_timeout"><code class="docutils literal notranslate"><span class="pre">OdosConfig.request_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id32"><code class="docutils literal notranslate"><span class="pre">OdosConfig.max_retry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id33"><code class="docutils literal notranslate"><span class="pre">OdosConfig.request_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.OdosConfig.model_config"><code class="docutils literal notranslate"><span class="pre">OdosConfig.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.config.MoralisConfig"><code class="docutils literal notranslate"><span class="pre">MoralisConfig</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.MoralisConfig.api_key"><code class="docutils literal notranslate"><span class="pre">MoralisConfig.api_key</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.MoralisConfig.max_retry"><code class="docutils literal notranslate"><span class="pre">MoralisConfig.max_retry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.MoralisConfig.request_timeout"><code class="docutils literal notranslate"><span class="pre">MoralisConfig.request_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id34"><code class="docutils literal notranslate"><span class="pre">MoralisConfig.api_key</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id35"><code class="docutils literal notranslate"><span class="pre">MoralisConfig.max_retry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id36"><code class="docutils literal notranslate"><span class="pre">MoralisConfig.request_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.MoralisConfig.model_config"><code class="docutils literal notranslate"><span class="pre">MoralisConfig.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.config.DexscreenerConfig"><code class="docutils literal notranslate"><span class="pre">DexscreenerConfig</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.DexscreenerConfig.max_retry"><code class="docutils literal notranslate"><span class="pre">DexscreenerConfig.max_retry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.DexscreenerConfig.request_timeout"><code class="docutils literal notranslate"><span class="pre">DexscreenerConfig.request_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id37"><code class="docutils literal notranslate"><span class="pre">DexscreenerConfig.max_retry</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id38"><code class="docutils literal notranslate"><span class="pre">DexscreenerConfig.request_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.DexscreenerConfig.model_config"><code class="docutils literal notranslate"><span class="pre">DexscreenerConfig.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.config.RedisConfig"><code class="docutils literal notranslate"><span class="pre">RedisConfig</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.RedisConfig.host"><code class="docutils literal notranslate"><span class="pre">RedisConfig.host</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.RedisConfig.port"><code class="docutils literal notranslate"><span class="pre">RedisConfig.port</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id39"><code class="docutils literal notranslate"><span class="pre">RedisConfig.host</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id40"><code class="docutils literal notranslate"><span class="pre">RedisConfig.port</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.RedisConfig.model_config"><code class="docutils literal notranslate"><span class="pre">RedisConfig.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.config.RawManagerConfig"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.RawManagerConfig.mexc"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.mexc</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.RawManagerConfig.bitget"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.bitget</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.RawManagerConfig.kucoin"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.kucoin</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.RawManagerConfig.jupiter"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.jupiter</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.RawManagerConfig.odos"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.odos</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.RawManagerConfig.moralis"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.moralis</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.RawManagerConfig.dexscreener"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.dexscreener</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.RawManagerConfig.redis"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.redis</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.RawManagerConfig.update_prices_timeout"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.update_prices_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.RawManagerConfig.update_coins_timeout"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.update_coins_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id41"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.mexc</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id42"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.bitget</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id43"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.kucoin</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id44"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.jupiter</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id45"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.odos</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id46"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.moralis</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id47"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.dexscreener</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id48"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.redis</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id49"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.update_prices_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id50"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.update_coins_timeout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.RawManagerConfig.model_config"><code class="docutils literal notranslate"><span class="pre">RawManagerConfig.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.config.RawAppConfig"><code class="docutils literal notranslate"><span class="pre">RawAppConfig</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.RawAppConfig.app"><code class="docutils literal notranslate"><span class="pre">RawAppConfig.app</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.config.RawAppConfig.model_config"><code class="docutils literal notranslate"><span class="pre">RawAppConfig.model_config</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id51"><code class="docutils literal notranslate"><span class="pre">RawAppConfig.app</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.request_dto.SwapSimulationInput"><code class="docutils literal notranslate"><span class="pre">SwapSimulationInput</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.request_dto.SwapSimulationInput.chain"><code class="docutils literal notranslate"><span class="pre">SwapSimulationInput.chain</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.request_dto.SwapSimulationInput.ca"><code class="docutils literal notranslate"><span class="pre">SwapSimulationInput.ca</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.request_dto.SwapSimulationInput.side"><code class="docutils literal notranslate"><span class="pre">SwapSimulationInput.side</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.request_dto.SwapSimulationInput.amount"><code class="docutils literal notranslate"><span class="pre">SwapSimulationInput.amount</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id52"><code class="docutils literal notranslate"><span class="pre">SwapSimulationInput.chain</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id53"><code class="docutils literal notranslate"><span class="pre">SwapSimulationInput.ca</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id54"><code class="docutils literal notranslate"><span class="pre">SwapSimulationInput.side</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id55"><code class="docutils literal notranslate"><span class="pre">SwapSimulationInput.amount</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.request_dto.SwapSimulationInput.validate_contract_address"><code class="docutils literal notranslate"><span class="pre">SwapSimulationInput.validate_contract_address()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.request_dto.SwapSimulationInput.validate_chain"><code class="docutils literal notranslate"><span class="pre">SwapSimulationInput.validate_chain()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.request_dto.SwapSimulationInput.validate_side"><code class="docutils literal notranslate"><span class="pre">SwapSimulationInput.validate_side()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.request_dto.SwapSimulationInput.model_config"><code class="docutils literal notranslate"><span class="pre">SwapSimulationInput.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.request_dto.CexDataInput"><code class="docutils literal notranslate"><span class="pre">CexDataInput</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.request_dto.CexDataInput.cex"><code class="docutils literal notranslate"><span class="pre">CexDataInput.cex</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.request_dto.CexDataInput.coin"><code class="docutils literal notranslate"><span class="pre">CexDataInput.coin</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id56"><code class="docutils literal notranslate"><span class="pre">CexDataInput.cex</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id57"><code class="docutils literal notranslate"><span class="pre">CexDataInput.coin</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.request_dto.CexDataInput.validate_cex"><code class="docutils literal notranslate"><span class="pre">CexDataInput.validate_cex()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.request_dto.CexDataInput.model_config"><code class="docutils literal notranslate"><span class="pre">CexDataInput.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.request_dto.OnchainDataInput"><code class="docutils literal notranslate"><span class="pre">OnchainDataInput</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.request_dto.OnchainDataInput.chain"><code class="docutils literal notranslate"><span class="pre">OnchainDataInput.chain</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.request_dto.OnchainDataInput.ca"><code class="docutils literal notranslate"><span class="pre">OnchainDataInput.ca</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id58"><code class="docutils literal notranslate"><span class="pre">OnchainDataInput.chain</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id59"><code class="docutils literal notranslate"><span class="pre">OnchainDataInput.ca</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.request_dto.OnchainDataInput.validate_contract_address"><code class="docutils literal notranslate"><span class="pre">OnchainDataInput.validate_contract_address()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.request_dto.OnchainDataInput.validate_chain"><code class="docutils literal notranslate"><span class="pre">OnchainDataInput.validate_chain()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.request_dto.OnchainDataInput.model_config"><code class="docutils literal notranslate"><span class="pre">OnchainDataInput.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.response_dto.VolumeResponse"><code class="docutils literal notranslate"><span class="pre">VolumeResponse</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.response_dto.VolumeResponse.volume"><code class="docutils literal notranslate"><span class="pre">VolumeResponse.volume</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id60"><code class="docutils literal notranslate"><span class="pre">VolumeResponse.volume</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.response_dto.VolumeResponse.model_config"><code class="docutils literal notranslate"><span class="pre">VolumeResponse.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.response_dto.OnchainCoinDataResponse"><code class="docutils literal notranslate"><span class="pre">OnchainCoinDataResponse</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.response_dto.OnchainCoinDataResponse.liquidity"><code class="docutils literal notranslate"><span class="pre">OnchainCoinDataResponse.liquidity</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.response_dto.OnchainCoinDataResponse.mcap"><code class="docutils literal notranslate"><span class="pre">OnchainCoinDataResponse.mcap</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.response_dto.OnchainCoinDataResponse.trade_count"><code class="docutils literal notranslate"><span class="pre">OnchainCoinDataResponse.trade_count</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.response_dto.OnchainCoinDataResponse.volume"><code class="docutils literal notranslate"><span class="pre">OnchainCoinDataResponse.volume</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id61"><code class="docutils literal notranslate"><span class="pre">OnchainCoinDataResponse.liquidity</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id62"><code class="docutils literal notranslate"><span class="pre">OnchainCoinDataResponse.mcap</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id63"><code class="docutils literal notranslate"><span class="pre">OnchainCoinDataResponse.trade_count</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id64"><code class="docutils literal notranslate"><span class="pre">OnchainCoinDataResponse.volume</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.response_dto.OnchainCoinDataResponse.model_config"><code class="docutils literal notranslate"><span class="pre">OnchainCoinDataResponse.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.response_dto.OrderBookResponse"><code class="docutils literal notranslate"><span class="pre">OrderBookResponse</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.response_dto.OrderBookResponse.bids"><code class="docutils literal notranslate"><span class="pre">OrderBookResponse.bids</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.response_dto.OrderBookResponse.asks"><code class="docutils literal notranslate"><span class="pre">OrderBookResponse.asks</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id65"><code class="docutils literal notranslate"><span class="pre">OrderBookResponse.bids</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id66"><code class="docutils literal notranslate"><span class="pre">OrderBookResponse.asks</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.response_dto.OrderBookResponse.model_config"><code class="docutils literal notranslate"><span class="pre">OrderBookResponse.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.domain.response_dto.SwapSimulationResponse"><code class="docutils literal notranslate"><span class="pre">SwapSimulationResponse</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.response_dto.SwapSimulationResponse.out_amount"><code class="docutils literal notranslate"><span class="pre">SwapSimulationResponse.out_amount</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.response_dto.SwapSimulationResponse.fee_usdc"><code class="docutils literal notranslate"><span class="pre">SwapSimulationResponse.fee_usdc</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id67"><code class="docutils literal notranslate"><span class="pre">SwapSimulationResponse.out_amount</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id68"><code class="docutils literal notranslate"><span class="pre">SwapSimulationResponse.fee_usdc</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.domain.response_dto.SwapSimulationResponse.model_config"><code class="docutils literal notranslate"><span class="pre">SwapSimulationResponse.model_config</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="enums.html">Enums</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Exchange Collection Service</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Domain Models</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/domain.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="domain-models">
+<h1>Domain Models<a class="headerlink" href="#domain-models" title="Link to this heading"></a></h1>
+<dl class="py class" id="module-main.domain.coin">
+<dt class="sig sig-object py" id="main.domain.coin.CexCoin">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">CexCoin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cex</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_confirmation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">withdraw_fee</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">taker_fee</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/coin.html#CexCoin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.coin.CexCoin" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Model representing a cryptocurrency on a centralized exchange.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p></li>
+<li><p><strong>cex</strong> (<a class="reference internal" href="enums.html#main.enums.cex_enum.CentralizedExchangeEnum" title="main.enums.cex_enum.CentralizedExchangeEnum"><em>CentralizedExchangeEnum</em></a>)</p></li>
+<li><p><strong>min_confirmation</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+<li><p><strong>withdraw_fee</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>)</p></li>
+<li><p><strong>taker_fee</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.coin.CexCoin.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#main.domain.coin.CexCoin.name" title="Link to this definition"></a></dt>
+<dd><p>Name or symbol of the coin</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.coin.CexCoin.cex">
+<span class="sig-name descname"><span class="pre">cex</span></span><a class="headerlink" href="#main.domain.coin.CexCoin.cex" title="Link to this definition"></a></dt>
+<dd><p>Exchange where the coin is listed</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="enums.html#main.enums.cex_enum.CentralizedExchangeEnum" title="main.enums.cex_enum.CentralizedExchangeEnum">CentralizedExchangeEnum</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.coin.CexCoin.min_confirmation">
+<span class="sig-name descname"><span class="pre">min_confirmation</span></span><a class="headerlink" href="#main.domain.coin.CexCoin.min_confirmation" title="Link to this definition"></a></dt>
+<dd><p>Minimum number of confirmations required for deposits</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.coin.CexCoin.withdraw_fee">
+<span class="sig-name descname"><span class="pre">withdraw_fee</span></span><a class="headerlink" href="#main.domain.coin.CexCoin.withdraw_fee" title="Link to this definition"></a></dt>
+<dd><p>Fee for withdrawing the coin</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.coin.CexCoin.taker_fee">
+<span class="sig-name descname"><span class="pre">taker_fee</span></span><a class="headerlink" href="#main.domain.coin.CexCoin.taker_fee" title="Link to this definition"></a></dt>
+<dd><p>Fee for taking orders on the exchange</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id0">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></em><a class="headerlink" href="#id0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id1">
+<span class="sig-name descname"><span class="pre">cex</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="enums.html#main.enums.cex_enum.CentralizedExchangeEnum" title="main.enums.cex_enum.CentralizedExchangeEnum"><span class="pre">CentralizedExchangeEnum</span></a></em><a class="headerlink" href="#id1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id2">
+<span class="sig-name descname"><span class="pre">min_confirmation</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id3">
+<span class="sig-name descname"><span class="pre">withdraw_fee</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a></em><a class="headerlink" href="#id3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id4">
+<span class="sig-name descname"><span class="pre">taker_fee</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a></em><a class="headerlink" href="#id4" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.domain.coin.CexCoin.serialize_enum">
+<span class="sig-name descname"><span class="pre">serialize_enum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/coin.html#CexCoin.serialize_enum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.coin.CexCoin.serialize_enum" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<a class="reference internal" href="enums.html#main.enums.cex_enum.CentralizedExchangeEnum" title="main.enums.cex_enum.CentralizedExchangeEnum"><em>CentralizedExchangeEnum</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.coin.CexCoin.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.domain.coin.CexCoin.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="main.domain.coin.ChainCoin">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ChainCoin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">address</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chain</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">centralized_exchange</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/coin.html#ChainCoin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.coin.ChainCoin" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Model representing a token on a blockchain.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>address</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p></li>
+<li><p><strong>chain</strong> (<a class="reference internal" href="enums.html#main.enums.chain_enum.ChainEnum" title="main.enums.chain_enum.ChainEnum"><em>ChainEnum</em></a>)</p></li>
+<li><p><strong>centralized_exchange</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><em>list</em></a><em>[</em><a class="reference internal" href="#main.domain.coin.CexCoin" title="main.domain.coin.CexCoin"><em>CexCoin</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.coin.ChainCoin.address">
+<span class="sig-name descname"><span class="pre">address</span></span><a class="headerlink" href="#main.domain.coin.ChainCoin.address" title="Link to this definition"></a></dt>
+<dd><p>Contract address of the token</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.coin.ChainCoin.chain">
+<span class="sig-name descname"><span class="pre">chain</span></span><a class="headerlink" href="#main.domain.coin.ChainCoin.chain" title="Link to this definition"></a></dt>
+<dd><p>Blockchain network where the token exists</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="enums.html#main.enums.chain_enum.ChainEnum" title="main.enums.chain_enum.ChainEnum">ChainEnum</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.coin.ChainCoin.centralized_exchange">
+<span class="sig-name descname"><span class="pre">centralized_exchange</span></span><a class="headerlink" href="#main.domain.coin.ChainCoin.centralized_exchange" title="Link to this definition"></a></dt>
+<dd><p>List of centralized exchanges where the token is listed</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)">list</a>[<a class="reference internal" href="#main.domain.coin.CexCoin" title="main.domain.coin.CexCoin">CexCoin</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id5">
+<span class="sig-name descname"><span class="pre">address</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></em><a class="headerlink" href="#id5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id6">
+<span class="sig-name descname"><span class="pre">chain</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="enums.html#main.enums.chain_enum.ChainEnum" title="main.enums.chain_enum.ChainEnum"><span class="pre">ChainEnum</span></a></em><a class="headerlink" href="#id6" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id7">
+<span class="sig-name descname"><span class="pre">centralized_exchange</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#main.domain.coin.CexCoin" title="main.domain.coin.CexCoin"><span class="pre">CexCoin</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#id7" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.domain.coin.ChainCoin.serialize_enum">
+<span class="sig-name descname"><span class="pre">serialize_enum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/coin.html#ChainCoin.serialize_enum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.coin.ChainCoin.serialize_enum" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<a class="reference internal" href="enums.html#main.enums.chain_enum.ChainEnum" title="main.enums.chain_enum.ChainEnum"><em>ChainEnum</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.coin.ChainCoin.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.domain.coin.ChainCoin.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class" id="module-main.domain.config">
+<dt class="sig sig-object py" id="main.domain.config.ManagerConfig">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ManagerConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mexc_client</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bitget_client</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kucoin_client</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">jupiter_client</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">odos_client</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dexscreener_client</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">moralis_client</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">redis_client</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">update_prices_timeout</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">update_coins_timeout</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/config.html#ManagerConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.config.ManagerConfig" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Configuration for the data manager.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mexc_client</strong> (<a class="reference internal" href="clients/cex_clients.html#main.clients.cex_clients.mexc_client.MexcClient" title="main.clients.cex_clients.mexc_client.MexcClient"><em>MexcClient</em></a>)</p></li>
+<li><p><strong>bitget_client</strong> (<a class="reference internal" href="clients/cex_clients.html#main.clients.cex_clients.bitget_client.BitgetClient" title="main.clients.cex_clients.bitget_client.BitgetClient"><em>BitgetClient</em></a>)</p></li>
+<li><p><strong>kucoin_client</strong> (<em>KucoinClient</em>)</p></li>
+<li><p><strong>jupiter_client</strong> (<em>JupiterClient</em>)</p></li>
+<li><p><strong>odos_client</strong> (<a class="reference internal" href="clients/dex_clients.html#main.clients.dex_clients.odos_client.OdosClient" title="main.clients.dex_clients.odos_client.OdosClient"><em>OdosClient</em></a>)</p></li>
+<li><p><strong>dexscreener_client</strong> (<a class="reference internal" href="clients/blockchain_data_clients.html#main.clients.blockchain_data_clients.dexscreener_client.DexscreenerClient" title="main.clients.blockchain_data_clients.dexscreener_client.DexscreenerClient"><em>DexscreenerClient</em></a>)</p></li>
+<li><p><strong>moralis_client</strong> (<em>MoralisClient</em>)</p></li>
+<li><p><strong>redis_client</strong> (<em>RedisClient</em>)</p></li>
+<li><p><strong>update_prices_timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+<li><p><strong>update_coins_timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.ManagerConfig.mexc_client">
+<span class="sig-name descname"><span class="pre">mexc_client</span></span><a class="headerlink" href="#main.domain.config.ManagerConfig.mexc_client" title="Link to this definition"></a></dt>
+<dd><p>MEXC exchange client</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="clients/cex_clients.html#main.clients.cex_clients.mexc_client.MexcClient" title="main.clients.cex_clients.mexc_client.MexcClient">MexcClient</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.ManagerConfig.bitget_client">
+<span class="sig-name descname"><span class="pre">bitget_client</span></span><a class="headerlink" href="#main.domain.config.ManagerConfig.bitget_client" title="Link to this definition"></a></dt>
+<dd><p>Bitget exchange client</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="clients/cex_clients.html#main.clients.cex_clients.bitget_client.BitgetClient" title="main.clients.cex_clients.bitget_client.BitgetClient">BitgetClient</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.ManagerConfig.kucoin_client">
+<span class="sig-name descname"><span class="pre">kucoin_client</span></span><a class="headerlink" href="#main.domain.config.ManagerConfig.kucoin_client" title="Link to this definition"></a></dt>
+<dd><p>KuCoin exchange client</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>KucoinClient</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.ManagerConfig.jupiter_client">
+<span class="sig-name descname"><span class="pre">jupiter_client</span></span><a class="headerlink" href="#main.domain.config.ManagerConfig.jupiter_client" title="Link to this definition"></a></dt>
+<dd><p>Jupiter DEX client</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>JupiterClient</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.ManagerConfig.odos_client">
+<span class="sig-name descname"><span class="pre">odos_client</span></span><a class="headerlink" href="#main.domain.config.ManagerConfig.odos_client" title="Link to this definition"></a></dt>
+<dd><p>Odos DEX client</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="clients/dex_clients.html#main.clients.dex_clients.odos_client.OdosClient" title="main.clients.dex_clients.odos_client.OdosClient">OdosClient</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.ManagerConfig.dexscreener_client">
+<span class="sig-name descname"><span class="pre">dexscreener_client</span></span><a class="headerlink" href="#main.domain.config.ManagerConfig.dexscreener_client" title="Link to this definition"></a></dt>
+<dd><p>DexScreener client</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="clients/blockchain_data_clients.html#main.clients.blockchain_data_clients.dexscreener_client.DexscreenerClient" title="main.clients.blockchain_data_clients.dexscreener_client.DexscreenerClient">DexscreenerClient</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.ManagerConfig.moralis_client">
+<span class="sig-name descname"><span class="pre">moralis_client</span></span><a class="headerlink" href="#main.domain.config.ManagerConfig.moralis_client" title="Link to this definition"></a></dt>
+<dd><p>Moralis blockchain data client</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>MoralisClient</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.ManagerConfig.redis_client">
+<span class="sig-name descname"><span class="pre">redis_client</span></span><a class="headerlink" href="#main.domain.config.ManagerConfig.redis_client" title="Link to this definition"></a></dt>
+<dd><p>Redis client for caching</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>RedisClient</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.ManagerConfig.update_prices_timeout">
+<span class="sig-name descname"><span class="pre">update_prices_timeout</span></span><a class="headerlink" href="#main.domain.config.ManagerConfig.update_prices_timeout" title="Link to this definition"></a></dt>
+<dd><p>Timeout for price updates in seconds</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.ManagerConfig.update_coins_timeout">
+<span class="sig-name descname"><span class="pre">update_coins_timeout</span></span><a class="headerlink" href="#main.domain.config.ManagerConfig.update_coins_timeout" title="Link to this definition"></a></dt>
+<dd><p>Timeout for coin updates in seconds</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id8">
+<span class="sig-name descname"><span class="pre">mexc_client</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="clients/cex_clients.html#main.clients.cex_clients.mexc_client.MexcClient" title="main.clients.cex_clients.mexc_client.MexcClient"><span class="pre">MexcClient</span></a></em><a class="headerlink" href="#id8" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id9">
+<span class="sig-name descname"><span class="pre">bitget_client</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="clients/cex_clients.html#main.clients.cex_clients.bitget_client.BitgetClient" title="main.clients.cex_clients.bitget_client.BitgetClient"><span class="pre">BitgetClient</span></a></em><a class="headerlink" href="#id9" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id10">
+<span class="sig-name descname"><span class="pre">kucoin_client</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">KucoinClient</span></em><a class="headerlink" href="#id10" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id11">
+<span class="sig-name descname"><span class="pre">jupiter_client</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">JupiterClient</span></em><a class="headerlink" href="#id11" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id12">
+<span class="sig-name descname"><span class="pre">odos_client</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="clients/dex_clients.html#main.clients.dex_clients.odos_client.OdosClient" title="main.clients.dex_clients.odos_client.OdosClient"><span class="pre">OdosClient</span></a></em><a class="headerlink" href="#id12" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id13">
+<span class="sig-name descname"><span class="pre">dexscreener_client</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="clients/blockchain_data_clients.html#main.clients.blockchain_data_clients.dexscreener_client.DexscreenerClient" title="main.clients.blockchain_data_clients.dexscreener_client.DexscreenerClient"><span class="pre">DexscreenerClient</span></a></em><a class="headerlink" href="#id13" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id14">
+<span class="sig-name descname"><span class="pre">moralis_client</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">MoralisClient</span></em><a class="headerlink" href="#id14" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id15">
+<span class="sig-name descname"><span class="pre">redis_client</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">RedisClient</span></em><a class="headerlink" href="#id15" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id16">
+<span class="sig-name descname"><span class="pre">update_prices_timeout</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id16" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id17">
+<span class="sig-name descname"><span class="pre">update_coins_timeout</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id17" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.ManagerConfig.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'arbitrary_types_allowed':</span> <span class="pre">True}</span></em><a class="headerlink" href="#main.domain.config.ManagerConfig.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="main.domain.config.AppConfig">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">AppConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">host</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">workers</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/config.html#AppConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.config.AppConfig" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Application server configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>host</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p></li>
+<li><p><strong>port</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+<li><p><strong>workers</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.AppConfig.host">
+<span class="sig-name descname"><span class="pre">host</span></span><a class="headerlink" href="#main.domain.config.AppConfig.host" title="Link to this definition"></a></dt>
+<dd><p>Server host address</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.AppConfig.port">
+<span class="sig-name descname"><span class="pre">port</span></span><a class="headerlink" href="#main.domain.config.AppConfig.port" title="Link to this definition"></a></dt>
+<dd><p>Server port number</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.AppConfig.workers">
+<span class="sig-name descname"><span class="pre">workers</span></span><a class="headerlink" href="#main.domain.config.AppConfig.workers" title="Link to this definition"></a></dt>
+<dd><p>Number of worker processes</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id18">
+<span class="sig-name descname"><span class="pre">host</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></em><a class="headerlink" href="#id18" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id19">
+<span class="sig-name descname"><span class="pre">port</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id19" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id20">
+<span class="sig-name descname"><span class="pre">workers</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id20" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.AppConfig.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.domain.config.AppConfig.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="main.domain.config.MexcConfig">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">MexcConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_secret</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_retry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request_timeout</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/config.html#MexcConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.config.MexcConfig" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>MEXC exchange configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>api_key</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p></li>
+<li><p><strong>api_secret</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p></li>
+<li><p><strong>max_retry</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+<li><p><strong>request_timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.MexcConfig.api_key">
+<span class="sig-name descname"><span class="pre">api_key</span></span><a class="headerlink" href="#main.domain.config.MexcConfig.api_key" title="Link to this definition"></a></dt>
+<dd><p>API key for authentication</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.MexcConfig.api_secret">
+<span class="sig-name descname"><span class="pre">api_secret</span></span><a class="headerlink" href="#main.domain.config.MexcConfig.api_secret" title="Link to this definition"></a></dt>
+<dd><p>API secret for authentication</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.MexcConfig.max_retry">
+<span class="sig-name descname"><span class="pre">max_retry</span></span><a class="headerlink" href="#main.domain.config.MexcConfig.max_retry" title="Link to this definition"></a></dt>
+<dd><p>Maximum number of retry attempts</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.MexcConfig.request_timeout">
+<span class="sig-name descname"><span class="pre">request_timeout</span></span><a class="headerlink" href="#main.domain.config.MexcConfig.request_timeout" title="Link to this definition"></a></dt>
+<dd><p>Request timeout in seconds</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id21">
+<span class="sig-name descname"><span class="pre">api_key</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></em><a class="headerlink" href="#id21" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id22">
+<span class="sig-name descname"><span class="pre">api_secret</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></em><a class="headerlink" href="#id22" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id23">
+<span class="sig-name descname"><span class="pre">max_retry</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id23" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id24">
+<span class="sig-name descname"><span class="pre">request_timeout</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id24" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.MexcConfig.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.domain.config.MexcConfig.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="main.domain.config.BitgetConfig">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">BitgetConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_retry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request_timeout</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/config.html#BitgetConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.config.BitgetConfig" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Bitget exchange configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>max_retry</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+<li><p><strong>request_timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.BitgetConfig.max_retry">
+<span class="sig-name descname"><span class="pre">max_retry</span></span><a class="headerlink" href="#main.domain.config.BitgetConfig.max_retry" title="Link to this definition"></a></dt>
+<dd><p>Maximum number of retry attempts</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.BitgetConfig.request_timeout">
+<span class="sig-name descname"><span class="pre">request_timeout</span></span><a class="headerlink" href="#main.domain.config.BitgetConfig.request_timeout" title="Link to this definition"></a></dt>
+<dd><p>Request timeout in seconds</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id25">
+<span class="sig-name descname"><span class="pre">max_retry</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id25" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id26">
+<span class="sig-name descname"><span class="pre">request_timeout</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id26" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.BitgetConfig.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.domain.config.BitgetConfig.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="main.domain.config.KucoinConfig">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">KucoinConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_fee</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_retry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request_timeout</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/config.html#KucoinConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.config.KucoinConfig" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>KuCoin exchange configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>base_fee</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>)</p></li>
+<li><p><strong>max_retry</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+<li><p><strong>request_timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.KucoinConfig.base_fee">
+<span class="sig-name descname"><span class="pre">base_fee</span></span><a class="headerlink" href="#main.domain.config.KucoinConfig.base_fee" title="Link to this definition"></a></dt>
+<dd><p>Base trading fee</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.KucoinConfig.max_retry">
+<span class="sig-name descname"><span class="pre">max_retry</span></span><a class="headerlink" href="#main.domain.config.KucoinConfig.max_retry" title="Link to this definition"></a></dt>
+<dd><p>Maximum number of retry attempts</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.KucoinConfig.request_timeout">
+<span class="sig-name descname"><span class="pre">request_timeout</span></span><a class="headerlink" href="#main.domain.config.KucoinConfig.request_timeout" title="Link to this definition"></a></dt>
+<dd><p>Request timeout in seconds</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id27">
+<span class="sig-name descname"><span class="pre">base_fee</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a></em><a class="headerlink" href="#id27" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id28">
+<span class="sig-name descname"><span class="pre">max_retry</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id28" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id29">
+<span class="sig-name descname"><span class="pre">request_timeout</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id29" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.KucoinConfig.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.domain.config.KucoinConfig.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="main.domain.config.JupiterConfig">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">JupiterConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_retry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request_timeout</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/config.html#JupiterConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.config.JupiterConfig" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Jupiter DEX configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>max_retry</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+<li><p><strong>request_timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.JupiterConfig.max_retry">
+<span class="sig-name descname"><span class="pre">max_retry</span></span><a class="headerlink" href="#main.domain.config.JupiterConfig.max_retry" title="Link to this definition"></a></dt>
+<dd><p>Maximum number of retry attempts</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.JupiterConfig.request_timeout">
+<span class="sig-name descname"><span class="pre">request_timeout</span></span><a class="headerlink" href="#main.domain.config.JupiterConfig.request_timeout" title="Link to this definition"></a></dt>
+<dd><p>Request timeout in seconds</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id30">
+<span class="sig-name descname"><span class="pre">max_retry</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id30" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id31">
+<span class="sig-name descname"><span class="pre">request_timeout</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id31" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.JupiterConfig.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.domain.config.JupiterConfig.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="main.domain.config.OdosConfig">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">OdosConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_retry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request_timeout</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/config.html#OdosConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.config.OdosConfig" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Odos DEX configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>max_retry</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+<li><p><strong>request_timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.OdosConfig.max_retry">
+<span class="sig-name descname"><span class="pre">max_retry</span></span><a class="headerlink" href="#main.domain.config.OdosConfig.max_retry" title="Link to this definition"></a></dt>
+<dd><p>Maximum number of retry attempts</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.OdosConfig.request_timeout">
+<span class="sig-name descname"><span class="pre">request_timeout</span></span><a class="headerlink" href="#main.domain.config.OdosConfig.request_timeout" title="Link to this definition"></a></dt>
+<dd><p>Request timeout in seconds</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id32">
+<span class="sig-name descname"><span class="pre">max_retry</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id32" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id33">
+<span class="sig-name descname"><span class="pre">request_timeout</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id33" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.OdosConfig.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.domain.config.OdosConfig.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="main.domain.config.MoralisConfig">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">MoralisConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_retry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request_timeout</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/config.html#MoralisConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.config.MoralisConfig" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Moralis blockchain data service configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>api_key</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p></li>
+<li><p><strong>max_retry</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+<li><p><strong>request_timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.MoralisConfig.api_key">
+<span class="sig-name descname"><span class="pre">api_key</span></span><a class="headerlink" href="#main.domain.config.MoralisConfig.api_key" title="Link to this definition"></a></dt>
+<dd><p>API key for authentication</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.MoralisConfig.max_retry">
+<span class="sig-name descname"><span class="pre">max_retry</span></span><a class="headerlink" href="#main.domain.config.MoralisConfig.max_retry" title="Link to this definition"></a></dt>
+<dd><p>Maximum number of retry attempts</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.MoralisConfig.request_timeout">
+<span class="sig-name descname"><span class="pre">request_timeout</span></span><a class="headerlink" href="#main.domain.config.MoralisConfig.request_timeout" title="Link to this definition"></a></dt>
+<dd><p>Request timeout in seconds</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id34">
+<span class="sig-name descname"><span class="pre">api_key</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></em><a class="headerlink" href="#id34" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id35">
+<span class="sig-name descname"><span class="pre">max_retry</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id35" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id36">
+<span class="sig-name descname"><span class="pre">request_timeout</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id36" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.MoralisConfig.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.domain.config.MoralisConfig.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="main.domain.config.DexscreenerConfig">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">DexscreenerConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_retry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request_timeout</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/config.html#DexscreenerConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.config.DexscreenerConfig" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>DexScreener configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>max_retry</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+<li><p><strong>request_timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.DexscreenerConfig.max_retry">
+<span class="sig-name descname"><span class="pre">max_retry</span></span><a class="headerlink" href="#main.domain.config.DexscreenerConfig.max_retry" title="Link to this definition"></a></dt>
+<dd><p>Maximum number of retry attempts</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.DexscreenerConfig.request_timeout">
+<span class="sig-name descname"><span class="pre">request_timeout</span></span><a class="headerlink" href="#main.domain.config.DexscreenerConfig.request_timeout" title="Link to this definition"></a></dt>
+<dd><p>Request timeout in seconds</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id37">
+<span class="sig-name descname"><span class="pre">max_retry</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id37" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id38">
+<span class="sig-name descname"><span class="pre">request_timeout</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id38" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.DexscreenerConfig.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.domain.config.DexscreenerConfig.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="main.domain.config.RedisConfig">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">RedisConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">host</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/config.html#RedisConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.config.RedisConfig" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Redis cache configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>host</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p></li>
+<li><p><strong>port</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.RedisConfig.host">
+<span class="sig-name descname"><span class="pre">host</span></span><a class="headerlink" href="#main.domain.config.RedisConfig.host" title="Link to this definition"></a></dt>
+<dd><p>Redis server host address</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.RedisConfig.port">
+<span class="sig-name descname"><span class="pre">port</span></span><a class="headerlink" href="#main.domain.config.RedisConfig.port" title="Link to this definition"></a></dt>
+<dd><p>Redis server port number</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id39">
+<span class="sig-name descname"><span class="pre">host</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></em><a class="headerlink" href="#id39" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id40">
+<span class="sig-name descname"><span class="pre">port</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id40" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.RedisConfig.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.domain.config.RedisConfig.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="main.domain.config.RawManagerConfig">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">RawManagerConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mexc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bitget</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kucoin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">jupiter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">odos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">moralis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dexscreener</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">redis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">update_prices_timeout</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">update_coins_timeout</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/config.html#RawManagerConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.config.RawManagerConfig" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Raw configuration for all manager components.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mexc</strong> (<a class="reference internal" href="#main.domain.config.MexcConfig" title="main.domain.config.MexcConfig"><em>MexcConfig</em></a>)</p></li>
+<li><p><strong>bitget</strong> (<a class="reference internal" href="#main.domain.config.BitgetConfig" title="main.domain.config.BitgetConfig"><em>BitgetConfig</em></a>)</p></li>
+<li><p><strong>kucoin</strong> (<a class="reference internal" href="#main.domain.config.KucoinConfig" title="main.domain.config.KucoinConfig"><em>KucoinConfig</em></a>)</p></li>
+<li><p><strong>jupiter</strong> (<a class="reference internal" href="#main.domain.config.JupiterConfig" title="main.domain.config.JupiterConfig"><em>JupiterConfig</em></a>)</p></li>
+<li><p><strong>odos</strong> (<a class="reference internal" href="#main.domain.config.OdosConfig" title="main.domain.config.OdosConfig"><em>OdosConfig</em></a>)</p></li>
+<li><p><strong>moralis</strong> (<a class="reference internal" href="#main.domain.config.MoralisConfig" title="main.domain.config.MoralisConfig"><em>MoralisConfig</em></a>)</p></li>
+<li><p><strong>dexscreener</strong> (<a class="reference internal" href="#main.domain.config.DexscreenerConfig" title="main.domain.config.DexscreenerConfig"><em>DexscreenerConfig</em></a>)</p></li>
+<li><p><strong>redis</strong> (<a class="reference internal" href="#main.domain.config.RedisConfig" title="main.domain.config.RedisConfig"><em>RedisConfig</em></a>)</p></li>
+<li><p><strong>update_prices_timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+<li><p><strong>update_coins_timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.RawManagerConfig.mexc">
+<span class="sig-name descname"><span class="pre">mexc</span></span><a class="headerlink" href="#main.domain.config.RawManagerConfig.mexc" title="Link to this definition"></a></dt>
+<dd><p>MEXC exchange configuration</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#main.domain.config.MexcConfig" title="main.domain.config.MexcConfig">MexcConfig</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.RawManagerConfig.bitget">
+<span class="sig-name descname"><span class="pre">bitget</span></span><a class="headerlink" href="#main.domain.config.RawManagerConfig.bitget" title="Link to this definition"></a></dt>
+<dd><p>Bitget exchange configuration</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#main.domain.config.BitgetConfig" title="main.domain.config.BitgetConfig">BitgetConfig</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.RawManagerConfig.kucoin">
+<span class="sig-name descname"><span class="pre">kucoin</span></span><a class="headerlink" href="#main.domain.config.RawManagerConfig.kucoin" title="Link to this definition"></a></dt>
+<dd><p>KuCoin exchange configuration</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#main.domain.config.KucoinConfig" title="main.domain.config.KucoinConfig">KucoinConfig</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.RawManagerConfig.jupiter">
+<span class="sig-name descname"><span class="pre">jupiter</span></span><a class="headerlink" href="#main.domain.config.RawManagerConfig.jupiter" title="Link to this definition"></a></dt>
+<dd><p>Jupiter DEX configuration</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#main.domain.config.JupiterConfig" title="main.domain.config.JupiterConfig">JupiterConfig</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.RawManagerConfig.odos">
+<span class="sig-name descname"><span class="pre">odos</span></span><a class="headerlink" href="#main.domain.config.RawManagerConfig.odos" title="Link to this definition"></a></dt>
+<dd><p>Odos DEX configuration</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#main.domain.config.OdosConfig" title="main.domain.config.OdosConfig">OdosConfig</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.RawManagerConfig.moralis">
+<span class="sig-name descname"><span class="pre">moralis</span></span><a class="headerlink" href="#main.domain.config.RawManagerConfig.moralis" title="Link to this definition"></a></dt>
+<dd><p>Moralis configuration</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#main.domain.config.MoralisConfig" title="main.domain.config.MoralisConfig">MoralisConfig</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.RawManagerConfig.dexscreener">
+<span class="sig-name descname"><span class="pre">dexscreener</span></span><a class="headerlink" href="#main.domain.config.RawManagerConfig.dexscreener" title="Link to this definition"></a></dt>
+<dd><p>DexScreener configuration</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#main.domain.config.DexscreenerConfig" title="main.domain.config.DexscreenerConfig">DexscreenerConfig</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.RawManagerConfig.redis">
+<span class="sig-name descname"><span class="pre">redis</span></span><a class="headerlink" href="#main.domain.config.RawManagerConfig.redis" title="Link to this definition"></a></dt>
+<dd><p>Redis configuration</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#main.domain.config.RedisConfig" title="main.domain.config.RedisConfig">RedisConfig</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.RawManagerConfig.update_prices_timeout">
+<span class="sig-name descname"><span class="pre">update_prices_timeout</span></span><a class="headerlink" href="#main.domain.config.RawManagerConfig.update_prices_timeout" title="Link to this definition"></a></dt>
+<dd><p>Timeout for price updates in seconds</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.RawManagerConfig.update_coins_timeout">
+<span class="sig-name descname"><span class="pre">update_coins_timeout</span></span><a class="headerlink" href="#main.domain.config.RawManagerConfig.update_coins_timeout" title="Link to this definition"></a></dt>
+<dd><p>Timeout for coin updates in seconds</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id41">
+<span class="sig-name descname"><span class="pre">mexc</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#main.domain.config.MexcConfig" title="main.domain.config.MexcConfig"><span class="pre">MexcConfig</span></a></em><a class="headerlink" href="#id41" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id42">
+<span class="sig-name descname"><span class="pre">bitget</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#main.domain.config.BitgetConfig" title="main.domain.config.BitgetConfig"><span class="pre">BitgetConfig</span></a></em><a class="headerlink" href="#id42" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id43">
+<span class="sig-name descname"><span class="pre">kucoin</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#main.domain.config.KucoinConfig" title="main.domain.config.KucoinConfig"><span class="pre">KucoinConfig</span></a></em><a class="headerlink" href="#id43" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id44">
+<span class="sig-name descname"><span class="pre">jupiter</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#main.domain.config.JupiterConfig" title="main.domain.config.JupiterConfig"><span class="pre">JupiterConfig</span></a></em><a class="headerlink" href="#id44" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id45">
+<span class="sig-name descname"><span class="pre">odos</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#main.domain.config.OdosConfig" title="main.domain.config.OdosConfig"><span class="pre">OdosConfig</span></a></em><a class="headerlink" href="#id45" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id46">
+<span class="sig-name descname"><span class="pre">moralis</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#main.domain.config.MoralisConfig" title="main.domain.config.MoralisConfig"><span class="pre">MoralisConfig</span></a></em><a class="headerlink" href="#id46" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id47">
+<span class="sig-name descname"><span class="pre">dexscreener</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#main.domain.config.DexscreenerConfig" title="main.domain.config.DexscreenerConfig"><span class="pre">DexscreenerConfig</span></a></em><a class="headerlink" href="#id47" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id48">
+<span class="sig-name descname"><span class="pre">redis</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#main.domain.config.RedisConfig" title="main.domain.config.RedisConfig"><span class="pre">RedisConfig</span></a></em><a class="headerlink" href="#id48" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id49">
+<span class="sig-name descname"><span class="pre">update_prices_timeout</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id49" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id50">
+<span class="sig-name descname"><span class="pre">update_coins_timeout</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id50" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.RawManagerConfig.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.domain.config.RawManagerConfig.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="main.domain.config.RawAppConfig">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">RawAppConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">app</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/config.html#RawAppConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.config.RawAppConfig" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Raw application configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>app</strong> (<a class="reference internal" href="#main.domain.config.AppConfig" title="main.domain.config.AppConfig"><em>AppConfig</em></a>)</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.RawAppConfig.app">
+<span class="sig-name descname"><span class="pre">app</span></span><a class="headerlink" href="#main.domain.config.RawAppConfig.app" title="Link to this definition"></a></dt>
+<dd><p>Application server configuration</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#main.domain.config.AppConfig" title="main.domain.config.AppConfig">AppConfig</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.config.RawAppConfig.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.domain.config.RawAppConfig.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id51">
+<span class="sig-name descname"><span class="pre">app</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#main.domain.config.AppConfig" title="main.domain.config.AppConfig"><span class="pre">AppConfig</span></a></em><a class="headerlink" href="#id51" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class" id="module-main.domain.request_dto">
+<dt class="sig sig-object py" id="main.domain.request_dto.SwapSimulationInput">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">SwapSimulationInput</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">chain</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ca</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">side</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amount</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/request_dto.html#SwapSimulationInput"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.request_dto.SwapSimulationInput" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Input model for token swap simulation requests.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>chain</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p></li>
+<li><p><strong>ca</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p></li>
+<li><p><strong>side</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p></li>
+<li><p><strong>amount</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Annotated" title="(in Python v3.13)"><em>Annotated</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a><em>, </em><em>None</em><em>, </em><em>Interval</em><em>(</em><em>gt=0</em><em>, </em><em>ge=None</em><em>, </em><em>lt=None</em><em>, </em><em>le=None</em><em>)</em><em>, </em><em>None</em><em>, </em><em>None</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.request_dto.SwapSimulationInput.chain">
+<span class="sig-name descname"><span class="pre">chain</span></span><a class="headerlink" href="#main.domain.request_dto.SwapSimulationInput.chain" title="Link to this definition"></a></dt>
+<dd><p>Blockchain network name</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.request_dto.SwapSimulationInput.ca">
+<span class="sig-name descname"><span class="pre">ca</span></span><a class="headerlink" href="#main.domain.request_dto.SwapSimulationInput.ca" title="Link to this definition"></a></dt>
+<dd><p>Contract address of the token</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.request_dto.SwapSimulationInput.side">
+<span class="sig-name descname"><span class="pre">side</span></span><a class="headerlink" href="#main.domain.request_dto.SwapSimulationInput.side" title="Link to this definition"></a></dt>
+<dd><p>Side of the swap operation (buy/sell)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.request_dto.SwapSimulationInput.amount">
+<span class="sig-name descname"><span class="pre">amount</span></span><a class="headerlink" href="#main.domain.request_dto.SwapSimulationInput.amount" title="Link to this definition"></a></dt>
+<dd><p>Amount to swap (must be greater than 0)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id52">
+<span class="sig-name descname"><span class="pre">chain</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></em><a class="headerlink" href="#id52" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id53">
+<span class="sig-name descname"><span class="pre">ca</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></em><a class="headerlink" href="#id53" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id54">
+<span class="sig-name descname"><span class="pre">side</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></em><a class="headerlink" href="#id54" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id55">
+<span class="sig-name descname"><span class="pre">amount</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Annotated" title="(in Python v3.13)"><span class="pre">Annotated</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><span class="pre">None</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Interval</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">ge</span></span><span class="o"><span class="pre">=</span></span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><span class="pre">None</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">lt</span></span><span class="o"><span class="pre">=</span></span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><span class="pre">None</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">le</span></span><span class="o"><span class="pre">=</span></span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><span class="pre">None</span></a><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><span class="pre">None</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#id55" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.domain.request_dto.SwapSimulationInput.validate_contract_address">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">validate_contract_address</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/request_dto.html#SwapSimulationInput.validate_contract_address"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.request_dto.SwapSimulationInput.validate_contract_address" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.domain.request_dto.SwapSimulationInput.validate_chain">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">validate_chain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/request_dto.html#SwapSimulationInput.validate_chain"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.request_dto.SwapSimulationInput.validate_chain" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.domain.request_dto.SwapSimulationInput.validate_side">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">validate_side</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/request_dto.html#SwapSimulationInput.validate_side"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.request_dto.SwapSimulationInput.validate_side" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.request_dto.SwapSimulationInput.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.domain.request_dto.SwapSimulationInput.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="main.domain.request_dto.CexDataInput">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">CexDataInput</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">cex</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coin</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/request_dto.html#CexDataInput"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.request_dto.CexDataInput" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Input model for centralized exchange data requests.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cex</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p></li>
+<li><p><strong>coin</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Annotated" title="(in Python v3.13)"><em>Annotated</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a><em>, </em><em>StringConstraints</em><em>(</em><em>strip_whitespace=None</em><em>, </em><em>to_upper=None</em><em>, </em><em>to_lower=None</em><em>, </em><em>strict=None</em><em>, </em><em>min_length=1</em><em>, </em><em>max_length=None</em><em>, </em><em>pattern=None</em><em>)</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.request_dto.CexDataInput.cex">
+<span class="sig-name descname"><span class="pre">cex</span></span><a class="headerlink" href="#main.domain.request_dto.CexDataInput.cex" title="Link to this definition"></a></dt>
+<dd><p>Name of the centralized exchange</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.request_dto.CexDataInput.coin">
+<span class="sig-name descname"><span class="pre">coin</span></span><a class="headerlink" href="#main.domain.request_dto.CexDataInput.coin" title="Link to this definition"></a></dt>
+<dd><p>Trading pair or coin symbol</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id56">
+<span class="sig-name descname"><span class="pre">cex</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></em><a class="headerlink" href="#id56" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id57">
+<span class="sig-name descname"><span class="pre">coin</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Annotated" title="(in Python v3.13)"><span class="pre">Annotated</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">StringConstraints</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">strip_whitespace</span></span><span class="o"><span class="pre">=</span></span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><span class="pre">None</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">to_upper</span></span><span class="o"><span class="pre">=</span></span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><span class="pre">None</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">to_lower</span></span><span class="o"><span class="pre">=</span></span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><span class="pre">None</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">strict</span></span><span class="o"><span class="pre">=</span></span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><span class="pre">None</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">min_length</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">max_length</span></span><span class="o"><span class="pre">=</span></span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><span class="pre">None</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">pattern</span></span><span class="o"><span class="pre">=</span></span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.13)"><span class="pre">None</span></a><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#id57" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.domain.request_dto.CexDataInput.validate_cex">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">validate_cex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/request_dto.html#CexDataInput.validate_cex"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.request_dto.CexDataInput.validate_cex" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.request_dto.CexDataInput.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.domain.request_dto.CexDataInput.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="main.domain.request_dto.OnchainDataInput">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">OnchainDataInput</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">chain</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ca</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/request_dto.html#OnchainDataInput"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.request_dto.OnchainDataInput" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Input model for on-chain data requests.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>chain</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p></li>
+<li><p><strong>ca</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.request_dto.OnchainDataInput.chain">
+<span class="sig-name descname"><span class="pre">chain</span></span><a class="headerlink" href="#main.domain.request_dto.OnchainDataInput.chain" title="Link to this definition"></a></dt>
+<dd><p>Blockchain network name</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.request_dto.OnchainDataInput.ca">
+<span class="sig-name descname"><span class="pre">ca</span></span><a class="headerlink" href="#main.domain.request_dto.OnchainDataInput.ca" title="Link to this definition"></a></dt>
+<dd><p>Contract address of the token</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id58">
+<span class="sig-name descname"><span class="pre">chain</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></em><a class="headerlink" href="#id58" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id59">
+<span class="sig-name descname"><span class="pre">ca</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></em><a class="headerlink" href="#id59" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.domain.request_dto.OnchainDataInput.validate_contract_address">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">validate_contract_address</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/request_dto.html#OnchainDataInput.validate_contract_address"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.request_dto.OnchainDataInput.validate_contract_address" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.domain.request_dto.OnchainDataInput.validate_chain">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">validate_chain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/request_dto.html#OnchainDataInput.validate_chain"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.request_dto.OnchainDataInput.validate_chain" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.request_dto.OnchainDataInput.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.domain.request_dto.OnchainDataInput.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class" id="module-main.domain.response_dto">
+<dt class="sig sig-object py" id="main.domain.response_dto.VolumeResponse">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">VolumeResponse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">volume</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/response_dto.html#VolumeResponse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.response_dto.VolumeResponse" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Response model for volume data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>volume</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.response_dto.VolumeResponse.volume">
+<span class="sig-name descname"><span class="pre">volume</span></span><a class="headerlink" href="#main.domain.response_dto.VolumeResponse.volume" title="Link to this definition"></a></dt>
+<dd><p>Trading volume in base units</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id60">
+<span class="sig-name descname"><span class="pre">volume</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id60" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.response_dto.VolumeResponse.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.domain.response_dto.VolumeResponse.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="main.domain.response_dto.OnchainCoinDataResponse">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">OnchainCoinDataResponse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">liquidity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mcap</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trade_count</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">volume</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/response_dto.html#OnchainCoinDataResponse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.response_dto.OnchainCoinDataResponse" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Response model for on-chain token statistics.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>liquidity</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+<li><p><strong>mcap</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+<li><p><strong>trade_count</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+<li><p><strong>volume</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.response_dto.OnchainCoinDataResponse.liquidity">
+<span class="sig-name descname"><span class="pre">liquidity</span></span><a class="headerlink" href="#main.domain.response_dto.OnchainCoinDataResponse.liquidity" title="Link to this definition"></a></dt>
+<dd><p>Total liquidity in base units</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.response_dto.OnchainCoinDataResponse.mcap">
+<span class="sig-name descname"><span class="pre">mcap</span></span><a class="headerlink" href="#main.domain.response_dto.OnchainCoinDataResponse.mcap" title="Link to this definition"></a></dt>
+<dd><p>Market capitalization in base units</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.response_dto.OnchainCoinDataResponse.trade_count">
+<span class="sig-name descname"><span class="pre">trade_count</span></span><a class="headerlink" href="#main.domain.response_dto.OnchainCoinDataResponse.trade_count" title="Link to this definition"></a></dt>
+<dd><p>Number of trades</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.response_dto.OnchainCoinDataResponse.volume">
+<span class="sig-name descname"><span class="pre">volume</span></span><a class="headerlink" href="#main.domain.response_dto.OnchainCoinDataResponse.volume" title="Link to this definition"></a></dt>
+<dd><p>Trading volume in base units</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id61">
+<span class="sig-name descname"><span class="pre">liquidity</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id61" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id62">
+<span class="sig-name descname"><span class="pre">mcap</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id62" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id63">
+<span class="sig-name descname"><span class="pre">trade_count</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id63" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id64">
+<span class="sig-name descname"><span class="pre">volume</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><span class="pre">int</span></a></em><a class="headerlink" href="#id64" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.response_dto.OnchainCoinDataResponse.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.domain.response_dto.OnchainCoinDataResponse.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="main.domain.response_dto.OrderBookResponse">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">OrderBookResponse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">bids</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">asks</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/response_dto.html#OrderBookResponse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.response_dto.OrderBookResponse" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Response model for order book data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bids</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a><em>]</em><em>]</em>)</p></li>
+<li><p><strong>asks</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a><em>]</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.response_dto.OrderBookResponse.bids">
+<span class="sig-name descname"><span class="pre">bids</span></span><a class="headerlink" href="#main.domain.response_dto.OrderBookResponse.bids" title="Link to this definition"></a></dt>
+<dd><p>List of bid orders, each containing [price, amount]</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)">list</a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)">list</a>[<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)">float</a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)">float</a>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.response_dto.OrderBookResponse.asks">
+<span class="sig-name descname"><span class="pre">asks</span></span><a class="headerlink" href="#main.domain.response_dto.OrderBookResponse.asks" title="Link to this definition"></a></dt>
+<dd><p>List of ask orders, each containing [price, amount]</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)">list</a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)">list</a>[<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)">float</a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)">float</a>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id65">
+<span class="sig-name descname"><span class="pre">bids</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#id65" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id66">
+<span class="sig-name descname"><span class="pre">asks</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#id66" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.response_dto.OrderBookResponse.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.domain.response_dto.OrderBookResponse.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="main.domain.response_dto.SwapSimulationResponse">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">SwapSimulationResponse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_amount</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fee_usdc</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/domain/response_dto.html#SwapSimulationResponse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.domain.response_dto.SwapSimulationResponse" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Response model for swap simulation results.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>out_amount</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>)</p></li>
+<li><p><strong>fee_usdc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.response_dto.SwapSimulationResponse.out_amount">
+<span class="sig-name descname"><span class="pre">out_amount</span></span><a class="headerlink" href="#main.domain.response_dto.SwapSimulationResponse.out_amount" title="Link to this definition"></a></dt>
+<dd><p>Expected output amount</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.response_dto.SwapSimulationResponse.fee_usdc">
+<span class="sig-name descname"><span class="pre">fee_usdc</span></span><a class="headerlink" href="#main.domain.response_dto.SwapSimulationResponse.fee_usdc" title="Link to this definition"></a></dt>
+<dd><p>Fee in USDC</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id67">
+<span class="sig-name descname"><span class="pre">out_amount</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a></em><a class="headerlink" href="#id67" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id68">
+<span class="sig-name descname"><span class="pre">fee_usdc</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><span class="pre">float</span></a></em><a class="headerlink" href="#id68" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.domain.response_dto.SwapSimulationResponse.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.domain.response_dto.SwapSimulationResponse.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="utils.html" class="btn btn-neutral float-left" title="Utilities" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="exceptions.html" class="btn btn-neutral float-right" title="Exceptions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

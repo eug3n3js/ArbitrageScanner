@@ -1,0 +1,226 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>src.main.routers.user_router &mdash; User Service 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            User Service
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <!-- Local TOC -->
+              <div class="local-toc"></div>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">User Service</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">src.main.routers.user_router</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for src.main.routers.user_router</h1><div class="highlight"><pre>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">APIRouter</span><span class="p">,</span> <span class="n">Depends</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..dto</span><span class="w"> </span><span class="kn">import</span> <span class="n">SettingUpdate</span><span class="p">,</span> <span class="n">SettingCreate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..services.user_service</span><span class="w"> </span><span class="kn">import</span> <span class="n">UserService</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..utils.auth_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_payload_access_token</span>
+
+<span class="n">router</span> <span class="o">=</span> <span class="n">APIRouter</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">&quot;/user&quot;</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="create_setting">
+<a class="viewcode-back" href="../../../../source/modules/routers.html#src.main.routers.user_router.create_setting">[docs]</a>
+<span class="nd">@router</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">&quot;/setting&quot;</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">create_setting</span><span class="p">(</span><span class="n">setting</span><span class="p">:</span> <span class="n">SettingCreate</span><span class="p">,</span>
+                         <span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">Depends</span><span class="p">(</span><span class="n">get_payload_access_token</span><span class="p">),</span>
+                         <span class="n">user_service</span><span class="p">:</span> <span class="n">UserService</span> <span class="o">=</span> <span class="n">Depends</span><span class="p">(</span><span class="n">UserService</span><span class="o">.</span><span class="n">get_instance</span><span class="p">)):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create a new setting.</span>
+<span class="sd">    </span>
+<span class="sd">    This endpoint creates a new setting.</span>
+<span class="sd">    </span>
+<span class="sd">    Args:</span>
+<span class="sd">        setting (SettingCreate): The setting to create  </span>
+<span class="sd">        payload (dict): The payload of the access token</span>
+<span class="sd">        user_service (UserService): The user service</span>
+<span class="sd">        </span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">await</span> <span class="n">user_service</span><span class="o">.</span><span class="n">create_setting</span><span class="p">(</span><span class="n">payload</span><span class="o">=</span><span class="n">payload</span><span class="p">,</span>
+                                      <span class="n">setting</span><span class="o">=</span><span class="n">setting</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="get_settings">
+<a class="viewcode-back" href="../../../../source/modules/routers.html#src.main.routers.user_router.get_settings">[docs]</a>
+<span class="nd">@router</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/setting&quot;</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_settings</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">Depends</span><span class="p">(</span><span class="n">get_payload_access_token</span><span class="p">),</span>
+                       <span class="n">user_service</span><span class="p">:</span> <span class="n">UserService</span> <span class="o">=</span> <span class="n">Depends</span><span class="p">(</span><span class="n">UserService</span><span class="o">.</span><span class="n">get_instance</span><span class="p">)):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get all settings.</span>
+<span class="sd">    </span>
+<span class="sd">    This endpoint gets all settings.</span>
+<span class="sd">    </span>
+<span class="sd">    Args:</span>
+<span class="sd">        payload (dict): The payload of the access token     </span>
+<span class="sd">        user_service (UserService): The user service</span>
+<span class="sd">        </span>
+<span class="sd">    Returns:</span>
+<span class="sd">        List[Setting]: The list of settings</span>
+<span class="sd">    &quot;&quot;&quot;</span> 
+    <span class="k">return</span> <span class="k">await</span> <span class="n">user_service</span><span class="o">.</span><span class="n">get_settings</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="update_setting">
+<a class="viewcode-back" href="../../../../source/modules/routers.html#src.main.routers.user_router.update_setting">[docs]</a>
+<span class="nd">@router</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="s2">&quot;/setting&quot;</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">update_setting</span><span class="p">(</span><span class="n">setting</span><span class="p">:</span> <span class="n">SettingUpdate</span><span class="p">,</span>
+                         <span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">Depends</span><span class="p">(</span><span class="n">get_payload_access_token</span><span class="p">),</span>
+                         <span class="n">user_service</span><span class="p">:</span> <span class="n">UserService</span> <span class="o">=</span> <span class="n">Depends</span><span class="p">(</span><span class="n">UserService</span><span class="o">.</span><span class="n">get_instance</span><span class="p">)):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Update a setting.</span>
+<span class="sd">    </span>
+<span class="sd">    This endpoint updates a setting.</span>
+<span class="sd">    </span>
+<span class="sd">    Args:</span>
+<span class="sd">        setting (SettingUpdate): The setting to update</span>
+<span class="sd">        payload (dict): The payload of the access token</span>
+<span class="sd">        user_service (UserService): The user service</span>
+<span class="sd">        </span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">await</span> <span class="n">user_service</span><span class="o">.</span><span class="n">update_setting</span><span class="p">(</span><span class="n">payload</span><span class="o">=</span><span class="n">payload</span><span class="p">,</span>
+                                      <span class="n">setting</span><span class="o">=</span><span class="n">setting</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="delete_setting">
+<a class="viewcode-back" href="../../../../source/modules/routers.html#src.main.routers.user_router.delete_setting">[docs]</a>
+<span class="nd">@router</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="s2">&quot;/setting/</span><span class="si">{setting_id}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">delete_setting</span><span class="p">(</span><span class="n">setting_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                         <span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">Depends</span><span class="p">(</span><span class="n">get_payload_access_token</span><span class="p">),</span>
+                         <span class="n">user_service</span><span class="p">:</span> <span class="n">UserService</span> <span class="o">=</span> <span class="n">Depends</span><span class="p">(</span><span class="n">UserService</span><span class="o">.</span><span class="n">get_instance</span><span class="p">)):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Delete a setting.</span>
+<span class="sd">    </span>
+<span class="sd">    This endpoint deletes a setting.</span>
+<span class="sd">    </span>
+<span class="sd">    Args:</span>
+<span class="sd">        setting_id (int): The ID of the setting to delete</span>
+<span class="sd">        payload (dict): The payload of the access token</span>
+<span class="sd">        user_service (UserService): The user service</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">await</span> <span class="n">user_service</span><span class="o">.</span><span class="n">delete_setting</span><span class="p">(</span><span class="n">payload</span><span class="o">=</span><span class="n">payload</span><span class="p">,</span>
+                                      <span class="n">setting_id</span><span class="o">=</span><span class="n">setting_id</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="push_main_setting">
+<a class="viewcode-back" href="../../../../source/modules/routers.html#src.main.routers.user_router.push_main_setting">[docs]</a>
+<span class="nd">@router</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">&quot;/setting/run&quot;</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">push_main_setting</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">Depends</span><span class="p">(</span><span class="n">get_payload_access_token</span><span class="p">),</span>
+                            <span class="n">user_service</span><span class="p">:</span> <span class="n">UserService</span> <span class="o">=</span> <span class="n">Depends</span><span class="p">(</span><span class="n">UserService</span><span class="o">.</span><span class="n">get_instance</span><span class="p">)):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Push the primary setting.</span>
+<span class="sd">    </span>
+<span class="sd">    This endpoint pushes the primary setting.</span>
+<span class="sd">    </span>
+<span class="sd">    Args:</span>
+<span class="sd">        payload (dict): The payload of the access token</span>
+<span class="sd">        user_service (UserService): The user service</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">await</span> <span class="n">user_service</span><span class="o">.</span><span class="n">push_primary_setting</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="setup_main_setting">
+<a class="viewcode-back" href="../../../../source/modules/routers.html#src.main.routers.user_router.setup_main_setting">[docs]</a>
+<span class="nd">@router</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">&quot;/setting/</span><span class="si">{setting_id}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">setup_main_setting</span><span class="p">(</span><span class="n">setting_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                             <span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">Depends</span><span class="p">(</span><span class="n">get_payload_access_token</span><span class="p">),</span>
+                             <span class="n">user_service</span><span class="p">:</span> <span class="n">UserService</span> <span class="o">=</span> <span class="n">Depends</span><span class="p">(</span><span class="n">UserService</span><span class="o">.</span><span class="n">get_instance</span><span class="p">)):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Setup the primary setting.</span>
+<span class="sd">    </span>
+<span class="sd">    This endpoint setups the primary setting.</span>
+<span class="sd">    </span>
+<span class="sd">    Args:</span>
+<span class="sd">        setting_id (int): The ID of the setting to setup</span>
+<span class="sd">        payload (dict): The payload of the access token</span>
+<span class="sd">        user_service (UserService): The user service</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">await</span> <span class="n">user_service</span><span class="o">.</span><span class="n">set_primary_setting</span><span class="p">(</span><span class="n">payload</span><span class="o">=</span><span class="n">payload</span><span class="p">,</span>
+                                           <span class="n">setting_id</span><span class="o">=</span><span class="n">setting_id</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Yevhenii Bilous.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

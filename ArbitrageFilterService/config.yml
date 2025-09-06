@@ -1,0 +1,15 @@
+redis:
+  host:
+  port:
+
+collection:
+  host:
+  port:
+
+jwt:
+  public_key_path:
+  algorithm:
+
+app:
+  host:
+  port:

@@ -1,0 +1,109 @@
+services:
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: tjv
+      POSTGRES_PASSWORD: tjv
+      POSTGRES_DB: tjv
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tjv"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+    - app-network
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app-network
+
+  exchange_collection_service:
+    build:
+      context: ./ExchangeCollectionService
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+      arbitrage_search_service:
+        condition: service_started
+    networks:
+      - app-network
+
+  user_service:
+    build:
+      context: ./UserService
+      dockerfile: Dockerfile
+    ports:
+      - "7998:7998"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      exchange_collection_service:
+        condition: service_started
+    networks:
+      - app-network
+
+  arbitrage_search_service:
+    build:
+      context: ./ArbitrageSearchService
+      dockerfile: Dockerfile
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - app-network
+
+  arbitrage_filter_service:
+    build:
+      context: ./ArbitrageFilterService
+      dockerfile: Dockerfile
+    ports:
+      - "7999:7999"
+    depends_on:
+      redis:
+        condition: service_healthy
+      exchange_collection_service:
+        condition: service_started
+    networks:
+      - app-network
+  
+  ui:
+    build:
+      context: ./FrontEnd
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    networks:
+      - app-network
+    depends_on:
+      user_service:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+  postgres_data:
+
+networks:
+  app-network:
+    driver: bridge

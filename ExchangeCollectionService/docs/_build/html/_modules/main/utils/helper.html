@@ -1,0 +1,255 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>main.utils.helper &mdash; Exchange Collection Service  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Exchange Collection Service
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Содержание:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules/clients.html">Clients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules/managers.html">Менеджеры</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules/utils.html">Утилиты</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules/domain.html">Доменные модели</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules/exceptions.html">Исключения</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules/enums.html">Перечисления</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Exchange Collection Service</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">main.utils.helper</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for main.utils.helper</h1><div class="highlight"><pre>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">eth_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_checksum_address</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">base58</span><span class="w"> </span><span class="kn">import</span> <span class="n">b58decode</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..exceptions.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">IncorrectInputError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">CentralizedExchangeEnum</span><span class="p">,</span> <span class="n">ChainEnum</span><span class="p">,</span> <span class="n">SideEnum</span>
+
+
+<div class="viewcode-block" id="dict_type_check">
+<a class="viewcode-back" href="../../../modules/utils.html#main.utils.helper.dict_type_check">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">dict_type_check</span><span class="p">(</span><span class="n">input_dict</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">types</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Check if a dictionary contains fields of specified types.</span>
+<span class="sd">    </span>
+<span class="sd">    Args:</span>
+<span class="sd">        input_dict (dict): Dictionary to check</span>
+<span class="sd">        types (dict[str, type]): Dictionary mapping field names to their expected types</span>
+<span class="sd">        </span>
+<span class="sd">    Returns:</span>
+<span class="sd">        bool: True if all fields exist and have correct types, False otherwise</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">input_dict</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">for</span> <span class="n">field</span><span class="p">,</span> <span class="n">field_type</span> <span class="ow">in</span> <span class="n">types</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">input_dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">field</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">input_dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">field</span><span class="p">),</span> <span class="n">field_type</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="kc">True</span></div>
+
+
+
+<div class="viewcode-block" id="convert_to_bool">
+<a class="viewcode-back" href="../../../modules/utils.html#main.utils.helper.convert_to_bool">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">convert_to_bool</span><span class="p">(</span><span class="n">input_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Convert a string representation of a boolean to a boolean value.</span>
+<span class="sd">    </span>
+<span class="sd">    Args:</span>
+<span class="sd">        input_string (str): String to convert</span>
+<span class="sd">        </span>
+<span class="sd">    Returns:</span>
+<span class="sd">        Optional[bool]: Boolean value if conversion is successful, None otherwise</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">input_string</span> <span class="o">==</span> <span class="s2">&quot;true&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">if</span> <span class="n">input_string</span> <span class="o">==</span> <span class="s2">&quot;True&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">if</span> <span class="n">input_string</span> <span class="o">==</span> <span class="s2">&quot;false&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">input_string</span> <span class="o">==</span> <span class="s2">&quot;False&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="validate_ca">
+<a class="viewcode-back" href="../../../modules/utils.html#main.utils.helper.validate_ca">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_ca</span><span class="p">(</span><span class="n">ca</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Validate a contract address format.</span>
+<span class="sd">    </span>
+<span class="sd">    Args:</span>
+<span class="sd">        ca (str): Contract address to validate</span>
+<span class="sd">        </span>
+<span class="sd">    Returns:</span>
+<span class="sd">        str: Validated contract address</span>
+<span class="sd">        </span>
+<span class="sd">    Raises:</span>
+<span class="sd">        IncorrectInputError: If the contract address format is invalid</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ca</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">IncorrectInputError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Incorrect contract address : </span><span class="si">{</span><span class="n">ca</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ca</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;0x&#39;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ca</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">42</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">is_checksum_address</span><span class="p">(</span><span class="n">ca</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">IncorrectInputError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Incorrect erc-20 contract address : </span><span class="si">{</span><span class="n">ca</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">b58decode</span><span class="p">(</span><span class="n">ca</span><span class="p">))</span> <span class="o">!=</span> <span class="mi">32</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">IncorrectInputError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Incorrect sol contract address : </span><span class="si">{</span><span class="n">ca</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ca</span></div>
+
+
+
+<div class="viewcode-block" id="validate_chain_name">
+<a class="viewcode-back" href="../../../modules/utils.html#main.utils.helper.validate_chain_name">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_chain_name</span><span class="p">(</span><span class="n">chain</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Validate a blockchain network name.</span>
+<span class="sd">    </span>
+<span class="sd">    Args:</span>
+<span class="sd">        chain (str): Chain name to validate</span>
+<span class="sd">        </span>
+<span class="sd">    Returns:</span>
+<span class="sd">        str: Validated chain name</span>
+<span class="sd">        </span>
+<span class="sd">    Raises:</span>
+<span class="sd">        IncorrectInputError: If the chain name is not supported</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">ChainEnum</span><span class="p">[</span><span class="n">chain</span><span class="p">]</span>
+    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">IncorrectInputError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Incorrect name of chain : </span><span class="si">{</span><span class="n">chain</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">chain</span></div>
+
+
+
+<div class="viewcode-block" id="validate_side_name">
+<a class="viewcode-back" href="../../../modules/utils.html#main.utils.helper.validate_side_name">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_side_name</span><span class="p">(</span><span class="n">side</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Validate a trade side name.</span>
+<span class="sd">    </span>
+<span class="sd">    Args:</span>
+<span class="sd">        side (str): Side name to validate</span>
+<span class="sd">        </span>
+<span class="sd">    Returns:</span>
+<span class="sd">        str: Validated side name</span>
+<span class="sd">        </span>
+<span class="sd">    Raises:</span>
+<span class="sd">        IncorrectInputError: If the side name is not supported</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">SideEnum</span><span class="p">[</span><span class="n">side</span><span class="p">]</span>
+    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">IncorrectInputError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Incorrect name of chain : </span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">side</span></div>
+
+
+
+<div class="viewcode-block" id="validate_cex_name">
+<a class="viewcode-back" href="../../../modules/utils.html#main.utils.helper.validate_cex_name">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_cex_name</span><span class="p">(</span><span class="n">cex</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Validate a centralized exchange name.</span>
+<span class="sd">    </span>
+<span class="sd">    Args:</span>
+<span class="sd">        cex (str): Exchange name to validate</span>
+<span class="sd">        </span>
+<span class="sd">    Returns:</span>
+<span class="sd">        str: Validated exchange name</span>
+<span class="sd">        </span>
+<span class="sd">    Raises:</span>
+<span class="sd">        IncorrectInputError: If the exchange name is not supported</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">CentralizedExchangeEnum</span><span class="p">[</span><span class="n">cex</span><span class="p">]</span>
+    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">IncorrectInputError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Incorrect name of centralized exchange : </span><span class="si">{</span><span class="n">cex</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">cex</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

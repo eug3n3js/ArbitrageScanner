@@ -1,0 +1,358 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enums &mdash; Exchange Collection Service  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="Exceptions" href="exceptions.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Exchange Collection Service
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="clients.html">Clients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="managers.html">Managers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utils.html">Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="domain.html">Domain Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Enums</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#main.enums.chain_enum.ChainInfo"><code class="docutils literal notranslate"><span class="pre">ChainInfo</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.enums.chain_enum.ChainInfo.name"><code class="docutils literal notranslate"><span class="pre">ChainInfo.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.enums.chain_enum.ChainInfo.usdt_address"><code class="docutils literal notranslate"><span class="pre">ChainInfo.usdt_address</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.enums.chain_enum.ChainInfo.exchange_names"><code class="docutils literal notranslate"><span class="pre">ChainInfo.exchange_names</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.enums.chain_enum.ChainInfo.supported_dex"><code class="docutils literal notranslate"><span class="pre">ChainInfo.supported_dex</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id0"><code class="docutils literal notranslate"><span class="pre">ChainInfo.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">ChainInfo.usdt_address</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2"><code class="docutils literal notranslate"><span class="pre">ChainInfo.exchange_names</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3"><code class="docutils literal notranslate"><span class="pre">ChainInfo.supported_dex</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.enums.chain_enum.ChainInfo.model_config"><code class="docutils literal notranslate"><span class="pre">ChainInfo.model_config</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.enums.chain_enum.ChainEnum"><code class="docutils literal notranslate"><span class="pre">ChainEnum</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.enums.chain_enum.ChainEnum.ETHEREUM"><code class="docutils literal notranslate"><span class="pre">ChainEnum.ETHEREUM</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.enums.chain_enum.ChainEnum.BSC"><code class="docutils literal notranslate"><span class="pre">ChainEnum.BSC</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.enums.chain_enum.ChainEnum.BASE"><code class="docutils literal notranslate"><span class="pre">ChainEnum.BASE</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.enums.chain_enum.ChainEnum.SOLANA"><code class="docutils literal notranslate"><span class="pre">ChainEnum.SOLANA</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.enums.cex_enum.CentralizedExchangeEnum"><code class="docutils literal notranslate"><span class="pre">CentralizedExchangeEnum</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.enums.cex_enum.CentralizedExchangeEnum.MEXC"><code class="docutils literal notranslate"><span class="pre">CentralizedExchangeEnum.MEXC</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.enums.cex_enum.CentralizedExchangeEnum.BITGET"><code class="docutils literal notranslate"><span class="pre">CentralizedExchangeEnum.BITGET</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.enums.cex_enum.CentralizedExchangeEnum.KUCOIN"><code class="docutils literal notranslate"><span class="pre">CentralizedExchangeEnum.KUCOIN</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.enums.dex_enum.DecentralizedExchangeEnum"><code class="docutils literal notranslate"><span class="pre">DecentralizedExchangeEnum</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.enums.dex_enum.DecentralizedExchangeEnum.JUPITER"><code class="docutils literal notranslate"><span class="pre">DecentralizedExchangeEnum.JUPITER</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.enums.dex_enum.DecentralizedExchangeEnum.ODOS"><code class="docutils literal notranslate"><span class="pre">DecentralizedExchangeEnum.ODOS</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.enums.side_enum.SideEnum"><code class="docutils literal notranslate"><span class="pre">SideEnum</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.enums.side_enum.SideEnum.BUY"><code class="docutils literal notranslate"><span class="pre">SideEnum.BUY</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.enums.side_enum.SideEnum.SELL"><code class="docutils literal notranslate"><span class="pre">SideEnum.SELL</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.enums.action_enum.ActionEnum"><code class="docutils literal notranslate"><span class="pre">ActionEnum</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.enums.action_enum.ActionEnum.UPDATE_COINS"><code class="docutils literal notranslate"><span class="pre">ActionEnum.UPDATE_COINS</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.enums.action_enum.ActionEnum.UPDATE_PRICES"><code class="docutils literal notranslate"><span class="pre">ActionEnum.UPDATE_PRICES</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Exchange Collection Service</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Enums</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/enums.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-main.enums.chain_enum">
+<span id="enums"></span><h1>Enums<a class="headerlink" href="#module-main.enums.chain_enum" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="main.enums.chain_enum.ChainInfo">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ChainInfo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">usdt_address</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exchange_names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">supported_dex</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/enums/chain_enum.html#ChainInfo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.enums.chain_enum.ChainInfo" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>Information about a blockchain network.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p></li>
+<li><p><strong>usdt_address</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>)</p></li>
+<li><p><strong>exchange_names</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.13)"><em>dict</em></a><em>[</em><a class="reference internal" href="#main.enums.cex_enum.CentralizedExchangeEnum" title="main.enums.cex_enum.CentralizedExchangeEnum"><em>CentralizedExchangeEnum</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a><em>]</em>)</p></li>
+<li><p><strong>supported_dex</strong> (<a class="reference internal" href="#main.enums.dex_enum.DecentralizedExchangeEnum" title="main.enums.dex_enum.DecentralizedExchangeEnum"><em>DecentralizedExchangeEnum</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.enums.chain_enum.ChainInfo.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#main.enums.chain_enum.ChainInfo.name" title="Link to this definition"></a></dt>
+<dd><p>Name of the blockchain network</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.enums.chain_enum.ChainInfo.usdt_address">
+<span class="sig-name descname"><span class="pre">usdt_address</span></span><a class="headerlink" href="#main.enums.chain_enum.ChainInfo.usdt_address" title="Link to this definition"></a></dt>
+<dd><p>USDT contract address on the network</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.enums.chain_enum.ChainInfo.exchange_names">
+<span class="sig-name descname"><span class="pre">exchange_names</span></span><a class="headerlink" href="#main.enums.chain_enum.ChainInfo.exchange_names" title="Link to this definition"></a></dt>
+<dd><p>Mapping of exchange names to their network identifiers</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.13)">dict</a>[<a class="reference internal" href="#main.enums.cex_enum.CentralizedExchangeEnum" title="main.enums.cex_enum.CentralizedExchangeEnum">CentralizedExchangeEnum</a>, <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.enums.chain_enum.ChainInfo.supported_dex">
+<span class="sig-name descname"><span class="pre">supported_dex</span></span><a class="headerlink" href="#main.enums.chain_enum.ChainInfo.supported_dex" title="Link to this definition"></a></dt>
+<dd><p>Supported DEX on the network</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#main.enums.dex_enum.DecentralizedExchangeEnum" title="main.enums.dex_enum.DecentralizedExchangeEnum">DecentralizedExchangeEnum</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id0">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></em><a class="headerlink" href="#id0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id1">
+<span class="sig-name descname"><span class="pre">usdt_address</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a></em><a class="headerlink" href="#id1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id2">
+<span class="sig-name descname"><span class="pre">exchange_names</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.13)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#main.enums.cex_enum.CentralizedExchangeEnum" title="main.enums.cex_enum.CentralizedExchangeEnum"><span class="pre">CentralizedExchangeEnum</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#id2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id3">
+<span class="sig-name descname"><span class="pre">supported_dex</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#main.enums.dex_enum.DecentralizedExchangeEnum" title="main.enums.dex_enum.DecentralizedExchangeEnum"><span class="pre">DecentralizedExchangeEnum</span></a></em><a class="headerlink" href="#id3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.enums.chain_enum.ChainInfo.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#main.enums.chain_enum.ChainInfo.model_config" title="Link to this definition"></a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="main.enums.chain_enum.ChainEnum">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ChainEnum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/enums/chain_enum.html#ChainEnum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.enums.chain_enum.ChainEnum" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.Enum" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></a></p>
+<p>Enumeration of supported blockchain networks.</p>
+<p>Each network is configured with:
+- USDT contract address
+- Exchange-specific network identifiers
+- Supported DEX</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.enums.chain_enum.ChainEnum.ETHEREUM">
+<span class="sig-name descname"><span class="pre">ETHEREUM</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">ChainInfo(name='ETHEREUM',</span> <span class="pre">usdt_address='0xdAC17F958D2ee523a2206206994597C13D831ec7',</span> <span class="pre">exchange_names={&lt;CentralizedExchangeEnum.MEXC:</span> <span class="pre">'MEXC'&gt;:</span> <span class="pre">'ETH',</span> <span class="pre">&lt;CentralizedExchangeEnum.BITGET:</span> <span class="pre">'BITGET'&gt;:</span> <span class="pre">'ERC20',</span> <span class="pre">&lt;CentralizedExchangeEnum.KUCOIN:</span> <span class="pre">'KUCOIN'&gt;:</span> <span class="pre">'ERC20'},</span> <span class="pre">supported_dex=&lt;DecentralizedExchangeEnum.ODOS:</span> <span class="pre">'ODOS'&gt;)</span></em><a class="headerlink" href="#main.enums.chain_enum.ChainEnum.ETHEREUM" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.enums.chain_enum.ChainEnum.BSC">
+<span class="sig-name descname"><span class="pre">BSC</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">ChainInfo(name='BSC',</span> <span class="pre">usdt_address='0x55d398326f99059fF775485246999027B3197955',</span> <span class="pre">exchange_names={&lt;CentralizedExchangeEnum.MEXC:</span> <span class="pre">'MEXC'&gt;:</span> <span class="pre">'BSC',</span> <span class="pre">&lt;CentralizedExchangeEnum.BITGET:</span> <span class="pre">'BITGET'&gt;:</span> <span class="pre">'BEP20',</span> <span class="pre">&lt;CentralizedExchangeEnum.KUCOIN:</span> <span class="pre">'KUCOIN'&gt;:</span> <span class="pre">'BEP20'},</span> <span class="pre">supported_dex=&lt;DecentralizedExchangeEnum.ODOS:</span> <span class="pre">'ODOS'&gt;)</span></em><a class="headerlink" href="#main.enums.chain_enum.ChainEnum.BSC" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.enums.chain_enum.ChainEnum.BASE">
+<span class="sig-name descname"><span class="pre">BASE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">ChainInfo(name='BASE',</span> <span class="pre">usdt_address='0x50c5725949A6F0c72E6C4a641F24049A917DB0Cb',</span> <span class="pre">exchange_names={&lt;CentralizedExchangeEnum.MEXC:</span> <span class="pre">'MEXC'&gt;:</span> <span class="pre">'BASE',</span> <span class="pre">&lt;CentralizedExchangeEnum.BITGET:</span> <span class="pre">'BITGET'&gt;:</span> <span class="pre">'BASE',</span> <span class="pre">&lt;CentralizedExchangeEnum.KUCOIN:</span> <span class="pre">'KUCOIN'&gt;:</span> <span class="pre">'Base'},</span> <span class="pre">supported_dex=&lt;DecentralizedExchangeEnum.ODOS:</span> <span class="pre">'ODOS'&gt;)</span></em><a class="headerlink" href="#main.enums.chain_enum.ChainEnum.BASE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.enums.chain_enum.ChainEnum.SOLANA">
+<span class="sig-name descname"><span class="pre">SOLANA</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">ChainInfo(name='SOLANA',</span> <span class="pre">usdt_address='Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB',</span> <span class="pre">exchange_names={&lt;CentralizedExchangeEnum.MEXC:</span> <span class="pre">'MEXC'&gt;:</span> <span class="pre">'SOL',</span> <span class="pre">&lt;CentralizedExchangeEnum.BITGET:</span> <span class="pre">'BITGET'&gt;:</span> <span class="pre">'SOL',</span> <span class="pre">&lt;CentralizedExchangeEnum.KUCOIN:</span> <span class="pre">'KUCOIN'&gt;:</span> <span class="pre">'SOL'},</span> <span class="pre">supported_dex=&lt;DecentralizedExchangeEnum.JUPITER:</span> <span class="pre">'JUPITER'&gt;)</span></em><a class="headerlink" href="#main.enums.chain_enum.ChainEnum.SOLANA" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class" id="module-main.enums.cex_enum">
+<dt class="sig sig-object py" id="main.enums.cex_enum.CentralizedExchangeEnum">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">CentralizedExchangeEnum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/enums/cex_enum.html#CentralizedExchangeEnum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.enums.cex_enum.CentralizedExchangeEnum" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.Enum" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></a></p>
+<p>Enumeration of supported centralized exchanges.</p>
+<p>Supported exchanges:
+- MEXC: MEXC Global
+- BITGET: Bitget
+- KUCOIN: KuCoin</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.enums.cex_enum.CentralizedExchangeEnum.MEXC">
+<span class="sig-name descname"><span class="pre">MEXC</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'MEXC'</span></em><a class="headerlink" href="#main.enums.cex_enum.CentralizedExchangeEnum.MEXC" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.enums.cex_enum.CentralizedExchangeEnum.BITGET">
+<span class="sig-name descname"><span class="pre">BITGET</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'BITGET'</span></em><a class="headerlink" href="#main.enums.cex_enum.CentralizedExchangeEnum.BITGET" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.enums.cex_enum.CentralizedExchangeEnum.KUCOIN">
+<span class="sig-name descname"><span class="pre">KUCOIN</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'KUCOIN'</span></em><a class="headerlink" href="#main.enums.cex_enum.CentralizedExchangeEnum.KUCOIN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class" id="module-main.enums.dex_enum">
+<dt class="sig sig-object py" id="main.enums.dex_enum.DecentralizedExchangeEnum">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">DecentralizedExchangeEnum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/enums/dex_enum.html#DecentralizedExchangeEnum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.enums.dex_enum.DecentralizedExchangeEnum" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.Enum" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></a></p>
+<p>Enumeration of supported decentralized exchanges.</p>
+<p>Supported DEX:
+- JUPITER: Jupiter DEX (Solana)
+- ODOS: Odos Protocol (Ethereum, BSC, Base)</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.enums.dex_enum.DecentralizedExchangeEnum.JUPITER">
+<span class="sig-name descname"><span class="pre">JUPITER</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'JUPITER'</span></em><a class="headerlink" href="#main.enums.dex_enum.DecentralizedExchangeEnum.JUPITER" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.enums.dex_enum.DecentralizedExchangeEnum.ODOS">
+<span class="sig-name descname"><span class="pre">ODOS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ODOS'</span></em><a class="headerlink" href="#main.enums.dex_enum.DecentralizedExchangeEnum.ODOS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class" id="module-main.enums.side_enum">
+<dt class="sig sig-object py" id="main.enums.side_enum.SideEnum">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">SideEnum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/enums/side_enum.html#SideEnum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.enums.side_enum.SideEnum" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.Enum" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></a></p>
+<p>Enumeration of trade sides.</p>
+<p>Supported sides:
+- BUY: Buy operation
+- SELL: Sell operation</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.enums.side_enum.SideEnum.BUY">
+<span class="sig-name descname"><span class="pre">BUY</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'BUY'</span></em><a class="headerlink" href="#main.enums.side_enum.SideEnum.BUY" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.enums.side_enum.SideEnum.SELL">
+<span class="sig-name descname"><span class="pre">SELL</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'SELL'</span></em><a class="headerlink" href="#main.enums.side_enum.SideEnum.SELL" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class" id="module-main.enums.action_enum">
+<dt class="sig sig-object py" id="main.enums.action_enum.ActionEnum">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ActionEnum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/enums/action_enum.html#ActionEnum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.enums.action_enum.ActionEnum" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.Enum" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></a></p>
+<p>Enumeration of action types.</p>
+<p>Supported actions:
+- UPDATE_COINS: Update coin information
+- UPDATE_PRICES: Update price information</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.enums.action_enum.ActionEnum.UPDATE_COINS">
+<span class="sig-name descname"><span class="pre">UPDATE_COINS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'UPDATE_COINS'</span></em><a class="headerlink" href="#main.enums.action_enum.ActionEnum.UPDATE_COINS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="main.enums.action_enum.ActionEnum.UPDATE_PRICES">
+<span class="sig-name descname"><span class="pre">UPDATE_PRICES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'UPDATE_PRICES'</span></em><a class="headerlink" href="#main.enums.action_enum.ActionEnum.UPDATE_PRICES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="exceptions.html" class="btn btn-neutral float-left" title="Exceptions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

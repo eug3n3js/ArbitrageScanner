@@ -1,0 +1,257 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>src.main.redis_client.redis_client &mdash; Arbitrage Search Service 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            Arbitrage Search Service
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../modules/redis_client.html">Redis Client</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../modules/domain.html">Domain Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../modules/enums.html">Enums</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../modules/search.html">SearchEngine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">Arbitrage Search Service</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">src.main.redis_client.redis_client</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for src.main.redis_client.redis_client</h1><div class="highlight"><pre>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">redis.asyncio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Redis</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">orjson</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..domain.arbitrage_opportunity</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArbitrageOpportunities</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..domain.coin</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChainCoin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">ActionEnum</span><span class="p">,</span> <span class="n">CentralizedExchangeEnum</span><span class="p">,</span> <span class="n">ChainEnum</span>
+
+
+<div class="viewcode-block" id="RedisClient">
+<a class="viewcode-back" href="../../../../modules/redis_client.html#src.main.redis_client.redis_client.RedisClient">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RedisClient</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Asynchronous Redis client for managing data streams, prices, and coin information in the arbitrage search system.</span>
+<span class="sd">    </span>
+<span class="sd">    This client handles:</span>
+<span class="sd">    - Event-based communication through Redis streams</span>
+<span class="sd">    - Price data storage and retrieval for different chains and exchanges</span>
+<span class="sd">    - Coin information management</span>
+<span class="sd">    - Arbitrage opportunities publishing</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    
+<div class="viewcode-block" id="RedisClient.__init__">
+<a class="viewcode-back" href="../../../../modules/redis_client.html#src.main.redis_client.redis_client.RedisClient.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
+                 <span class="n">client</span><span class="p">:</span> <span class="n">Redis</span><span class="p">,</span>
+                 <span class="n">input_stream_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;notifier&quot;</span><span class="p">,</span>
+                 <span class="n">output_stream_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;opportunities&quot;</span><span class="p">,</span>
+                 <span class="n">block_time</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize the Redis client.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            client (Redis): Redis connection instance</span>
+<span class="sd">            input_stream_name (str, optional): Name of the input stream. Defaults to &quot;notifier&quot;.</span>
+<span class="sd">            output_stream_name (str, optional): Name of the output stream. Defaults to &quot;opportunities&quot;.</span>
+<span class="sd">            block_time (int, optional): Blocking time in milliseconds. Defaults to 1000.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_client</span> <span class="o">=</span> <span class="n">client</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_input_stream_name</span> <span class="o">=</span> <span class="n">input_stream_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_output_stream_name</span> <span class="o">=</span> <span class="n">output_stream_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_block_time</span> <span class="o">=</span> <span class="n">block_time</span></div>
+
+
+<div class="viewcode-block" id="RedisClient.wait_for_event">
+<a class="viewcode-back" href="../../../../modules/redis_client.html#src.main.redis_client.redis_client.RedisClient.wait_for_event">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">wait_for_event</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ActionEnum</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Wait for and process events from the Redis input stream.</span>
+<span class="sd">        </span>
+<span class="sd">        This method blocks until a message is received in the input stream.</span>
+<span class="sd">        The message is expected to contain an action type that determines</span>
+<span class="sd">        the next operation to perform.</span>
+<span class="sd">        </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            ActionEnum: The type of event received from the stream</span>
+<span class="sd">            </span>
+<span class="sd">        Note:</span>
+<span class="sd">            The method will block for _block_time milliseconds between checks</span>
+<span class="sd">            for new messages.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">messages</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_client</span><span class="o">.</span><span class="n">xread</span><span class="p">(</span>
+                <span class="n">streams</span><span class="o">=</span><span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_input_stream_name</span><span class="p">:</span> <span class="s2">&quot;$&quot;</span><span class="p">},</span>
+                <span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                <span class="n">block</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_block_time</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">messages</span><span class="p">:</span>
+                <span class="k">break</span>
+        <span class="n">message_dict</span> <span class="o">=</span> <span class="n">messages</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">message_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="o">.</span><span class="n">decode</span><span class="p">():</span> <span class="n">value</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">&#39;&quot;&#39;</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">message_dict</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+        <span class="k">return</span> <span class="n">ActionEnum</span><span class="p">[</span><span class="n">message_dict</span><span class="p">[</span><span class="s1">&#39;msg&#39;</span><span class="p">]]</span></div>
+
+
+<div class="viewcode-block" id="RedisClient.get_prices">
+<a class="viewcode-back" href="../../../../modules/redis_client.html#src.main.redis_client.redis_client.RedisClient.get_prices">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_prices</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Retrieve current prices for all supported chains and centralized exchanges.</span>
+<span class="sd">        </span>
+<span class="sd">        This method fetches price data for:</span>
+<span class="sd">        - All supported blockchain networks (from ChainEnum)</span>
+<span class="sd">        - All supported centralized exchanges (from CentralizedExchangeEnum)</span>
+<span class="sd">        </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            dict: A dictionary containing price data where:</span>
+<span class="sd">                - Keys are ChainEnum and CentralizedExchangeEnum values</span>
+<span class="sd">                - Values are dictionaries containing price information</span>
+<span class="sd">                </span>
+<span class="sd">        Note:</span>
+<span class="sd">            If no data is found for a particular chain or exchange,</span>
+<span class="sd">            an empty dictionary is returned for that key.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">prices_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">chain</span> <span class="ow">in</span> <span class="n">ChainEnum</span><span class="p">:</span>
+            <span class="n">bytes_data</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">chain</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">bytes_data</span><span class="p">:</span>
+                <span class="n">prices_dict</span><span class="p">[</span><span class="n">chain</span><span class="p">]</span> <span class="o">=</span> <span class="n">orjson</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">bytes_data</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">prices_dict</span><span class="p">[</span><span class="n">chain</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">cex</span> <span class="ow">in</span> <span class="n">CentralizedExchangeEnum</span><span class="p">:</span>
+            <span class="n">bytes_data</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">cex</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">bytes_data</span><span class="p">:</span>
+                <span class="n">prices_dict</span><span class="p">[</span><span class="n">cex</span><span class="p">]</span> <span class="o">=</span> <span class="n">orjson</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">bytes_data</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">prices_dict</span><span class="p">[</span><span class="n">cex</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">prices_dict</span></div>
+
+
+<div class="viewcode-block" id="RedisClient.get_coins">
+<a class="viewcode-back" href="../../../../modules/redis_client.html#src.main.redis_client.redis_client.RedisClient.get_coins">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_coins</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">ChainCoin</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Retrieve the list of supported coins from Redis.</span>
+<span class="sd">        </span>
+<span class="sd">        This method fetches coin information stored under the &quot;COINS&quot; key</span>
+<span class="sd">        and converts the data into ChainCoin objects.</span>
+<span class="sd">        </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            list[ChainCoin]: A list of ChainCoin objects.</span>
+<span class="sd">                </span>
+<span class="sd">        Note:</span>
+<span class="sd">            Returns an empty list if no coin data is found.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">bytes_data</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;COINS&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">bytes_data</span><span class="p">:</span>
+            <span class="n">res_list</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+            <span class="n">coins</span> <span class="o">=</span> <span class="n">orjson</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">bytes_data</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">coin</span> <span class="ow">in</span> <span class="n">coins</span><span class="p">:</span>
+                <span class="n">coin</span><span class="p">[</span><span class="s1">&#39;chain&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ChainEnum</span><span class="p">[</span><span class="n">coin</span><span class="p">[</span><span class="s1">&#39;chain&#39;</span><span class="p">]]</span>
+                <span class="n">res_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ChainCoin</span><span class="p">(</span><span class="o">**</span><span class="n">coin</span><span class="p">))</span>
+            <span class="k">return</span> <span class="n">res_list</span>
+        <span class="k">return</span> <span class="p">[]</span></div>
+
+
+<div class="viewcode-block" id="RedisClient.push_opportunities">
+<a class="viewcode-back" href="../../../../modules/redis_client.html#src.main.redis_client.redis_client.RedisClient.push_opportunities">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">push_opportunities</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">arbitrages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ArbitrageOpportunities</span><span class="p">]):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Publish found arbitrage opportunities to the Redis output stream.</span>
+<span class="sd">        </span>
+<span class="sd">        This method serializes the arbitrage opportunities and publishes them</span>
+<span class="sd">        to the configured output stream for further processing.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            arbitrages (list[ArbitrageOpportunities]): List of arbitrage opportunities to publish</span>
+<span class="sd">            </span>
+<span class="sd">        Note:</span>
+<span class="sd">            The opportunities are serialized to JSON format before being published.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">bytes_data</span> <span class="o">=</span> <span class="n">orjson</span><span class="o">.</span><span class="n">dumps</span><span class="p">([</span><span class="n">arbitrage</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;json&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">arbitrage</span> <span class="ow">in</span> <span class="n">arbitrages</span><span class="p">])</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_client</span><span class="o">.</span><span class="n">xadd</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_output_stream_name</span><span class="p">,</span> <span class="p">{</span><span class="s1">&#39;data&#39;</span><span class="p">:</span> <span class="n">bytes_data</span><span class="p">})</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Yevhenii Bilous.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

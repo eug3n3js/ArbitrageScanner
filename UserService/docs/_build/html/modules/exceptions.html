@@ -1,0 +1,458 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exceptions &mdash; User Service 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Persistence Layer" href="persistence.html" />
+    <link rel="prev" title="Data Transfer Objects" href="dto.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            User Service
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="auth.html">Authentication Service</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clients.html">Clients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="domain.html">Domain Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dto.html">Data Transfer Objects</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Exceptions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#src.main.exceptions.exceptions.EntityNotExistException"><code class="docutils literal notranslate"><span class="pre">EntityNotExistException</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.exceptions.exceptions.EntityNotExistException.status_code"><code class="docutils literal notranslate"><span class="pre">EntityNotExistException.status_code</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.exceptions.exceptions.EntityNotExistException.detail"><code class="docutils literal notranslate"><span class="pre">EntityNotExistException.detail</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#src.main.exceptions.exceptions.EntityUnprocessableException"><code class="docutils literal notranslate"><span class="pre">EntityUnprocessableException</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.exceptions.exceptions.EntityUnprocessableException.status_code"><code class="docutils literal notranslate"><span class="pre">EntityUnprocessableException.status_code</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.exceptions.exceptions.EntityUnprocessableException.detail"><code class="docutils literal notranslate"><span class="pre">EntityUnprocessableException.detail</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#src.main.exceptions.exceptions.IncorrectDataException"><code class="docutils literal notranslate"><span class="pre">IncorrectDataException</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.exceptions.exceptions.IncorrectDataException.status_code"><code class="docutils literal notranslate"><span class="pre">IncorrectDataException.status_code</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.exceptions.exceptions.IncorrectDataException.detail"><code class="docutils literal notranslate"><span class="pre">IncorrectDataException.detail</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#src.main.exceptions.exceptions.InvalidPasswordException"><code class="docutils literal notranslate"><span class="pre">InvalidPasswordException</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.exceptions.exceptions.InvalidPasswordException.status_code"><code class="docutils literal notranslate"><span class="pre">InvalidPasswordException.status_code</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.exceptions.exceptions.InvalidPasswordException.detail"><code class="docutils literal notranslate"><span class="pre">InvalidPasswordException.detail</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#src.main.exceptions.exceptions.InvalidTokenException"><code class="docutils literal notranslate"><span class="pre">InvalidTokenException</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.exceptions.exceptions.InvalidTokenException.status_code"><code class="docutils literal notranslate"><span class="pre">InvalidTokenException.status_code</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.exceptions.exceptions.InvalidTokenException.detail"><code class="docutils literal notranslate"><span class="pre">InvalidTokenException.detail</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#src.main.exceptions.exceptions.NotAllowedAccessException"><code class="docutils literal notranslate"><span class="pre">NotAllowedAccessException</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.exceptions.exceptions.NotAllowedAccessException.status_code"><code class="docutils literal notranslate"><span class="pre">NotAllowedAccessException.status_code</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.exceptions.exceptions.NotAllowedAccessException.detail"><code class="docutils literal notranslate"><span class="pre">NotAllowedAccessException.detail</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#src.main.exceptions.exceptions.RateLimitException"><code class="docutils literal notranslate"><span class="pre">RateLimitException</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.exceptions.exceptions.RateLimitException.status_code"><code class="docutils literal notranslate"><span class="pre">RateLimitException.status_code</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.exceptions.exceptions.RateLimitException.detail"><code class="docutils literal notranslate"><span class="pre">RateLimitException.detail</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#src.main.exceptions.exceptions.ServiceUnavailableException"><code class="docutils literal notranslate"><span class="pre">ServiceUnavailableException</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.exceptions.exceptions.ServiceUnavailableException.status_code"><code class="docutils literal notranslate"><span class="pre">ServiceUnavailableException.status_code</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.exceptions.exceptions.ServiceUnavailableException.detail"><code class="docutils literal notranslate"><span class="pre">ServiceUnavailableException.detail</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#src.main.exceptions.exceptions.UserAlreadyExistsException"><code class="docutils literal notranslate"><span class="pre">UserAlreadyExistsException</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.exceptions.exceptions.UserAlreadyExistsException.status_code"><code class="docutils literal notranslate"><span class="pre">UserAlreadyExistsException.status_code</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.exceptions.exceptions.UserAlreadyExistsException.detail"><code class="docutils literal notranslate"><span class="pre">UserAlreadyExistsException.detail</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#src.main.exceptions.exceptions.UserDoesNotExistsException"><code class="docutils literal notranslate"><span class="pre">UserDoesNotExistsException</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.exceptions.exceptions.UserDoesNotExistsException.status_code"><code class="docutils literal notranslate"><span class="pre">UserDoesNotExistsException.status_code</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#src.main.exceptions.exceptions.UserDoesNotExistsException.detail"><code class="docutils literal notranslate"><span class="pre">UserDoesNotExistsException.detail</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="persistence.html">Persistence Layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="routers.html">API Routers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utils.html">Utilities</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">User Service</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Exceptions</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/exceptions.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-src.main.exceptions.exceptions">
+<span id="exceptions"></span><h1>Exceptions<a class="headerlink" href="#module-src.main.exceptions.exceptions" title="Link to this heading"></a></h1>
+<dl class="py exception">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.EntityNotExistException">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.exceptions.exceptions.</span></span><span class="sig-name descname"><span class="pre">EntityNotExistException</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/exceptions/exceptions.html#EntityNotExistException"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.exceptions.exceptions.EntityNotExistException" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">HTTPException</span></code></p>
+<p>Exception raised when entity not found.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.EntityNotExistException.status_code">
+<span class="sig-name descname"><span class="pre">status_code</span></span><a class="headerlink" href="#src.main.exceptions.exceptions.EntityNotExistException.status_code" title="Link to this definition"></a></dt>
+<dd><p>HTTP status code (404)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.EntityNotExistException.detail">
+<span class="sig-name descname"><span class="pre">detail</span></span><a class="headerlink" href="#src.main.exceptions.exceptions.EntityNotExistException.detail" title="Link to this definition"></a></dt>
+<dd><p>Error message</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.EntityUnprocessableException">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.exceptions.exceptions.</span></span><span class="sig-name descname"><span class="pre">EntityUnprocessableException</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/exceptions/exceptions.html#EntityUnprocessableException"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.exceptions.exceptions.EntityUnprocessableException" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">HTTPException</span></code></p>
+<p>Exception raised when entity is unprocessable.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.EntityUnprocessableException.status_code">
+<span class="sig-name descname"><span class="pre">status_code</span></span><a class="headerlink" href="#src.main.exceptions.exceptions.EntityUnprocessableException.status_code" title="Link to this definition"></a></dt>
+<dd><p>HTTP status code (422)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.EntityUnprocessableException.detail">
+<span class="sig-name descname"><span class="pre">detail</span></span><a class="headerlink" href="#src.main.exceptions.exceptions.EntityUnprocessableException.detail" title="Link to this definition"></a></dt>
+<dd><p>Error message</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.IncorrectDataException">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.exceptions.exceptions.</span></span><span class="sig-name descname"><span class="pre">IncorrectDataException</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/exceptions/exceptions.html#IncorrectDataException"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.exceptions.exceptions.IncorrectDataException" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">HTTPException</span></code></p>
+<p>Exception raised when data is incorrect.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.IncorrectDataException.status_code">
+<span class="sig-name descname"><span class="pre">status_code</span></span><a class="headerlink" href="#src.main.exceptions.exceptions.IncorrectDataException.status_code" title="Link to this definition"></a></dt>
+<dd><p>HTTP status code (400)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.IncorrectDataException.detail">
+<span class="sig-name descname"><span class="pre">detail</span></span><a class="headerlink" href="#src.main.exceptions.exceptions.IncorrectDataException.detail" title="Link to this definition"></a></dt>
+<dd><p>Error message</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.InvalidPasswordException">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.exceptions.exceptions.</span></span><span class="sig-name descname"><span class="pre">InvalidPasswordException</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/exceptions/exceptions.html#InvalidPasswordException"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.exceptions.exceptions.InvalidPasswordException" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">HTTPException</span></code></p>
+<p>Exception raised when password is incorrect.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.InvalidPasswordException.status_code">
+<span class="sig-name descname"><span class="pre">status_code</span></span><a class="headerlink" href="#src.main.exceptions.exceptions.InvalidPasswordException.status_code" title="Link to this definition"></a></dt>
+<dd><p>HTTP status code (401)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.InvalidPasswordException.detail">
+<span class="sig-name descname"><span class="pre">detail</span></span><a class="headerlink" href="#src.main.exceptions.exceptions.InvalidPasswordException.detail" title="Link to this definition"></a></dt>
+<dd><p>Error message</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.InvalidTokenException">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.exceptions.exceptions.</span></span><span class="sig-name descname"><span class="pre">InvalidTokenException</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/exceptions/exceptions.html#InvalidTokenException"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.exceptions.exceptions.InvalidTokenException" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">HTTPException</span></code></p>
+<p>Exception raised when JWT token is invalid.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.InvalidTokenException.status_code">
+<span class="sig-name descname"><span class="pre">status_code</span></span><a class="headerlink" href="#src.main.exceptions.exceptions.InvalidTokenException.status_code" title="Link to this definition"></a></dt>
+<dd><p>HTTP status code (401)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.InvalidTokenException.detail">
+<span class="sig-name descname"><span class="pre">detail</span></span><a class="headerlink" href="#src.main.exceptions.exceptions.InvalidTokenException.detail" title="Link to this definition"></a></dt>
+<dd><p>Error message</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.NotAllowedAccessException">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.exceptions.exceptions.</span></span><span class="sig-name descname"><span class="pre">NotAllowedAccessException</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/exceptions/exceptions.html#NotAllowedAccessException"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.exceptions.exceptions.NotAllowedAccessException" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">HTTPException</span></code></p>
+<p>Exception raised when access is not allowed.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.NotAllowedAccessException.status_code">
+<span class="sig-name descname"><span class="pre">status_code</span></span><a class="headerlink" href="#src.main.exceptions.exceptions.NotAllowedAccessException.status_code" title="Link to this definition"></a></dt>
+<dd><p>HTTP status code (403)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.NotAllowedAccessException.detail">
+<span class="sig-name descname"><span class="pre">detail</span></span><a class="headerlink" href="#src.main.exceptions.exceptions.NotAllowedAccessException.detail" title="Link to this definition"></a></dt>
+<dd><p>Error message</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.RateLimitException">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.exceptions.exceptions.</span></span><span class="sig-name descname"><span class="pre">RateLimitException</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/exceptions/exceptions.html#RateLimitException"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.exceptions.exceptions.RateLimitException" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">HTTPException</span></code></p>
+<p>Exception raised when rate limit is exceeded.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.RateLimitException.status_code">
+<span class="sig-name descname"><span class="pre">status_code</span></span><a class="headerlink" href="#src.main.exceptions.exceptions.RateLimitException.status_code" title="Link to this definition"></a></dt>
+<dd><p>HTTP status code (429)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.RateLimitException.detail">
+<span class="sig-name descname"><span class="pre">detail</span></span><a class="headerlink" href="#src.main.exceptions.exceptions.RateLimitException.detail" title="Link to this definition"></a></dt>
+<dd><p>Error message</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.ServiceUnavailableException">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.exceptions.exceptions.</span></span><span class="sig-name descname"><span class="pre">ServiceUnavailableException</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'This</span> <span class="pre">service</span> <span class="pre">are</span> <span class="pre">currently</span> <span class="pre">unavailable'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/exceptions/exceptions.html#ServiceUnavailableException"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.exceptions.exceptions.ServiceUnavailableException" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">HTTPException</span></code></p>
+<p>Exception raised when service is unavailable.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.ServiceUnavailableException.status_code">
+<span class="sig-name descname"><span class="pre">status_code</span></span><a class="headerlink" href="#src.main.exceptions.exceptions.ServiceUnavailableException.status_code" title="Link to this definition"></a></dt>
+<dd><p>HTTP status code (503)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.ServiceUnavailableException.detail">
+<span class="sig-name descname"><span class="pre">detail</span></span><a class="headerlink" href="#src.main.exceptions.exceptions.ServiceUnavailableException.detail" title="Link to this definition"></a></dt>
+<dd><p>Error message</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.UserAlreadyExistsException">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.exceptions.exceptions.</span></span><span class="sig-name descname"><span class="pre">UserAlreadyExistsException</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/exceptions/exceptions.html#UserAlreadyExistsException"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.exceptions.exceptions.UserAlreadyExistsException" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">HTTPException</span></code></p>
+<p>Exception raised when user already exists.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.UserAlreadyExistsException.status_code">
+<span class="sig-name descname"><span class="pre">status_code</span></span><a class="headerlink" href="#src.main.exceptions.exceptions.UserAlreadyExistsException.status_code" title="Link to this definition"></a></dt>
+<dd><p>HTTP status code (400)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.UserAlreadyExistsException.detail">
+<span class="sig-name descname"><span class="pre">detail</span></span><a class="headerlink" href="#src.main.exceptions.exceptions.UserAlreadyExistsException.detail" title="Link to this definition"></a></dt>
+<dd><p>Error message</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.UserDoesNotExistsException">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.exceptions.exceptions.</span></span><span class="sig-name descname"><span class="pre">UserDoesNotExistsException</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/main/exceptions/exceptions.html#UserDoesNotExistsException"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.exceptions.exceptions.UserDoesNotExistsException" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">HTTPException</span></code></p>
+<p>Exception raised when user not found.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.UserDoesNotExistsException.status_code">
+<span class="sig-name descname"><span class="pre">status_code</span></span><a class="headerlink" href="#src.main.exceptions.exceptions.UserDoesNotExistsException.status_code" title="Link to this definition"></a></dt>
+<dd><p>HTTP status code (404)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.main.exceptions.exceptions.UserDoesNotExistsException.detail">
+<span class="sig-name descname"><span class="pre">detail</span></span><a class="headerlink" href="#src.main.exceptions.exceptions.UserDoesNotExistsException.detail" title="Link to this definition"></a></dt>
+<dd><p>Error message</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="dto.html" class="btn btn-neutral float-left" title="Data Transfer Objects" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="persistence.html" class="btn btn-neutral float-right" title="Persistence Layer" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Yevhenii Bilous.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+Authentication Service
+====================
+
+.. automodule:: src.main.services.auth_service
+   :members:
+   :undoc-members:
+   :show-inheritance:

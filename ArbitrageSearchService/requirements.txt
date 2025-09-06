@@ -1,0 +1,9 @@
+PyYAML~=6.0.2
+pydantic~=2.11.1
+redis~=5.2.1
+orjson~=3.10.16
+pytest==7.4.3
+pytest-asyncio==0.21.1
+docutils==0.21.2
+Jinja2==3.1.6
+Pygments==2.19.1

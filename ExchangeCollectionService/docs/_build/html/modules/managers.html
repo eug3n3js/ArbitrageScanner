@@ -1,0 +1,283 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Managers &mdash; Exchange Collection Service  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Utilities" href="utils.html" />
+    <link rel="prev" title="Blockchain Data Clients" href="clients/blockchain_data_clients.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Exchange Collection Service
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="clients.html">Clients</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Managers</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#main.managers.data_manager.DataManager"><code class="docutils literal notranslate"><span class="pre">DataManager</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main.managers.data_manager.DataManager.__init__"><code class="docutils literal notranslate"><span class="pre">DataManager.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.managers.data_manager.DataManager.initialize"><code class="docutils literal notranslate"><span class="pre">DataManager.initialize()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.managers.data_manager.DataManager.get_instance"><code class="docutils literal notranslate"><span class="pre">DataManager.get_instance()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.managers.data_manager.DataManager.continuous_price_collection"><code class="docutils literal notranslate"><span class="pre">DataManager.continuous_price_collection()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.managers.data_manager.DataManager.get_cex_recent_volume"><code class="docutils literal notranslate"><span class="pre">DataManager.get_cex_recent_volume()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.managers.data_manager.DataManager.get_onchain_coin_statistics"><code class="docutils literal notranslate"><span class="pre">DataManager.get_onchain_coin_statistics()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.managers.data_manager.DataManager.get_swap_simulation"><code class="docutils literal notranslate"><span class="pre">DataManager.get_swap_simulation()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.managers.data_manager.DataManager.get_cex_orderbook"><code class="docutils literal notranslate"><span class="pre">DataManager.get_cex_orderbook()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.managers.data_manager.DataManager.end_clients"><code class="docutils literal notranslate"><span class="pre">DataManager.end_clients()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="utils.html">Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="domain.html">Domain Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="enums.html">Enums</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Exchange Collection Service</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Managers</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/managers.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-main.managers.data_manager">
+<span id="managers"></span><h1>Managers<a class="headerlink" href="#module-main.managers.data_manager" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="main.managers.data_manager.DataManager">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">DataManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/managers/data_manager.html#DataManager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.managers.data_manager.DataManager" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Singleton class for managing cryptocurrency data collection and processing.</p>
+<p>This class provides functionality for:
+- Continuous price collection from CEX and DEX exchanges
+- Managing client connections and data retrieval
+- Handling coin lists and price updates
+- Processing swap simulations and order book data</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="main.managers.data_manager.DataManager.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mexc_client_</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bitget_client_</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kucoin_client_</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">jupiter_client_</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">odos_client_</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dexscreener_client_</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">moralis_client_</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">redis_client_</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/managers/data_manager.html#DataManager.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.managers.data_manager.DataManager.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initialize the data manager with required clients.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mexc_client</strong> (<a class="reference internal" href="clients/cex_clients.html#main.clients.cex_clients.mexc_client.MexcClient" title="main.clients.cex_clients.mexc_client.MexcClient"><em>MexcClient</em></a>) – MEXC exchange client</p></li>
+<li><p><strong>bitget_client</strong> (<a class="reference internal" href="clients/cex_clients.html#main.clients.cex_clients.bitget_client.BitgetClient" title="main.clients.cex_clients.bitget_client.BitgetClient"><em>BitgetClient</em></a>) – Bitget exchange client</p></li>
+<li><p><strong>kucoin_client</strong> (<em>KucoinClient</em>) – KuCoin exchange client</p></li>
+<li><p><strong>jupiter_client</strong> (<em>JupiterClient</em>) – Jupiter DEX client</p></li>
+<li><p><strong>odos_client</strong> (<a class="reference internal" href="clients/dex_clients.html#main.clients.dex_clients.odos_client.OdosClient" title="main.clients.dex_clients.odos_client.OdosClient"><em>OdosClient</em></a>) – Odos DEX client</p></li>
+<li><p><strong>dexscreener_client</strong> (<a class="reference internal" href="clients/blockchain_data_clients.html#main.clients.blockchain_data_clients.dexscreener_client.DexscreenerClient" title="main.clients.blockchain_data_clients.dexscreener_client.DexscreenerClient"><em>DexscreenerClient</em></a>) – Dexscreener API client</p></li>
+<li><p><strong>moralis_client</strong> (<em>MoralisClient</em>) – Moralis API client</p></li>
+<li><p><strong>redis_client</strong> (<em>RedisClient</em>) – Redis client</p></li>
+<li><p><strong>mexc_client_</strong> (<a class="reference internal" href="clients/cex_clients.html#main.clients.cex_clients.mexc_client.MexcClient" title="main.clients.cex_clients.mexc_client.MexcClient"><em>MexcClient</em></a>)</p></li>
+<li><p><strong>bitget_client_</strong> (<a class="reference internal" href="clients/cex_clients.html#main.clients.cex_clients.bitget_client.BitgetClient" title="main.clients.cex_clients.bitget_client.BitgetClient"><em>BitgetClient</em></a>)</p></li>
+<li><p><strong>kucoin_client_</strong> (<em>KucoinClient</em>)</p></li>
+<li><p><strong>jupiter_client_</strong> (<em>JupiterClient</em>)</p></li>
+<li><p><strong>odos_client_</strong> (<a class="reference internal" href="clients/dex_clients.html#main.clients.dex_clients.odos_client.OdosClient" title="main.clients.dex_clients.odos_client.OdosClient"><em>OdosClient</em></a>)</p></li>
+<li><p><strong>dexscreener_client_</strong> (<a class="reference internal" href="clients/blockchain_data_clients.html#main.clients.blockchain_data_clients.dexscreener_client.DexscreenerClient" title="main.clients.blockchain_data_clients.dexscreener_client.DexscreenerClient"><em>DexscreenerClient</em></a>)</p></li>
+<li><p><strong>moralis_client_</strong> (<em>MoralisClient</em>)</p></li>
+<li><p><strong>redis_client_</strong> (<em>RedisClient</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.managers.data_manager.DataManager.initialize">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/managers/data_manager.html#DataManager.initialize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.managers.data_manager.DataManager.initialize" title="Link to this definition"></a></dt>
+<dd><p>Initialize the singleton instance with configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>config</strong> (<a class="reference internal" href="domain.html#main.domain.config.ManagerConfig" title="main.domain.config.ManagerConfig"><em>ManagerConfig</em></a>) – Configuration for the data manager</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#RuntimeError" title="(in Python v3.13)"><strong>RuntimeError</strong></a> – If the manager is already initialized</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.managers.data_manager.DataManager.get_instance">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_instance</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/managers/data_manager.html#DataManager.get_instance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.managers.data_manager.DataManager.get_instance" title="Link to this definition"></a></dt>
+<dd><p>Get the singleton instance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Singleton instance</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#main.managers.data_manager.DataManager" title="main.managers.data_manager.DataManager">DataManager</a></p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#RuntimeError" title="(in Python v3.13)"><strong>RuntimeError</strong></a> – If the manager is not initialized</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.managers.data_manager.DataManager.continuous_price_collection">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">continuous_price_collection</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/managers/data_manager.html#DataManager.continuous_price_collection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.managers.data_manager.DataManager.continuous_price_collection" title="Link to this definition"></a></dt>
+<dd><p>Continuously collect price data from all exchanges.</p>
+<p>This method:
+1. Creates initial arbitrage coin list
+2. Continuously updates prices
+3. Periodically updates coin list</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.managers.data_manager.DataManager.get_cex_recent_volume">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_cex_recent_volume</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">body</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/managers/data_manager.html#DataManager.get_cex_recent_volume"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.managers.data_manager.DataManager.get_cex_recent_volume" title="Link to this definition"></a></dt>
+<dd><p>Get recent volume data for a coin from a CEX.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>body</strong> (<a class="reference internal" href="domain.html#main.domain.request_dto.CexDataInput" title="main.domain.request_dto.CexDataInput"><em>CexDataInput</em></a>) – Input data containing exchange and coin information</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Volume data for the specified coin</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="domain.html#main.domain.response_dto.VolumeResponse" title="main.domain.response_dto.VolumeResponse">VolumeResponse</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.managers.data_manager.DataManager.get_onchain_coin_statistics">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_onchain_coin_statistics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">body</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/managers/data_manager.html#DataManager.get_onchain_coin_statistics"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.managers.data_manager.DataManager.get_onchain_coin_statistics" title="Link to this definition"></a></dt>
+<dd><p>Get on-chain statistics for a coin.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>body</strong> (<a class="reference internal" href="domain.html#main.domain.request_dto.OnchainDataInput" title="main.domain.request_dto.OnchainDataInput"><em>OnchainDataInput</em></a>) – Input data containing chain and contract address</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>On-chain statistics for the specified coin</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="domain.html#main.domain.response_dto.OnchainCoinDataResponse" title="main.domain.response_dto.OnchainCoinDataResponse">OnchainCoinDataResponse</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.managers.data_manager.DataManager.get_swap_simulation">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_swap_simulation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">body</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/managers/data_manager.html#DataManager.get_swap_simulation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.managers.data_manager.DataManager.get_swap_simulation" title="Link to this definition"></a></dt>
+<dd><p>Simulate a token swap.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>body</strong> (<a class="reference internal" href="domain.html#main.domain.request_dto.SwapSimulationInput" title="main.domain.request_dto.SwapSimulationInput"><em>SwapSimulationInput</em></a>) – Input data containing swap parameters</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Simulation results for the swap</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="domain.html#main.domain.response_dto.SwapSimulationResponse" title="main.domain.response_dto.SwapSimulationResponse">SwapSimulationResponse</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.managers.data_manager.DataManager.get_cex_orderbook">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_cex_orderbook</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">body</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/managers/data_manager.html#DataManager.get_cex_orderbook"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.managers.data_manager.DataManager.get_cex_orderbook" title="Link to this definition"></a></dt>
+<dd><p>Get order book data for a coin from a CEX.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>body</strong> (<a class="reference internal" href="domain.html#main.domain.request_dto.CexDataInput" title="main.domain.request_dto.CexDataInput"><em>CexDataInput</em></a>) – Input data containing exchange and coin information</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Order book data for the specified coin</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="domain.html#main.domain.response_dto.OrderBookResponse" title="main.domain.response_dto.OrderBookResponse">OrderBookResponse</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.managers.data_manager.DataManager.end_clients">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">end_clients</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/main/managers/data_manager.html#DataManager.end_clients"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.managers.data_manager.DataManager.end_clients" title="Link to this definition"></a></dt>
+<dd><p>Close all client connections.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="clients/blockchain_data_clients.html" class="btn btn-neutral float-left" title="Blockchain Data Clients" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="utils.html" class="btn btn-neutral float-right" title="Utilities" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

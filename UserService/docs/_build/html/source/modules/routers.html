@@ -1,0 +1,375 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Routers &mdash; User Service 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            User Service
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <!-- Local TOC -->
+              <div class="local-toc"><ul>
+<li><a class="reference internal" href="#">API Routers</a><ul>
+<li><a class="reference internal" href="#authentication-router">Authentication Router</a><ul>
+<li><a class="reference internal" href="#src.main.routers.auth_router.login"><code class="docutils literal notranslate"><span class="pre">login()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.routers.auth_router.logout"><code class="docutils literal notranslate"><span class="pre">logout()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.routers.auth_router.refresh_access_token"><code class="docutils literal notranslate"><span class="pre">refresh_access_token()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.routers.auth_router.register"><code class="docutils literal notranslate"><span class="pre">register()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#user-router">User Router</a><ul>
+<li><a class="reference internal" href="#src.main.routers.user_router.create_setting"><code class="docutils literal notranslate"><span class="pre">create_setting()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.routers.user_router.delete_setting"><code class="docutils literal notranslate"><span class="pre">delete_setting()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.routers.user_router.get_settings"><code class="docutils literal notranslate"><span class="pre">get_settings()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.routers.user_router.push_main_setting"><code class="docutils literal notranslate"><span class="pre">push_main_setting()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.routers.user_router.setup_main_setting"><code class="docutils literal notranslate"><span class="pre">setup_main_setting()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.routers.user_router.update_setting"><code class="docutils literal notranslate"><span class="pre">update_setting()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#simulation-router">Simulation Router</a><ul>
+<li><a class="reference internal" href="#src.main.routers.simulation_router.simulate_cex_swap"><code class="docutils literal notranslate"><span class="pre">simulate_cex_swap()</span></code></a></li>
+<li><a class="reference internal" href="#src.main.routers.simulation_router.simulate_dex_swap"><code class="docutils literal notranslate"><span class="pre">simulate_dex_swap()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">User Service</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">API Routers</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/source/modules/routers.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="api-routers">
+<h1>API Routers<a class="headerlink" href="#api-routers" title="Link to this heading"></a></h1>
+<section id="authentication-router">
+<h2>Authentication Router<a class="headerlink" href="#authentication-router" title="Link to this heading"></a></h2>
+<dl class="py function" id="module-src.main.routers.auth_router">
+<dt class="sig sig-object py" id="src.main.routers.auth_router.login">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.routers.auth_router.</span></span><span class="sig-name descname"><span class="pre">login</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="dto.html#src.main.dto.user.UserLogin" title="src.main.dto.user.UserLogin"><span class="pre">UserLogin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">auth_service</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="auth.html#src.main.services.auth_service.AuthService" title="src.main.services.auth_service.AuthService"><span class="pre">AuthService</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_instance)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/routers/auth_router.html#login"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.routers.auth_router.login" title="Link to this definition"></a></dt>
+<dd><p>Login endpoint.</p>
+<p>Authenticates user and returns access and refresh tokens.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>user</strong> (<a class="reference internal" href="dto.html#src.main.dto.user.UserLogin" title="src.main.dto.user.UserLogin"><em>UserLogin</em></a>) – User credentials</p></li>
+<li><p><strong>auth_service</strong> (<a class="reference internal" href="auth.html#src.main.services.auth_service.AuthService" title="src.main.services.auth_service.AuthService"><em>AuthService</em></a>) – Auth service instance</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Generated access and refresh tokens</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="dto.html#src.main.dto.token.TokenInfo" title="src.main.dto.token.TokenInfo">TokenInfo</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="exceptions.html#src.main.exceptions.exceptions.UserDoesNotExistsException" title="src.main.exceptions.exceptions.UserDoesNotExistsException"><strong>UserDoesNotExistsException</strong></a> – If user not found</p></li>
+<li><p><a class="reference internal" href="exceptions.html#src.main.exceptions.exceptions.InvalidPasswordException" title="src.main.exceptions.exceptions.InvalidPasswordException"><strong>InvalidPasswordException</strong></a> – If password is incorrect</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.main.routers.auth_router.logout">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.routers.auth_router.</span></span><span class="sig-name descname"><span class="pre">logout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_payload_refresh_token)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auth_service</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="auth.html#src.main.services.auth_service.AuthService" title="src.main.services.auth_service.AuthService"><span class="pre">AuthService</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_instance)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/routers/auth_router.html#logout"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.routers.auth_router.logout" title="Link to this definition"></a></dt>
+<dd><p>Logout endpoint.</p>
+<p>Invalidates user’s refresh token.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>payload</strong> (<em>dict</em>) – Refresh token payload</p></li>
+<li><p><strong>auth_service</strong> (<a class="reference internal" href="auth.html#src.main.services.auth_service.AuthService" title="src.main.services.auth_service.AuthService"><em>AuthService</em></a>) – Auth service instance</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#src.main.exceptions.exceptions.InvalidTokenException" title="src.main.exceptions.exceptions.InvalidTokenException"><strong>InvalidTokenException</strong></a> – If refresh token is invalid</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.main.routers.auth_router.refresh_access_token">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.routers.auth_router.</span></span><span class="sig-name descname"><span class="pre">refresh_access_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_payload_refresh_token)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auth_service</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="auth.html#src.main.services.auth_service.AuthService" title="src.main.services.auth_service.AuthService"><span class="pre">AuthService</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_instance)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/routers/auth_router.html#refresh_access_token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.routers.auth_router.refresh_access_token" title="Link to this definition"></a></dt>
+<dd><p>Refresh access token endpoint.</p>
+<p>Generates new access token using refresh token.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>payload</strong> (<em>dict</em>) – Refresh token payload</p></li>
+<li><p><strong>auth_service</strong> (<a class="reference internal" href="auth.html#src.main.services.auth_service.AuthService" title="src.main.services.auth_service.AuthService"><em>AuthService</em></a>) – Auth service instance</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>New access token</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="dto.html#src.main.dto.token.TokenInfo" title="src.main.dto.token.TokenInfo">TokenInfo</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#src.main.exceptions.exceptions.InvalidTokenException" title="src.main.exceptions.exceptions.InvalidTokenException"><strong>InvalidTokenException</strong></a> – If refresh token is invalid</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.main.routers.auth_router.register">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.routers.auth_router.</span></span><span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="dto.html#src.main.dto.user.UserLogin" title="src.main.dto.user.UserLogin"><span class="pre">UserLogin</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">auth_service</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="auth.html#src.main.services.auth_service.AuthService" title="src.main.services.auth_service.AuthService"><span class="pre">AuthService</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_instance)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/routers/auth_router.html#register"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.routers.auth_router.register" title="Link to this definition"></a></dt>
+<dd><p>Register endpoint.</p>
+<p>Registers new user and returns access and refresh tokens.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>user</strong> (<a class="reference internal" href="dto.html#src.main.dto.user.UserLogin" title="src.main.dto.user.UserLogin"><em>UserLogin</em></a>) – User credentials</p></li>
+<li><p><strong>auth_service</strong> (<a class="reference internal" href="auth.html#src.main.services.auth_service.AuthService" title="src.main.services.auth_service.AuthService"><em>AuthService</em></a>) – Auth service instance</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Generated access and refresh tokens</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="dto.html#src.main.dto.token.TokenInfo" title="src.main.dto.token.TokenInfo">TokenInfo</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#src.main.exceptions.exceptions.UserAlreadyExistsException" title="src.main.exceptions.exceptions.UserAlreadyExistsException"><strong>UserAlreadyExistsException</strong></a> – If user already exists</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="user-router">
+<h2>User Router<a class="headerlink" href="#user-router" title="Link to this heading"></a></h2>
+<dl class="py function" id="module-src.main.routers.user_router">
+<dt class="sig sig-object py" id="src.main.routers.user_router.create_setting">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.routers.user_router.</span></span><span class="sig-name descname"><span class="pre">create_setting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">setting</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="dto.html#src.main.dto.setting.SettingCreate" title="src.main.dto.setting.SettingCreate"><span class="pre">SettingCreate</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_payload_access_token)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_service</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UserService</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_instance)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/routers/user_router.html#create_setting"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.routers.user_router.create_setting" title="Link to this definition"></a></dt>
+<dd><p>Create a new setting.</p>
+<p>This endpoint creates a new setting.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>setting</strong> (<a class="reference internal" href="dto.html#src.main.dto.setting.SettingCreate" title="src.main.dto.setting.SettingCreate"><em>SettingCreate</em></a>) – The setting to create</p></li>
+<li><p><strong>payload</strong> (<em>dict</em>) – The payload of the access token</p></li>
+<li><p><strong>user_service</strong> (<em>UserService</em>) – The user service</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.main.routers.user_router.delete_setting">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.routers.user_router.</span></span><span class="sig-name descname"><span class="pre">delete_setting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">setting_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_payload_access_token)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_service</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UserService</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_instance)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/routers/user_router.html#delete_setting"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.routers.user_router.delete_setting" title="Link to this definition"></a></dt>
+<dd><p>Delete a setting.</p>
+<p>This endpoint deletes a setting.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>setting_id</strong> (<em>int</em>) – The ID of the setting to delete</p></li>
+<li><p><strong>payload</strong> (<em>dict</em>) – The payload of the access token</p></li>
+<li><p><strong>user_service</strong> (<em>UserService</em>) – The user service</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.main.routers.user_router.get_settings">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.routers.user_router.</span></span><span class="sig-name descname"><span class="pre">get_settings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_payload_access_token)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_service</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UserService</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_instance)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/routers/user_router.html#get_settings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.routers.user_router.get_settings" title="Link to this definition"></a></dt>
+<dd><p>Get all settings.</p>
+<p>This endpoint gets all settings.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>payload</strong> (<em>dict</em>) – The payload of the access token</p></li>
+<li><p><strong>user_service</strong> (<em>UserService</em>) – The user service</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The list of settings</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List[<a class="reference internal" href="domain.html#src.main.domain.setting.Setting" title="src.main.domain.setting.Setting">Setting</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.main.routers.user_router.push_main_setting">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.routers.user_router.</span></span><span class="sig-name descname"><span class="pre">push_main_setting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_payload_access_token)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_service</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UserService</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_instance)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/routers/user_router.html#push_main_setting"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.routers.user_router.push_main_setting" title="Link to this definition"></a></dt>
+<dd><p>Push the primary setting.</p>
+<p>This endpoint pushes the primary setting.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>payload</strong> (<em>dict</em>) – The payload of the access token</p></li>
+<li><p><strong>user_service</strong> (<em>UserService</em>) – The user service</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.main.routers.user_router.setup_main_setting">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.routers.user_router.</span></span><span class="sig-name descname"><span class="pre">setup_main_setting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">setting_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_payload_access_token)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_service</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UserService</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_instance)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/routers/user_router.html#setup_main_setting"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.routers.user_router.setup_main_setting" title="Link to this definition"></a></dt>
+<dd><p>Setup the primary setting.</p>
+<p>This endpoint setups the primary setting.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>setting_id</strong> (<em>int</em>) – The ID of the setting to setup</p></li>
+<li><p><strong>payload</strong> (<em>dict</em>) – The payload of the access token</p></li>
+<li><p><strong>user_service</strong> (<em>UserService</em>) – The user service</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.main.routers.user_router.update_setting">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.routers.user_router.</span></span><span class="sig-name descname"><span class="pre">update_setting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">setting</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="dto.html#src.main.dto.setting.SettingUpdate" title="src.main.dto.setting.SettingUpdate"><span class="pre">SettingUpdate</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_payload_access_token)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_service</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UserService</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_instance)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/routers/user_router.html#update_setting"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.routers.user_router.update_setting" title="Link to this definition"></a></dt>
+<dd><p>Update a setting.</p>
+<p>This endpoint updates a setting.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>setting</strong> (<a class="reference internal" href="dto.html#src.main.dto.setting.SettingUpdate" title="src.main.dto.setting.SettingUpdate"><em>SettingUpdate</em></a>) – The setting to update</p></li>
+<li><p><strong>payload</strong> (<em>dict</em>) – The payload of the access token</p></li>
+<li><p><strong>user_service</strong> (<em>UserService</em>) – The user service</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="simulation-router">
+<h2>Simulation Router<a class="headerlink" href="#simulation-router" title="Link to this heading"></a></h2>
+<dl class="py function" id="module-src.main.routers.simulation_router">
+<dt class="sig sig-object py" id="src.main.routers.simulation_router.simulate_cex_swap">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.routers.simulation_router.</span></span><span class="sig-name descname"><span class="pre">simulate_cex_swap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">swap_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="dto.html#src.main.dto.cex_swap_simulation.CexSwapSimulationInput" title="src.main.dto.cex_swap_simulation.CexSwapSimulationInput"><span class="pre">CexSwapSimulationInput</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_payload_access_token)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">simulation_service</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SimulationService</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_instance)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rate_limiter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="utils.html#src.main.utils.rate_limiter.RateLimiter" title="src.main.utils.rate_limiter.RateLimiter"><span class="pre">RateLimiter</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_instance)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/routers/simulation_router.html#simulate_cex_swap"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.routers.simulation_router.simulate_cex_swap" title="Link to this definition"></a></dt>
+<dd><p>Simulate a CEX swap.</p>
+<p>This endpoint simulates a CEX swap.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>swap_data</strong> (<a class="reference internal" href="dto.html#src.main.dto.cex_swap_simulation.CexSwapSimulationInput" title="src.main.dto.cex_swap_simulation.CexSwapSimulationInput"><em>CexSwapSimulationInput</em></a>) – The swap data</p></li>
+<li><p><strong>payload</strong> (<em>dict</em>) – The payload of the access token</p></li>
+<li><p><strong>simulation_service</strong> (<em>SimulationService</em>) – The simulation service</p></li>
+<li><p><strong>rate_limiter</strong> (<a class="reference internal" href="utils.html#src.main.utils.rate_limiter.RateLimiter" title="src.main.utils.rate_limiter.RateLimiter"><em>RateLimiter</em></a>) – The rate limiter</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The swap simulation response</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="dto.html#src.main.dto.cex_swap_simulation.CexSwapSimulationResponse" title="src.main.dto.cex_swap_simulation.CexSwapSimulationResponse">CexSwapSimulationResponse</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.main.routers.simulation_router.simulate_dex_swap">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">src.main.routers.simulation_router.</span></span><span class="sig-name descname"><span class="pre">simulate_dex_swap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">swap_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="dto.html#src.main.dto.dex_swap_simulation.DexSwapSimulationInput" title="src.main.dto.dex_swap_simulation.DexSwapSimulationInput"><span class="pre">DexSwapSimulationInput</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_payload_access_token)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">simulation_service</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SimulationService</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_instance)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rate_limiter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="utils.html#src.main.utils.rate_limiter.RateLimiter" title="src.main.utils.rate_limiter.RateLimiter"><span class="pre">RateLimiter</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_instance)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/src/main/routers/simulation_router.html#simulate_dex_swap"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.main.routers.simulation_router.simulate_dex_swap" title="Link to this definition"></a></dt>
+<dd><p>Simulate a DEX swap.</p>
+<p>This endpoint simulates a DEX swap.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>swap_data</strong> (<a class="reference internal" href="dto.html#src.main.dto.dex_swap_simulation.DexSwapSimulationInput" title="src.main.dto.dex_swap_simulation.DexSwapSimulationInput"><em>DexSwapSimulationInput</em></a>) – The swap data</p></li>
+<li><p><strong>payload</strong> (<em>dict</em>) – The payload of the access token</p></li>
+<li><p><strong>simulation_service</strong> (<em>SimulationService</em>) – The simulation service</p></li>
+<li><p><strong>rate_limiter</strong> (<a class="reference internal" href="utils.html#src.main.utils.rate_limiter.RateLimiter" title="src.main.utils.rate_limiter.RateLimiter"><em>RateLimiter</em></a>) – The rate limiter</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The swap simulation response</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="dto.html#src.main.dto.dex_swap_simulation.DexSwapSimulationResponse" title="src.main.dto.dex_swap_simulation.DexSwapSimulationResponse">DexSwapSimulationResponse</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Yevhenii Bilous.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
